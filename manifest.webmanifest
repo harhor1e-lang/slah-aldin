@@ -1,0 +1,20 @@
+{
+  "name": "منصة إعدادية صلاح الدين للبنين",
+  "short_name": "صلاح الدين",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#08172d",
+  "theme_color": "#08172d",
+  "description": "المنصة المدرسية الرقمية لإعدادية صلاح الدين للبنين",
+  "icons": [
+    {
+      "src": "./public/images/identity/school-logo-optimized.webp",
+      "sizes": "any",
+      "type": "image/webp",
+      "purpose": "any"
+    }
+  ]
+}
