@@ -12,3 +12,17 @@
 @media(max-width:800px){.hero{grid-template-columns:1fr;min-height:auto;padding-top:36px}.hero-map{grid-row:1;height:300px;min-height:0}.hero-copy{padding-bottom:48px}.hero-copy h1{font-size:clamp(40px,10vw,58px)}}
 @media(max-width:480px){.hero-map{height:245px}.hero{padding-top:25px}}
 @media(prefers-reduced-motion:reduce){.hero-map img{animation:none}}
+
+/* Contact hub: direct, compact and school-branded */
+.tile-contact{background:linear-gradient(135deg,#15364f,#101e32);border-color:#66b9b536}
+.contact-heading{font-size:17px;margin:22px 0 12px;color:#18304b}
+.contact-links{display:grid;gap:9px}
+.contact-link{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#e8e5dc;border:1px solid #d7d2c6;border-radius:13px;color:#182a42;font-size:14px;font-weight:600;text-decoration:none;transition:transform .18s,background .18s}
+.contact-link:hover,.contact-link:focus-visible{background:#fff;transform:translateY(-2px);outline:2px solid #d8b45a}
+.contact-link span{color:#8c1825;font-size:17px}
+.admin-contact{margin-top:22px;padding:20px;border-radius:18px;background:#e9e5dc;border:1px solid #d8d0bf}
+.admin-contact h3{margin:0 0 10px;font-size:19px;color:#172a43}
+.admin-contact p{font-size:13px;line-height:1.9;color:#4d5b6d}
+.admin-contact .admin-number{font-size:20px;font-weight:700;direction:ltr;text-align:right;color:#152d49}
+.contact-primary{display:flex;justify-content:center;text-align:center;background:#176b50;color:white;border-radius:13px;padding:14px 16px;font-weight:700;margin-top:15px}
+.contact-signature{font-size:12px;color:#586779;margin-top:16px;line-height:1.8}
