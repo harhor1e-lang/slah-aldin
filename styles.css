@@ -237,3 +237,34 @@ h1 em,.hero-copy h1 em{color:#8c1825!important}
   .location-model:before,.location-model:after,.location-orb{animation:none!important}
   .hero-map img{animation:none!important}
 }
+
+/* Baghdad live atmosphere: real local weather + local solar phase */
+.weather-scene{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none;contain:paint;background:#f5f8fc}
+.weather-scene:before,.weather-scene:after{content:"";position:absolute;inset:-10%;transition:background 1.5s ease,opacity 1.5s ease}
+.weather-scene:before{background:radial-gradient(ellipse at 78% 12%,#ffe8a555,transparent 34%),linear-gradient(#d8edff,#f7f9fc 72%)}
+.weather-scene:after{background:linear-gradient(transparent 45%,#dce9f088);opacity:.4}
+.weather-stars,.weather-clouds,.weather-rain,.weather-snow{position:absolute;inset:0;overflow:hidden}
+.weather-stars i{position:absolute;left:var(--x);top:var(--y);width:2px;height:2px;background:#fff;border-radius:50%;opacity:0;animation:weatherTwinkle 3s var(--delay) infinite}
+.weather-cloud{position:absolute;left:-38%;top:var(--cloud-y);width:clamp(190px,35vw,480px);height:clamp(70px,12vw,150px);border-radius:50%;background:radial-gradient(ellipse,#fffbd0 0%,#ffffffb5 48%,transparent 74%);filter:blur(12px);opacity:calc(.12 + var(--weather-cloud,.25)*.55);animation:weatherDrift var(--cloud-speed) var(--cloud-delay) linear infinite}
+.weather-cloud:nth-child(even){width:clamp(240px,42vw,560px);filter:blur(17px)}
+.weather-rain i{position:absolute;left:var(--x);top:-12%;width:1px;height:27px;background:linear-gradient(transparent,#789bb7a8);opacity:0;transform:rotate(13deg);animation:weatherRain var(--duration) var(--delay) linear infinite}
+.weather-snow i{position:absolute;left:var(--x);top:-8%;width:4px;height:4px;border-radius:50%;background:white;box-shadow:0 0 8px white;opacity:0;animation:weatherSnow var(--duration) var(--delay) linear infinite}
+@keyframes weatherDrift{to{transform:translateX(150vw)}}
+@keyframes weatherRain{0%{transform:translateY(0);opacity:0}12%{opacity:.55}100%{transform:translate(-35px,120vh);opacity:.15}}
+@keyframes weatherSnow{0%{transform:translateY(0);opacity:0}15%{opacity:.7}100%{transform:translate(45px,115vh);opacity:.1}}
+@keyframes weatherTwinkle{0%,100%{opacity:.12}50%{opacity:.8;transform:scale(1.4)}}
+html[data-phase="day"] .weather-scene:before{background:radial-gradient(ellipse at 78% 12%,#ffe7a9 0,#ffe7a955 15%,transparent 37%),linear-gradient(#c9e9ff,#edf7ff 55%,#f8fafc)}
+html[data-phase="dawn"] .weather-scene:before{background:radial-gradient(ellipse at 72% 23%,#ffcf9c,#ffb68c66 24%,transparent 48%),linear-gradient(#a8c7ed,#f4c5b4 52%,#f9f7f4)}
+html[data-phase="dusk"] .weather-scene:before{background:radial-gradient(ellipse at 78% 22%,#ffc58e,#eaa0a866 24%,transparent 50%),linear-gradient(#7186b5,#e3a9a5 52%,#faf3ec)}
+html[data-phase="night"] .weather-scene:before{background:radial-gradient(ellipse at 76% 15%,#b4c9ff20,transparent 32%),linear-gradient(#111d38,#263957 60%,#e9edf3)}
+html[data-phase="night"] .weather-stars i{opacity:.75}
+html[data-weather="clear"] .weather-clouds{opacity:.13}
+html[data-weather="cloudy"] .weather-scene:before,html[data-weather="fog"] .weather-scene:before{background:linear-gradient(#bdcad6,#e2e8ed 58%,#f3f5f7)}
+html[data-weather="fog"] .weather-scene:after{opacity:.75;filter:blur(22px)}
+html[data-weather="rain"] .weather-scene:before,html[data-weather="drizzle"] .weather-scene:before{background:linear-gradient(#71859a,#b7c4d0 58%,#e5eaef)}
+html[data-weather="rain"] .weather-rain i,html[data-weather="drizzle"] .weather-rain i,html[data-weather="storm"] .weather-rain i{opacity:.65}
+html[data-weather="storm"] .weather-scene:before{background:linear-gradient(#38475e,#79899b 58%,#d8e0e7)}
+html[data-weather="snow"] .weather-snow i{opacity:.8}
+.topbar,#app,footer,.sheet-backdrop{position:relative;z-index:2}.ambient{z-index:1!important}
+@media(max-width:600px){.weather-cloud{filter:blur(13px);opacity:calc(.1 + var(--weather-cloud,.25)*.4)}.weather-scene:after{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.weather-scene *{animation:none!important;transition:none!important}.weather-rain,.weather-snow{opacity:.2}.weather-cloud{opacity:.2}}
