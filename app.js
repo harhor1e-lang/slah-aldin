@@ -140,9 +140,55 @@ async function renderBroadcast(){
   console.warn("[School broadcast]",error);
  }
 }
-const ADMIN_DEMO_PIN="2468";
-const adminDemoData={};
+let adminSessionToken="";
 let adminDemoUnlocked=false;
+async function adminApi(action,fields={}){
+ const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;
+ if(!cfg?.url||!cfg?.publishableKey)throw new Error("إعداد الاتصال غير متوفر");
+ const response=await fetch(cfg.url+"/functions/v1/"+cfg.functions.publicPortal,{
+  method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,"Authorization":"Bearer "+cfg.publishableKey},
+  body:JSON.stringify({action,session:adminSessionToken,...fields})
+ });
+ const data=await response.json().catch(()=>({error:"استجابة غير مفهومة"}));
+ if(!response.ok)throw new Error(data.error||"تعذر تنفيذ العملية");
+ return data;
+}
+async function renderAdminInbox(kind,root){
+ const isCorrespondence=kind==="messages",action=isCorrespondence?"admin-list-correspondence":"admin-list-requests";
+ const rowsNode=adminNode("div","admin-cloud-list","جارٍ تحميل البيانات الآمنة…");root.append(rowsNode);
+ try{
+  const data=await adminApi(action),rows=isCorrespondence?(data.correspondence||[]):(data.requests||[]);
+  rowsNode.replaceChildren();
+  if(!rows.length){rowsNode.append(adminNode("p","admin-empty","لا توجد "+(isCorrespondence?"مراسلات":"طلبات")+" واردة حالياً."));return}
+  rows.forEach(item=>{
+   const card=adminNode("article","admin-cloud-item");
+   card.append(adminNode("h4","",item.sender_name||item.applicant_name||"مراسلة"),adminNode("small","",item.tracking_code+" · "+(item.created_at||"").slice(0,10)));
+   card.append(adminNode("p","",item.details||""));
+   if(item.contact_phone)card.append(adminNode("p","", "هاتف التواصل: "+item.contact_phone));
+   const form=adminNode("form","admin-cloud-update");
+   const statusLabel=adminNode("label","admin-field-label","حالة المعاملة");
+   const status=document.createElement("select");
+   const choices=isCorrespondence?[["pending","قيد الانتظار"],["in_review","قيد المراجعة"],["needs_info","تحتاج معلومات"],["answered","تم الرد"],["closed","مغلقة"]]:[["pending","قيد الانتظار"],["in_review","قيد المراجعة"],["needs_info","تحتاج معلومات"],["approved","مقبولة"],["rejected","مرفوضة"],["completed","مكتملة"]];
+   choices.forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;status.append(o)});status.value=item.status||"pending";statusLabel.append(status);
+   const publicLabel=adminNode("label","admin-field-label","الرد الظاهر لصاحب المعاملة");
+   const publicText=document.createElement("textarea");publicText.rows=3;publicText.maxLength=1000;publicText.value=item.public_message||"";publicLabel.append(publicText);
+   const noteLabel=adminNode("label","admin-field-label","ملاحظة داخلية للإدارة (لا تظهر للمستخدم)");
+   const note=document.createElement("textarea");note.rows=2;note.maxLength=4000;note.value=item.admin_note||"";noteLabel.append(note);
+   const save=adminNode("button","admin-action-primary","حفظ التحديث");save.type="submit";
+   const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
+   form.append(statusLabel,publicLabel,noteLabel,save,feedback);
+   form.addEventListener("submit",async e=>{e.preventDefault();save.disabled=true;feedback.textContent="جارٍ الحفظ…";
+    try{const fields={id:item.id,status:status.value,publicMessage:publicText.value,adminNote:note.value};
+     if(isCorrespondence)await adminApi("admin-update-correspondence",fields);
+     else await adminApi("admin-update-request",{...fields,applicantName:item.applicant_name,contactPhone:item.contact_phone||"",requestType:item.request_type,details:item.details});
+     feedback.textContent="تم حفظ التحديث على الخادم.";card.dataset.status=status.value;
+    }catch(err){feedback.textContent=err.message||"تعذر الحفظ."}finally{save.disabled=false}
+   });
+   card.append(form);rowsNode.append(card);
+  });
+ }catch(err){rowsNode.replaceChildren(adminNode("p","admin-error",err.message||"تعذر تحميل صندوق الوارد. سجل دخول المدير من جديد."))}
+}
+
 const adminModules=[
  {id:"teachers",title:"إعلانات المدرسين",desc:"إضافة إعلان تجريبي ومرفق صوري",icon:"▣"},
  {id:"identity",title:"شعار المدرسة وصورة العرض",desc:"معاينة تحديثات الهوية",icon:"◇"},
@@ -224,30 +270,31 @@ function renderPrivateSubmission(kind){
 function adminNode(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function renderAdminPortal(view="login"){
  content.replaceChildren();
- const root=adminNode("section","admin-demo");
- const ribbon=adminNode("div","admin-demo-ribbon","وضع تجريبي · لا توجد عمليات على بيانات المدرسة الحقيقية");
- root.append(ribbon);
- if(view==="login"&&!adminDemoUnlocked){
+ const root=adminNode("section","admin-demo admin-console");
+ if(view==="login"&&!adminSessionToken){
   const card=adminNode("div","admin-login-card");
-  
-  card.append(adminNode("h3","","تسجيل الدخول الإداري"));
-  card.append(adminNode("p","","أدخل رمز PIN التجريبي لفتح لوحة المعاينة."));
+  card.append(adminNode("h3","","دخول الإدارة الآمن"),adminNode("p","","أدخل رمز المدير المهيأ على الخادم. لا يوجد رمز تجريبي ظاهر داخل الموقع."));
   const form=adminNode("form","admin-pin-form");
-  const pin=document.createElement("input");pin.type="password";pin.inputMode="numeric";pin.autocomplete="off";pin.maxLength=8;pin.placeholder="رمز PIN";pin.setAttribute("aria-label","رمز PIN التجريبي");pin.required=true;
-  const submit=adminNode("button","admin-action-primary","دخول اللوحة");submit.type="submit";
-  const feedback=adminNode("p","admin-feedback","رمز المعاينة الحالي: 2468");feedback.setAttribute("aria-live","polite");
+  const pin=document.createElement("input");pin.type="password";pin.inputMode="numeric";pin.autocomplete="current-password";pin.maxLength=128;pin.placeholder="رمز المدير";pin.required=true;pin.setAttribute("aria-label","رمز المدير");
+  const submit=adminNode("button","admin-action-primary","تسجيل الدخول");submit.type="submit";
+  const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
   form.append(pin,submit,feedback);
-  form.addEventListener("submit",e=>{e.preventDefault();if(pin.value===ADMIN_DEMO_PIN){adminDemoUnlocked=true;renderAdminPortal("dashboard")}else{feedback.textContent="الرمز غير صحيح. حاول مرة أخرى.";pin.value="";pin.focus()}});
+  form.addEventListener("submit",async e=>{e.preventDefault();submit.disabled=true;feedback.textContent="جارٍ التحقق من الجلسة…";
+   try{const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;const response=await fetch(cfg.url+"/functions/v1/"+cfg.functions.adminGateway,{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,"Authorization":"Bearer "+cfg.publishableKey},body:JSON.stringify({action:"login",pin:pin.value})});
+    const data=await response.json();if(!response.ok||!data.ok||!data.session)throw new Error(data.error||"فشل تسجيل الدخول");
+    adminSessionToken=data.session;adminDemoUnlocked=true;renderAdminPortal("dashboard");
+   }catch(err){feedback.textContent=err.message||"تعذر تسجيل الدخول. تأكد من الرمز والاتصال.";pin.value="";pin.focus()}finally{submit.disabled=false}
+  });
   card.append(form);root.append(card);
- }else if(view==="dashboard"){
-  const top=adminNode("div","admin-dashboard-head");
-  top.append(adminNode("div","","لوحة الإدارة"),adminNode("span","admin-demo-pill","معاينة فقط"));
-  const intro=adminNode("p","admin-dashboard-intro","اختر القسم الذي تريد تجربته. كل التغييرات تبقى مؤقتة داخل هذه الصفحة.");
+ }else if(view==="dashboard"&&adminSessionToken){
+  const top=adminNode("div","admin-dashboard-head");top.append(adminNode("div","","لوحة الإدارة"),adminNode("span","admin-demo-pill","جلسة خادم"));
+  root.append(top,adminNode("p","admin-dashboard-intro","صندوق الطلبات والمراسلات متصلان بقاعدة البيانات، وتُحفظ الردود من خلال جلسة المدير."));
   const grid=adminNode("div","admin-module-grid");
   adminModules.forEach(m=>{const b=adminNode("button","admin-module-card");b.type="button";b.append(adminNode("span","admin-module-icon",m.icon),adminNode("b","",m.title),adminNode("small","",m.desc));b.addEventListener("click",()=>renderAdminModule(m.id));grid.append(b)});
-  const logout=adminNode("button","admin-action-secondary","إنهاء جلسة المعاينة");logout.type="button";logout.addEventListener("click",()=>{adminDemoUnlocked=false;renderAdminPortal("login")});
-  root.append(top,intro,grid,logout);
- }else{renderAdminModule(view,root)}
+  const logout=adminNode("button","admin-action-secondary","إنهاء جلسة الإدارة");logout.type="button";logout.addEventListener("click",()=>{adminSessionToken="";adminDemoUnlocked=false;renderAdminPortal("login")});
+  root.append(grid,logout);
+ }else if(view==="dashboard"){renderAdminPortal("login");return}
+ else{renderAdminModule(view,root)}
  content.append(root);
 }
 function renderAdminModule(id,host){
@@ -257,6 +304,7 @@ function renderAdminModule(id,host){
  const head=adminNode("div","admin-module-head");
  const back=adminNode("button","admin-back","← لوحة الإدارة");back.type="button";back.addEventListener("click",()=>renderAdminPortal("dashboard"));
  head.append(back,adminNode("h3","",module.title),adminNode("p","",module.desc));root.append(head);
+ if(id==="messages"||id==="requests"){renderAdminInbox(id,root);return;}
  if(id==="memories"){
   const form=adminNode("form","admin-editor-form memories-admin-form");
   const titleLabel=adminNode("label","admin-field-label","عنوان الصورة أو المناسبة");
