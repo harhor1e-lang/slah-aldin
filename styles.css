@@ -347,3 +347,19 @@ body{background:#fff!important;color:#17283d!important}
 @media(max-width:760px){.app-launch{grid-template-columns:1fr;padding-top:30px;padding-bottom:48px;gap:15px}.launch-copy h2{font-size:34px}.launcher-button{min-height:98px;padding:17px}.launcher-shortcuts{gap:8px}.launcher-shortcuts button{flex:1;justify-content:center;padding:12px 8px;font-size:11px}}
 @media(max-width:390px){.app-menu-grid{grid-template-columns:1fr}.app-menu-item{padding:12px}.launcher-glyph{width:46px;height:46px}}
 @media(prefers-reduced-motion:reduce){.app-menu-item{animation:none}}
+
+/* Stage 52 — separate, polished launch cards; robust RTL/mobile sizing. */
+.app-launch{direction:rtl;box-sizing:border-box;width:100%;min-width:0;overflow:visible}
+.app-launch>*{min-width:0;box-sizing:border-box}
+.launch-copy{min-width:0;max-width:100%}.launch-copy h2{overflow-wrap:anywhere}
+.launcher-button{appearance:none;-webkit-appearance:none;font:inherit;box-sizing:border-box;min-width:0;max-width:100%;width:100%;border-radius:22px!important;border:1px solid #e3d5b6!important;background:linear-gradient(145deg,#fff,#f8f4e9)!important;padding:20px!important;gap:14px!important;overflow:hidden;cursor:pointer}
+.launcher-button>span:nth-child(2){min-width:0;flex:1}.launcher-button b{line-height:1.45;overflow-wrap:anywhere}.launcher-button small{white-space:normal;overflow-wrap:anywhere}.launcher-glyph{flex:0 0 50px;width:50px;height:50px}.launcher-arrow{flex:0 0 auto;margin-right:0!important}
+.launcher-shortcuts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px!important;align-items:stretch;width:100%;min-width:0;padding-top:6px}
+.launcher-shortcuts .shortcut-card{appearance:none;-webkit-appearance:none;font:inherit;position:relative;display:grid!important;grid-template-columns:44px minmax(0,1fr) 18px!important;grid-template-rows:auto!important;align-items:center!important;gap:12px!important;flex:none!important;width:100%!important;min-width:0!important;min-height:94px;padding:17px!important;margin:0!important;border:1px solid #e3e7eb!important;border-radius:19px!important;background:#fff!important;color:#1d3048!important;text-align:right!important;box-shadow:0 10px 26px #1b2d4108!important;white-space:normal!important;cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s!important}
+.launcher-shortcuts .shortcut-card:hover,.launcher-shortcuts .shortcut-card:focus-visible{transform:translateY(-3px);border-color:#d4b15c!important;box-shadow:0 15px 32px #1b2d4112!important;outline:3px solid #d4b15c24!important}
+.shortcut-mark{display:grid;place-items:center;width:44px;height:44px;margin:0!important;border-radius:14px;background:#f6eee0;color:#8c1825;font-size:21px;flex:none}
+.shortcut-copy{display:block;min-width:0}.shortcut-copy b,.shortcut-copy small{display:block;overflow-wrap:anywhere}.shortcut-copy b{font-size:13px;line-height:1.5;color:#1b3049}.shortcut-copy small{font-size:10px;line-height:1.65;margin-top:4px;color:#7c8998;font-weight:400}
+.shortcut-arrow{display:grid;place-items:center;color:#8c1825;font-size:19px}
+@media(max-width:760px){.app-launch{padding-inline:clamp(16px,4.5vw,28px)!important}.launcher-button{padding:16px!important}.launcher-shortcuts{grid-template-columns:1fr!important;gap:11px!important}.launcher-shortcuts .shortcut-card{min-height:82px;padding:14px 16px!important}}
+@media(max-width:360px){.launcher-button{gap:10px!important;padding:13px!important}.launcher-glyph{flex-basis:42px;width:42px;height:42px;padding:6px}.launcher-button b{font-size:16px}.launcher-button small{font-size:10px}.launcher-shortcuts .shortcut-card{grid-template-columns:40px minmax(0,1fr) 16px!important;gap:10px!important}.shortcut-mark{width:40px;height:40px}}
+@media(prefers-reduced-motion:reduce){.launcher-button,.launcher-shortcuts .shortcut-card{transition:none!important}}
