@@ -304,6 +304,22 @@ function renderAdminModule(id,host){
  const head=adminNode("div","admin-module-head");
  const back=adminNode("button","admin-back","← لوحة الإدارة");back.type="button";back.addEventListener("click",()=>renderAdminPortal("dashboard"));
  head.append(back,adminNode("h3","",module.title),adminNode("p","",module.desc));root.append(head);
+ if(id==="system"){
+  const form=adminNode("form","admin-editor-form admin-pin-change-form");
+  const label=adminNode("label","admin-field-label","رمز الدخول الجديد (6 أرقام)");
+  const pin=document.createElement("input");pin.type="password";pin.inputMode="numeric";pin.autocomplete="new-password";pin.pattern="[0-9]{6}";pin.minLength=6;pin.maxLength=6;pin.required=true;pin.placeholder="••••••";pin.setAttribute("aria-label","رمز الدخول الجديد");label.append(pin);
+  const confirmLabel=adminNode("label","admin-field-label","تأكيد الرمز الجديد");
+  const confirm=document.createElement("input");confirm.type="password";confirm.inputMode="numeric";confirm.autocomplete="new-password";confirm.pattern="[0-9]{6}";confirm.minLength=6;confirm.maxLength=6;confirm.required=true;confirm.placeholder="أعد كتابة الرمز";confirmLabel.append(confirm);
+  const save=adminNode("button","admin-action-primary","حفظ رمز الدخول");save.type="submit";
+  const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
+  form.append(label,confirmLabel,save,feedback);
+  form.addEventListener("submit",async e=>{e.preventDefault();if(pin.value!==confirm.value){feedback.textContent="الرمزان غير متطابقين.";return}if(!/^[0-9]{6}$/.test(pin.value)){feedback.textContent="اكتب ستة أرقام فقط.";return}
+   save.disabled=true;feedback.textContent="جارٍ تحديث الرمز…";
+   try{const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;const response=await fetch(cfg.url+"/functions/v1/"+cfg.functions.adminGateway,{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,"Authorization":"Bearer "+cfg.publishableKey},body:JSON.stringify({action:"change-pin",session:adminSessionToken,newPin:pin.value})});const data=await response.json();if(!response.ok||!data.ok)throw new Error(data.error||"تعذر تحديث الرمز");pin.value="";confirm.value="";feedback.textContent="تم تغيير رمز الدخول بنجاح.";
+   }catch(err){feedback.textContent=err.message||"تعذر تغيير الرمز. تحقق من جلسة الإدارة."}finally{save.disabled=false}
+  });
+  root.append(form);return;
+ }
  if(id==="messages"||id==="requests"){renderAdminInbox(id,root);return;}
  if(id==="memories"){
   const form=adminNode("form","admin-editor-form memories-admin-form");
