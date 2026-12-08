@@ -130,3 +130,25 @@ footer button{color:#526071}
 .location-model:hover,.location-model:focus-visible{border-color:#d8b45a;box-shadow:0 18px 40px #26364d18,0 0 0 3px #d8b45a20}
 .model-caption{color:#667085}.location-label{color:#8c1825}.location-hint{color:#7b8798}
 @media(prefers-reduced-motion:reduce){.location-model{transition:none}}
+
+/* FINAL SCHOOL LIGHT THEME — placed last so older dark component rules cannot override it */
+:root{color-scheme:light!important;--navy:#26364d!important;--gold:#d8b45a!important;--burgundy:#8c1825!important;--teal:#66b9b5!important}
+html,body{background:#fff!important;color:#26364d!important}
+.topbar,footer{background:#fff!important;border-color:#e8eaf0!important}
+.profile-btn,.quiet{background:#f4f6f9!important;color:#26364d!important;border-color:#e3e7ed!important}
+.profile-icon{background:#8c1825!important;color:#fff!important}
+.hero-copy p,.welcome>p,.admin-strip p,.section-tile p{color:#667085!important}
+.eyebrow,.section-kicker,.tile-symbol,.tile-arrow{color:#8c1825!important}
+h1 em,.hero-copy h1 em{color:#8c1825!important}
+.primary,.contact-primary{background:#8c1825!important;color:#fff!important}
+.section-tile,.tile-wide,.tile-accent,.tile-contact{background:#fff!important;color:#26364d!important;border-color:#e6e9ef!important;box-shadow:0 8px 28px #26364d0a!important}
+.section-tile:hover,.section-tile:focus-visible{background:#fff!important;border-color:#d8b45a!important}
+.admin-strip{background:linear-gradient(105deg,#fff8e8,#fff)!important;border-color:#e8d8ad!important}
+.outline{color:#8c1825!important;border-color:#8c1825!important}
+.closing{border-color:#e8eaf0!important}
+.map-affiliation{background:linear-gradient(120deg,#ffffffed,#f4f6f9ed)!important;border-color:#e4d5ad!important}
+.map-affiliation b{color:#26364d!important}.map-affiliation small{color:#667085!important}
+.hero-map{background:radial-gradient(ellipse at 50% 54%,#66b9b51b 0%,#f4f6f9 50%,#fff 78%)!important;border-color:#e6e9ef!important}
+.location-model{background:linear-gradient(155deg,#fff 0%,#f4f6f9 55%,#edf6f5 100%)!important;border-color:#e2d4ad!important}
+.location-label{color:#8c1825!important}.location-hint,.model-caption{color:#667085!important}
+.sheet-backdrop{background:#26364d66!important}
