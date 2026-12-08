@@ -29,6 +29,19 @@
           ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
         }
       },
+      "memories": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 50)",
+        "$memoryId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true",
+          ".validate": "newData.hasChildren(['title', 'imageUrl', 'status', 'visibility', 'updatedAt'])",
+          "title": { ".validate": "newData.isString() && newData.val().length <= 120" },
+          "imageUrl": { ".validate": "newData.isString() && newData.val().length <= 2048" },
+          "status": { ".validate": "newData.val() === 'draft' || newData.val() === 'published' || newData.val() === 'archived'" },
+          "visibility": { ".validate": "newData.val() === 'public' || newData.val() === 'internal'" },
+          "$other": { ".validate": true }
+        }
+      },
       "library": {
         ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
         "$resourceId": {
