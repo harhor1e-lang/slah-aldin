@@ -35,11 +35,21 @@
           ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
           ".write": "auth != null && auth.token.admin === true",
           ".validate": "newData.hasChildren(['title', 'imageUrl', 'status', 'visibility', 'updatedAt'])",
-          "title": { ".validate": "newData.isString() && newData.val().length <= 120" },
-          "imageUrl": { ".validate": "newData.isString() && newData.val().length <= 2048" },
-          "status": { ".validate": "newData.val() === 'draft' || newData.val() === 'published' || newData.val() === 'archived'" },
-          "visibility": { ".validate": "newData.val() === 'public' || newData.val() === 'internal'" },
-          "$other": { ".validate": true }
+          "title": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "imageUrl": {
+            ".validate": "newData.isString() && newData.val().length <= 2048"
+          },
+          "status": {
+            ".validate": "newData.val() === 'draft' || newData.val() === 'published' || newData.val() === 'archived'"
+          },
+          "visibility": {
+            ".validate": "newData.val() === 'public' || newData.val() === 'internal'"
+          },
+          "$other": {
+            ".validate": true
+          }
         }
       },
       "library": {
@@ -100,6 +110,32 @@
     "private": {
       ".read": "auth != null && auth.token.admin === true",
       ".write": "auth != null && auth.token.admin === true"
+    },
+    "digitalLibrary": {
+      ".read": "query.orderByChild === 'published' && query.equalTo === true && query.limitToLast <= 100",
+      ".indexOn": [
+        "published"
+      ],
+      "$resourceId": {
+        ".read": "data.child('published').val() === true",
+        ".write": false
+      }
+    },
+    "schoolBranding": {
+      "headerImage": {
+        ".read": true,
+        ".write": false
+      },
+      "teacherAdvertisements": {
+        ".read": "query.orderByChild === 'published' && query.equalTo === true && query.limitToLast <= 50",
+        ".indexOn": [
+          "published"
+        ],
+        "$advertisementId": {
+          ".read": "data.child('published').val() === true",
+          ".write": false
+        }
+      }
     }
   }
 }
