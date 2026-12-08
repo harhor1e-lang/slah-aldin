@@ -330,3 +330,20 @@ html,body{background:#fff!important}
 .weather-scene .weather-sky{grid-column:2!important;grid-row:1/5!important;height:78px!important}
 .weather-scene .weather-condition{grid-column:1!important;grid-row:4!important;display:block!important;align-self:end!important}
 @media(max-width:600px){.weather-scene{grid-template-columns:minmax(0,1fr) 108px!important;grid-template-rows:18px 24px 25px 18px!important;min-height:101px!important}.weather-scene .weather-sky{height:72px!important}}
+
+/* Stage 51 — App-first home and a dedicated application launcher. */
+body{background:#fff!important;color:#17283d!important}
+.ambient{opacity:.08!important}
+.app-launch{max-width:1120px;margin:0 auto;padding:48px clamp(18px,5vw,64px) 78px;display:grid;grid-template-columns:1fr minmax(280px,.8fr);gap:24px;align-items:center}
+.launch-copy h2{font-size:clamp(30px,4.4vw,54px);line-height:1.3;margin:13px 0;color:#152b45;font-weight:650}
+.launch-copy h2 em{font-style:normal;color:#8c1825}.launch-copy p{color:#6b7888;font-size:14px;line-height:1.9}
+.launcher-button{position:relative;display:flex;align-items:center;gap:17px;width:100%;min-height:116px;padding:23px;border:1px solid #d8b45a7a;border-radius:25px;background:linear-gradient(135deg,#fffdf7,#f4f0e6);color:#172b45;text-align:right;box-shadow:0 18px 48px #132c4510;transition:transform .25s,border-color .25s,box-shadow .25s}
+.launcher-button:hover,.launcher-button:focus-visible{transform:translateY(-3px);border-color:#8c1825;box-shadow:0 22px 52px #132c4518;outline:3px solid #d8b45a35}
+.launcher-button b,.launcher-button small{display:block}.launcher-button b{font-size:19px}.launcher-button small{font-size:11px;color:#718092;margin-top:6px;line-height:1.7}
+.launcher-glyph{width:54px;height:54px;display:grid;grid-template-columns:repeat(2,1fr);gap:5px;padding:8px;border-radius:16px;background:#8c1825;flex-shrink:0}.launcher-glyph i{display:block;border-radius:4px;background:#f4dfaa}.launcher-glyph i:nth-child(2){background:#68b9b4}.launcher-glyph i:nth-child(3){background:#fff}.launcher-arrow{margin-right:auto;font-size:24px;color:#8c1825}
+.launcher-shortcuts{grid-column:1/-1;display:flex;gap:12px;flex-wrap:wrap}.launcher-shortcuts button{display:flex;align-items:center;gap:10px;border:1px solid #e5e8ec;background:#fff;border-radius:15px;padding:12px 16px;color:#34465b;font-size:12px;font-weight:600}.launcher-shortcuts button>span:last-child{color:#8c1825;margin-right:7px}.shortcut-mark{color:#8c1825;font-size:18px}
+.app-category-title{font-size:13px;color:#8c1825;margin:25px 0 12px}.app-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.app-menu-item{display:grid;grid-template-columns:44px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;text-align:right;padding:14px;border:1px solid #e2e5e9;border-radius:16px;background:#fff;color:#192d45;animation:launcherEnter .36s both;animation-delay:var(--launch-delay,0ms);transition:transform .2s,border-color .2s,background .2s}.app-menu-item:hover,.app-menu-item:focus-visible{transform:translateY(-2px);border-color:#d8b45a;background:#fffdf8;outline:2px solid #d8b45a35}.app-menu-icon{grid-row:1/3;width:42px;height:42px;display:grid;place-items:center;border-radius:13px;background:#f5eee0;color:#8c1825;font-size:20px}.app-menu-item b{font-size:13px}.app-menu-item small{font-size:10px;line-height:1.6;color:#7b8796;margin-top:3px}.launcher-footnote{margin-top:20px;padding:12px 15px;background:#f5f7f9;border-radius:12px;color:#657386;font-size:11px;line-height:1.8}
+@keyframes launcherEnter{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:760px){.app-launch{grid-template-columns:1fr;padding-top:30px;padding-bottom:48px;gap:15px}.launch-copy h2{font-size:34px}.launcher-button{min-height:98px;padding:17px}.launcher-shortcuts{gap:8px}.launcher-shortcuts button{flex:1;justify-content:center;padding:12px 8px;font-size:11px}}
+@media(max-width:390px){.app-menu-grid{grid-template-columns:1fr}.app-menu-item{padding:12px}.launcher-glyph{width:46px;height:46px}}
+@media(prefers-reduced-motion:reduce){.app-menu-item{animation:none}}
