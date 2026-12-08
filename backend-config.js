@@ -14,4 +14,14 @@
     }
   };
   window.SCHOOL_BACKEND_CONFIG = Object.freeze({ firebase: Object.freeze(firebaseConfig), supabase: Object.freeze(supabase) });
+  // SDK initialization only: no database reads/writes, uploads, or admin actions are run here.
+  if (window.firebase && !window.firebase.apps.length) window.firebase.initializeApp(firebaseConfig);
+  window.schoolBackend = Object.freeze({
+    firebaseApp: window.firebase && window.firebase.apps.length ? window.firebase.app() : null,
+    database: window.firebase && window.firebase.apps.length ? window.firebase.database() : null,
+    storage: window.firebase && window.firebase.apps.length ? window.firebase.storage() : null,
+    supabase: window.supabase && window.supabase.createClient
+      ? window.supabase.createClient(supabase.url, supabase.publishableKey)
+      : null
+  });
 })();
