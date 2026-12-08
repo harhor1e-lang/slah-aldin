@@ -503,3 +503,15 @@ body{background:#fff!important;color:#17283d!important}
 .school-ai-send{min-height:48px;white-space:nowrap}
 .school-ai-send:disabled{opacity:.65;cursor:wait}
 @media(prefers-reduced-motion:reduce){.school-ai-chat *{scroll-behavior:auto!important}}
+
+/* Cloud administration inbox: compact, accessible, mobile-first */
+.admin-cloud-list{display:grid;gap:14px;margin-block:14px}
+.admin-cloud-item{padding:14px;border:1px solid var(--line,rgba(120,130,150,.24));border-radius:18px;background:var(--surface,rgba(255,255,255,.045));display:grid;gap:10px}
+.admin-cloud-item h4{margin:0;font-size:1.02rem}
+.admin-cloud-item>p{margin:0;line-height:1.7;overflow-wrap:anywhere}
+.admin-cloud-item small{opacity:.75}
+.admin-cloud-update{display:grid;gap:10px;padding-top:10px;border-top:1px solid var(--line,rgba(120,130,150,.2))}
+.admin-cloud-update select,.admin-cloud-update textarea{width:100%;font:inherit;color:inherit;background:var(--surface-raised,rgba(20,30,45,.08));border:1px solid var(--line,rgba(120,130,150,.3));border-radius:12px;padding:10px}
+.admin-cloud-update textarea{resize:vertical;min-height:65px}
+.admin-error{padding:12px;border-radius:12px;background:rgba(160,35,45,.1);color:var(--text,inherit)}
+.admin-empty{padding:18px;text-align:center;opacity:.8}
