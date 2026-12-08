@@ -136,6 +136,10 @@
           ".write": false
         }
       }
+    },
+    "liveBroadcast": {
+      ".read": true,
+      ".write": false
     }
   }
 }
