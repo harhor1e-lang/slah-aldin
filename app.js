@@ -173,7 +173,7 @@ function renderAdminModule(id,host){
  const list=adminNode("div","admin-demo-records");
  list.append(adminNode("h4","","عناصر المعاينة ("+records.length+")"));
  if(!records.length)list.append(adminNode("p","admin-demo-empty","لا توجد عناصر تجريبية في هذا القسم بعد."));
- records.forEach((item,index)=>{const card=adminNode("article","admin-demo-record");card.append(adminNode("b","",item.title),adminNode("p","",item.body||"بدون تفاصيل"),adminNode("small","",item.file?"المرفق: "+item.file+" · ":"")+adminNode("small","",item.time));const del=adminNode("button","admin-delete","حذف من المعاينة");del.type="button";del.addEventListener("click",()=>{records.splice(index,1);renderAdminModule(id)});card.append(del);list.append(card)});
+ records.forEach((item,index)=>{const card=adminNode("article","admin-demo-record");card.append(adminNode("b","",item.title),adminNode("p","",item.body||"بدون تفاصيل"));const meta=adminNode("div","admin-record-meta");meta.append(adminNode("small","",item.file?"المرفق: "+item.file+" · ":""),adminNode("small","",item.time));card.append(meta);const del=adminNode("button","admin-delete","حذف من المعاينة");del.type="button";del.addEventListener("click",()=>{records.splice(index,1);renderAdminModule(id)});card.append(del);list.append(card)});
  root.append(list);
  if(!host)content.append(root);
 }
