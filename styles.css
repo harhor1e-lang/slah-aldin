@@ -26,3 +26,18 @@
 .admin-contact .admin-number{font-size:20px;font-weight:700;direction:ltr;text-align:right;color:#152d49}
 .contact-primary{display:flex;justify-content:center;text-align:center;background:#176b50;color:white;border-radius:13px;padding:14px 16px;font-weight:700;margin-top:15px}
 .contact-signature{font-size:12px;color:#586779;margin-top:16px;line-height:1.8}
+
+/* Official affiliation label above the Iraq map */
+.map-affiliation{position:absolute;top:3%;right:50%;transform:translateX(50%);z-index:2;display:flex;align-items:center;gap:12px;padding:12px 19px;border:1px solid #d8b45a55;border-radius:16px;background:linear-gradient(120deg,#102942eF,#0a1b30eF);box-shadow:0 14px 38px #0003;backdrop-filter:blur(14px);white-space:nowrap}
+.affiliation-mark{display:grid;place-items:center;width:32px;height:32px;border-radius:10px;background:#d8b45a1c;color:var(--gold);font-size:17px}
+.map-affiliation b,.map-affiliation small{display:block}
+.map-affiliation b{font-size:13px;color:#f6f1e5;font-weight:700}
+.map-affiliation small{font-size:11px;color:#c0ccdb;margin-top:3px}
+.hero-map img{padding-top:38px}
+@media(max-width:800px){.map-affiliation{top:0;padding:10px 15px}.hero-map img{padding-top:34px}}
+@media(max-width:480px){.map-affiliation{gap:8px;padding:8px 12px;border-radius:13px}.affiliation-mark{width:27px;height:27px}.map-affiliation b{font-size:12px}.map-affiliation small{font-size:10px}.hero-map img{padding-top:32px}}
+/* App-like interaction: touch feedback and stable modal viewport */
+.section-tile{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.section-tile:active,.primary:active,.quiet:active,.outline:active{transform:scale(.985)}
+.sheet{overscroll-behavior:contain}
+.sheet-backdrop{overscroll-behavior:contain}
