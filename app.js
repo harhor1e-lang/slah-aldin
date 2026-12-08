@@ -200,7 +200,7 @@ const adminModules=[
  {id:"schedules",title:"الجداول والموارد الصفية",desc:"نماذج جداول تجريبية",icon:"▦"},
  {id:"archive",title:"الأرشيف",desc:"حفظ عناصر داخل جلسة المعاينة",icon:"▧"},
  {id:"reports",title:"التقارير والأدوات",desc:"ملخص نشاط المعاينة",icon:"▤"},
- {id:"memories",title:"الصور التذكارية",desc:"إضافة صور المناسبات واعتمادها للمعرض",icon:"▧"},{id:"system",title:"النظام والاتصال",desc:"حالة الخدمات والإعدادات للعرض فقط",icon:"⚙"}
+ {id:"memories",title:"الصور التذكارية",desc:"إضافة صور المناسبات واعتمادها للمعرض",icon:"▧"},{id:"system",title:"تغيير رمز الإدارة",desc:"تحديث رمز الدخول من داخل اللوحة",icon:"⚙"}
 ];
 const ADMIN_STORE_PREFIX="salahaldin_admin_";
 function adminRead(id){try{return JSON.parse(localStorage.getItem(ADMIN_STORE_PREFIX+id)||"[]")}catch(_){return []}}
