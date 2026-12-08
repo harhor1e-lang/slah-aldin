@@ -27,7 +27,7 @@
 ## 3. نماذج السجلات
 ### المنشورات
 ```json
-{"title":"عنوان التوجيه","body":"نص معتمد","status":"draft","visibility":"public","attachments":[],"createdAt":0,"updatedAt":0,"publishedAt":null,"createdBy":"auth-uid","updatedBy":"auth-uid"}
+{"title":"عنوان التوجيه","body":"نص معتمد","status":"published","visibility":"public","attachments":[],"createdAt":0,"updatedAt":0,"publishedAt":0,"createdBy":"auth-uid","updatedBy":"auth-uid"}
 ```
 ### موارد المكتبة
 ```json
@@ -77,3 +77,11 @@
 
 ## 8. بوابة الانتقال للتنفيذ
 قبل الربط الفعلي يلزم تحديد مشروع Firebase المعتمد، وتفعيل Authentication، ثم إعداد Realtime Database وStorage وقواعدهما. بعد ذلك تُختبر الصلاحيات في بيئة اختبار قبل نشر أي وظيفة إدارية.
+
+
+## 9. فصل المسودات عن المحتوى العام
+- أي سجل داخل `public/` يجب أن يكون منشوراً ومعتمداً ويحمل `status: "published"` و`visibility: "public"`.
+- لا تحفظ المسودات أو المحتوى الداخلي في `public/`؛ تحفظ تحت `private/drafts/` ولا يقرأها أو يكتبها إلا مدير يحمل custom claim موثوقاً.
+- استعلامات القوائم العامة تكون محدودة بـ `orderByChild("status").equalTo("published").limitToFirst(100)`.
+- قواعد Realtime Database تفرض خصائص السجلات العامة عند الكتابة؛ لا تعتمد على فلترة الواجهة لحماية المسودات.
+- قواعد Storage منفصلة، وتتحقق من بيانات metadata للملفات العامة. يجب اختبارها بالمحاكي قبل اعتمادها.
