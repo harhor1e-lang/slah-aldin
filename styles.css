@@ -476,3 +476,15 @@ body{background:#fff!important;color:#17283d!important}
 .admin-home-arrow{width:38px;height:38px;flex:0 0 38px;display:grid;place-items:center;border-radius:12px;background:#236e6920;color:#236e69;font-size:21px}
 @media(max-width:800px){.admin-home-shortcut{grid-column:1;grid-row:2;width:min(88%,540px);min-height:70px;margin:0 auto 8px;padding:13px 17px}}
 @media(prefers-reduced-motion:reduce){.admin-home-shortcut{transition:none}}
+
+/* Stage 71 — admin workflows */
+.published-collection,.private-submission{display:grid;gap:13px}
+.published-item{padding:15px;border:1px solid #e5e2d9;border-radius:15px;background:#fff;display:grid;gap:7px}
+.published-item b,.private-submission h3{color:#762333}.published-item p{margin:0;color:#536174;line-height:1.8;font-size:13px}
+.published-item small,.published-item time{color:#7c8793;font-size:11px}
+.private-submission{padding:16px;border:1px solid #e4dfd3;border-radius:18px;background:#fff}
+.reference-code{display:block;padding:13px;border:1px dashed #b49343;border-radius:12px;text-align:center;letter-spacing:2px;font-size:20px;color:#762333}
+.tracking-form{display:grid;gap:9px;padding-top:14px;border-top:1px solid #ece8df}
+.tracking-result{padding:8px;color:#405064;font-size:13px;line-height:1.8}
+.private-submission input,.private-submission textarea,.private-submission select,.tracking-form input,.admin-demo-record select,.admin-demo-record textarea{width:100%;padding:12px;border:1px solid #d9dce0;border-radius:11px;background:#fff;font:inherit}
+.admin-demo-record{display:grid;gap:9px}
