@@ -154,30 +154,86 @@ h1 em,.hero-copy h1 em{color:#8c1825!important}
 .sheet-backdrop{background:#26364d66!important}
 
 
-/* Map correction: keep Iraq fully inside its frame, north-up, and never RTL-mirrored */
-.hero-map{position:relative;display:grid;place-items:center;overflow:hidden;direction:ltr!important;isolation:isolate;}
-.hero-map img{position:absolute!important;left:50%!important;top:54%!important;width:94%!important;height:82%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;transform:translate(-50%,-50%)!important;rotate:0deg!important;scale:1!important;direction:ltr!important;}
-@media(max-width:800px){.hero-map img{top:57%!important;width:98%!important;height:78%!important;}}
-@media(max-width:480px){.hero-map img{top:59%!important;width:100%!important;height:76%!important;}}
-/* Signature motion detail: a restrained border shimmer, without expensive scroll effects */
-.hero-map:after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,transparent 22%,#d8b45a20 48%,#66b9b520 62%,transparent 78%);opacity:.65;mix-blend-mode:screen;}
-@media(prefers-reduced-motion:reduce){.hero-map:after{display:none}}
-
-
-/* Map rebuild: genuine frame-contained geometry; reserve clear space for the ministry label. */
-.map-stage{grid-template-columns:minmax(0,1.55fr) minmax(135px,.55fr)!important;align-items:stretch!important}
-.hero-map{height:clamp(300px,36vw,420px)!important;min-height:0!important;display:block!important;position:relative!important;overflow:hidden!important;direction:ltr!important;isolation:isolate!important}
-.hero-map img{position:absolute!important;inset:54px 10px 10px!important;width:calc(100% - 20px)!important;height:calc(100% - 64px)!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;display:block!important;padding:0!important;margin:0!important;transform:none!important;rotate:0deg!important;scale:1!important;animation:none!important;filter:drop-shadow(0 9px 13px #26364d12)!important}
-.map-affiliation{z-index:3!important;pointer-events:none!important;cursor:default!important;transform:translateX(50%)!important;max-width:calc(100% - 22px)!important}
-.map-affiliation:hover,.map-affiliation:focus-visible{transform:translateX(50%)!important;box-shadow:0 12px 30px #26364d12!important;border-color:#e4d5ad!important;outline:none!important}
+/* Single source of truth: Iraq map frame + signature motion */
+.map-stage{
+  display:grid!important;
+  grid-template-columns:minmax(0,1.55fr) minmax(118px,.45fr)!important;
+  align-items:stretch!important;
+  gap:clamp(8px,1.8vw,18px)!important;
+  width:100%;min-width:0;
+}
+.hero-map{
+  position:relative!important;
+  display:block!important;
+  height:clamp(245px,34vw,390px)!important;
+  min-height:0!important;width:100%!important;
+  overflow:hidden!important;
+  direction:ltr!important;
+  isolation:isolate!important;
+  border:1px solid #e6e9ef!important;
+  border-radius:clamp(17px,2vw,28px)!important;
+}
+.hero-map img{
+  position:absolute!important;
+  inset:58px 8px 8px!important;
+  display:block!important;
+  width:calc(100% - 16px)!important;
+  height:calc(100% - 66px)!important;
+  max-width:none!important;max-height:none!important;
+  object-fit:contain!important;object-position:center!important;
+  padding:0!important;margin:0!important;
+  transform:none!important;rotate:0deg!important;scale:1!important;
+  direction:ltr!important;
+  animation:none!important;
+  filter:drop-shadow(0 9px 13px #26364d12)!important;
+}
+.map-affiliation{
+  z-index:3!important;pointer-events:none!important;cursor:default!important;
+  transform:translateX(50%)!important;
+  max-width:calc(100% - 18px)!important;
+}
+.map-affiliation:hover,.map-affiliation:focus-visible{
+  transform:translateX(50%)!important;outline:none!important;
+}
 .affiliation-open{display:none!important}
-.location-model{position:relative!important;overflow:hidden!important;cursor:default!important;pointer-events:none!important;justify-self:stretch!important;width:100%!important;min-height:100%!important}
-.location-model:before{content:"";position:absolute;inset:8px;border:1px solid #66b9b540;border-radius:inherit;pointer-events:none;animation:schoolPulse 4.8s ease-in-out infinite}
-.location-model:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#d8b45a12 50%,transparent 65%);transform:translateX(-110%);animation:schoolSweep 7s ease-in-out infinite;pointer-events:none}
+.location-model{
+  position:relative!important;overflow:hidden!important;
+  cursor:default!important;pointer-events:none!important;
+  justify-self:stretch!important;width:100%!important;min-height:100%!important;
+}
+.location-model:before{
+  content:"";position:absolute;inset:8px;border:1px solid #66b9b540;
+  border-radius:inherit;pointer-events:none;animation:schoolPulse 4.8s ease-in-out infinite;
+}
+.location-model:after{
+  content:"";position:absolute;inset:0;
+  background:linear-gradient(115deg,transparent 35%,#d8b45a12 50%,transparent 65%);
+  transform:translateX(-110%);animation:schoolSweep 7s ease-in-out infinite;
+  pointer-events:none;
+}
 .location-orb{animation:locationFloat 5.5s ease-in-out infinite,schoolGlow 3.8s ease-in-out infinite!important}
 @keyframes schoolPulse{0%,100%{opacity:.35;transform:scale(.985)}50%{opacity:.9;transform:scale(1)}}
 @keyframes schoolSweep{0%,55%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
 @keyframes schoolGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
-@media(max-width:800px){.map-stage{grid-template-columns:minmax(0,1fr) 118px!important;gap:8px!important}.hero-map{height:285px!important}.hero-map img{inset:49px 6px 7px!important;width:calc(100% - 12px)!important;height:calc(100% - 56px)!important}.location-model{min-height:200px!important}}
-@media(max-width:480px){.map-stage{grid-template-columns:minmax(0,1fr) 94px!important;gap:6px!important}.hero-map{height:235px!important;border-radius:17px!important}.hero-map img{inset:46px 3px 5px!important;width:calc(100% - 6px)!important;height:calc(100% - 51px)!important}.map-affiliation{top:6px!important;padding:7px 8px!important}.map-affiliation b{font-size:10px!important}.map-affiliation small{font-size:9px!important}.location-model{min-height:170px!important;padding:8px 4px!important}.location-orb{width:65px!important;height:65px!important}.orb-pin{top:15px!important;left:22px!important;width:21px!important;height:21px!important}.orb-pin i{inset:6px!important}.location-label{font-size:9px!important}.location-hint,.model-caption{font-size:8px!important}}
-@media(prefers-reduced-motion:reduce){.location-model:before,.location-model:after,.location-orb{animation:none!important}.hero-map img{animation:none!important}}
+@media(max-width:800px){
+  .map-stage{grid-template-columns:minmax(0,1fr) 108px!important;gap:7px!important}
+  .hero-map{height:270px!important}
+  .hero-map img{inset:52px 5px 6px!important;width:calc(100% - 10px)!important;height:calc(100% - 58px)!important}
+  .location-model{min-height:190px!important}
+}
+@media(max-width:480px){
+  .map-stage{grid-template-columns:minmax(0,1fr) 88px!important;gap:5px!important}
+  .hero-map{height:228px!important;border-radius:16px!important}
+  .hero-map img{inset:48px 3px 5px!important;width:calc(100% - 6px)!important;height:calc(100% - 53px)!important}
+  .map-affiliation{top:5px!important;padding:6px 7px!important;gap:5px!important}
+  .map-affiliation b{font-size:10px!important}.map-affiliation small{font-size:9px!important}
+  .location-model{min-height:165px!important;padding:8px 3px!important}
+  .location-orb{width:62px!important;height:62px!important}
+  .orb-pin{top:14px!important;left:21px!important;width:20px!important;height:20px!important}
+  .orb-pin i{inset:6px!important}
+  .location-label{font-size:9px!important}.location-hint,.model-caption{font-size:8px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .location-model:before,.location-model:after,.location-orb{animation:none!important}
+  .hero-map img{animation:none!important}
+}
