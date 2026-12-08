@@ -1,0 +1,57 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "public": {
+      "notices": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$noticeId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true",
+          ".validate": "newData.hasChildren(['title', 'body', 'status', 'visibility', 'updatedAt'])",
+          "title": { ".validate": "newData.isString() && newData.val().length <= 180" },
+          "body": { ".validate": "newData.isString() && newData.val().length <= 12000" },
+          "status": { ".validate": "newData.val() === 'draft' || newData.val() === 'published' || newData.val() === 'archived'" },
+          "visibility": { ".validate": "newData.val() === 'public' || newData.val() === 'internal'" },
+          "$other": { ".validate": true }
+        }
+      },
+      "library": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$resourceId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true"
+        }
+      },
+      "schedules": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$scheduleId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true"
+        }
+      },
+      "staff": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$staffId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true"
+        }
+      },
+      "calendar": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$eventId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "roles": { ".read": false, ".write": false },
+    "audit": { ".read": false, ".write": false }
+  }
+}
