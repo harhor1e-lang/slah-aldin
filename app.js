@@ -27,7 +27,7 @@ let activeSection=null,sectionTrail=[];async function renderChannelPosts(channel
   try{
    const db=window.schoolBackend&&window.schoolBackend.database;
    if(!db)throw new Error("خدمة قاعدة البيانات غير مهيأة.");
-   const snapshot=await db.ref("public/notices").orderByChild("status").equalTo("published").limitToFirst(100).once("value");
+   const snapshot=await db.ref("public/notices").orderByChild("status").equalTo("published").limitToLast(100).once("value");
    const records=[];
    snapshot.forEach(child=>{
     const item=child.val()||{};
