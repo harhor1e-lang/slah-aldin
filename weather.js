@@ -4,7 +4,15 @@
   const scene = document.querySelector(".weather-scene");
   if (!scene) return;
 
-  scene.innerHTML = '<span class="weather-label">أجواء بغداد</span><span class="weather-sky" aria-hidden="true"><i class="weather-sun"></i><i class="weather-moon"></i><i class="weather-cloud cloud-one"></i><i class="weather-cloud cloud-two"></i><i class="weather-rain"></i><i class="weather-stars"></i><i class="weather-haze"></i></span><span class="weather-condition" aria-live="polite">الطقس غير متاح حالياً</span>';
+  scene.innerHTML = '<span class="weather-label">أجواء بغداد</span><span class="weather-date" dir="ltr"></span><span class="weather-sky" aria-hidden="true"><i class="weather-sun"></i><i class="weather-moon"></i><i class="weather-cloud cloud-one"></i><i class="weather-cloud cloud-two"></i><i class="weather-rain"></i><i class="weather-stars"></i><i class="weather-haze"></i><i class="weather-wind"></i></span><span class="weather-condition" aria-live="polite">يتم جلب حالة الطقس…</span>';
+  const dateNode = scene.querySelector(".weather-date");
+  function updateBaghdadDate() {
+    const date = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Baghdad",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date());
+    dateNode.textContent = date;
+    dateNode.setAttribute("aria-label", "تاريخ بغداد " + date);
+  }
+  updateBaghdadDate();
+  window.setInterval(updateBaghdadDate, 60 * 1000);
 
   const setState = (weather, phase, label) => {
     root.dataset.weather = weather;
