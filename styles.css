@@ -268,3 +268,35 @@ html[data-weather="snow"] .weather-snow i{opacity:.8}
 .topbar,#app,footer,.sheet-backdrop{position:relative;z-index:2}.ambient{z-index:1!important}
 @media(max-width:600px){.weather-cloud{filter:blur(13px);opacity:calc(.1 + var(--weather-cloud,.25)*.4)}.weather-scene:after{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.weather-scene *{animation:none!important;transition:none!important}.weather-rain,.weather-snow{opacity:.2}.weather-cloud{opacity:.2}}
+
+
+/* Minimal weather terrain card: keep the entire school interface pure white. */
+html,body{background:#fff!important}
+.weather-scene{position:relative!important;inset:auto!important;z-index:1!important;pointer-events:none!important;contain:paint!important;display:grid!important;grid-template-columns:1fr auto!important;grid-template-rows:auto 46px auto!important;align-items:center!important;gap:3px 10px!important;width:min(100%,360px)!important;min-height:88px!important;margin:18px 0 4px!important;padding:10px 14px!important;overflow:hidden!important;border:1px solid #e9edf2!important;border-radius:17px!important;background:#fff!important;box-shadow:0 7px 22px #26364d08!important;color:#526174!important}
+.weather-scene:before,.weather-scene:after{content:none!important}
+.weather-label{grid-column:1;grid-row:1;font-size:10px;font-weight:700;letter-spacing:.02em;color:#8c1825}
+.weather-condition{grid-column:1;grid-row:3;font-size:11px;font-weight:600;color:#526174}
+.weather-sky{position:relative!important;grid-column:2;grid-row:1/4!important;width:126px;height:62px;overflow:hidden;border-radius:12px;background:linear-gradient(#f5faff,#fff)!important;transition:background .5s ease}
+.weather-sun{position:absolute;width:23px;height:23px;right:26px;top:10px;border-radius:50%;background:#f4d68a;box-shadow:0 0 0 7px #f4d68a24,0 0 18px #f4d68a66;animation:miniSun 5s ease-in-out infinite}
+.weather-moon{position:absolute;width:18px;height:18px;right:28px;top:10px;border-radius:50%;background:#dbe4f5;box-shadow:0 0 0 6px #dbe4f520;opacity:0}
+.weather-cloud{position:absolute;bottom:13px;width:44px;height:15px;border-radius:20px;background:#e3ebf2;box-shadow:8px -7px 0 -1px #e3ebf2,19px -3px 0 2px #e3ebf2;animation:miniCloud 12s ease-in-out infinite alternate}
+.cloud-one{left:12px}.cloud-two{left:66px;bottom:26px;transform:scale(.7);opacity:.7;animation-delay:-5s}
+.weather-rain{position:absolute;inset:0;opacity:0;background:repeating-linear-gradient(105deg,transparent 0 14px,#91b9d4 15px 16px,transparent 17px 25px);background-size:28px 42px;animation:miniRain .65s linear infinite}
+.weather-stars{position:absolute;inset:0;opacity:0;background:radial-gradient(circle at 20% 20%,#d5e1f8 1px,transparent 2px),radial-gradient(circle at 52% 32%,#d5e1f8 1px,transparent 2px),radial-gradient(circle at 74% 18%,#d5e1f8 1px,transparent 2px);background-size:50px 38px;animation:miniStars 3s ease-in-out infinite alternate}
+.weather-haze{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,#d9e1e999,#fff0);animation:miniHaze 6s ease-in-out infinite alternate}
+.weather-scene[data-weather="rain"] .weather-rain,.weather-scene[data-weather="drizzle"] .weather-rain,.weather-scene[data-weather="storm"] .weather-rain{opacity:.65}
+.weather-scene[data-weather="rain"] .weather-sky,.weather-scene[data-weather="storm"] .weather-sky{background:linear-gradient(#eaf0f5,#fff)!important}
+.weather-scene[data-weather="cloudy"] .weather-sun,.weather-scene[data-weather="fog"] .weather-sun,.weather-scene[data-weather="rain"] .weather-sun,.weather-scene[data-weather="storm"] .weather-sun{opacity:.15}
+.weather-scene[data-weather="fog"] .weather-haze,.weather-scene[data-weather="cloudy"] .weather-haze{opacity:.65}
+.weather-scene[data-phase="night"] .weather-sun{opacity:0}
+.weather-scene[data-phase="night"] .weather-moon{opacity:1}
+.weather-scene[data-phase="night"] .weather-sky{background:linear-gradient(#f3f6fc,#fff)!important}
+.weather-scene[data-phase="night"] .weather-stars{opacity:.9}
+.weather-scene[data-weather="neutral"] .weather-sky{background:#f8fafc!important}
+@keyframes miniSun{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes miniCloud{0%{translate:0 0}100%{translate:12px -2px}}
+@keyframes miniRain{to{background-position:0 42px}}
+@keyframes miniStars{from{opacity:.45}to{opacity:1}}
+@keyframes miniHaze{from{transform:translateX(-7px)}to{transform:translateX(7px)}}
+@media(max-width:600px){.weather-scene{width:min(100%,310px)!important;min-height:82px!important;padding:8px 11px!important}.weather-sky{width:108px;height:58px}}
+@media(prefers-reduced-motion:reduce){.weather-scene *{animation:none!important;transition:none!important}}
