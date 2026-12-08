@@ -75,3 +75,58 @@
 @media(max-width:800px){.map-stage{grid-template-columns:minmax(0,1fr) minmax(120px,.43fr);gap:9px}.hero-map{border-radius:21px}.hero-map:before{inset:9px;border-radius:15px}.hero-map img{width:94%;height:94%;padding-top:46px}.map-affiliation{top:8px;gap:7px}.map-affiliation:hover,.map-affiliation:focus-visible{transform:translateX(50%) translateY(-2px)}}
 @media(max-width:480px){.map-stage{grid-template-columns:minmax(0,1fr) 106px;gap:5px}.hero-map{height:225px;border-radius:17px}.hero-map:before{inset:7px;border-radius:12px}.hero-map img{width:100%;height:100%;padding-top:48px}.map-affiliation{top:6px;padding:7px 8px!important;gap:5px}.map-affiliation b{font-size:10px!important}.map-affiliation small{font-size:9px!important}.affiliation-open{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.map-affiliation{transition:none}}
+
+
+/* Light school identity palette: white-led, with official burgundy, gold and teal */
+:root{--navy:#26364d;--gold:#d8b45a;--burgundy:#8c1825;--teal:#66b9b5;--ease:cubic-bezier(.2,.75,.2,1);color-scheme:light}
+body{background:#fff;color:#26364d}
+.ambient{opacity:.11;filter:blur(95px)}
+.ambient-a{background:#66b9b5}.ambient-b{background:#d8b45a}
+.topbar{background:#ffffffd9;border-bottom-color:#e8eaf0;backdrop-filter:blur(18px)}
+.brand small{color:#758195}
+.profile-btn{background:#f4f6f9;border-color:#e3e7ed;color:#26364d}
+.profile-icon{background:#8c1825;color:#fff}
+.eyebrow,.section-kicker{color:#8c1825}
+.eyebrow i{background:#66b9b5;box-shadow:0 0 12px #66b9b580}
+.hero-copy p,.welcome>p,.admin-strip p{color:#667085}
+h1 em,.hero-copy h1 em{color:#8c1825}
+.hero-logo{box-shadow:0 30px 85px #d8b45a20,0 0 0 16px #26364d06}
+.orbit{border-color:#d8b45a70}.orbit-two{border-color:#66b9b555}
+.floating-note{background:#ffffffdc;border-color:#e4e7ed;color:#526071;box-shadow:0 10px 30px #26364d0d}
+.primary{background:#8c1825;color:#fff;box-shadow:0 8px 20px #8c182520}
+.quiet{background:#f4f6f9;border-color:#e2e6ed;color:#26364d}
+.scroll-hint{color:#7b8798}.scroll-hint span{background:#d8b45a}
+.section-tile{background:#fff;border-color:#e6e9ef;box-shadow:0 8px 28px #26364d08;color:#26364d}
+.section-tile:hover,.section-tile:focus-visible{border-color:#d8b45a;background:#fff;box-shadow:0 16px 38px #26364d12}
+.tile-wide{background:linear-gradient(120deg,#fff,#f8f9fb 72%);border-color:#e4e7ed}
+.tile-index{color:#8a95a5}.tile-symbol,.tile-arrow{color:#8c1825}
+.section-tile p{color:#667085}
+.tile-accent{background:linear-gradient(135deg,#fff,#f7fbfa);border-color:#dcebe9}
+.admin-strip{background:linear-gradient(105deg,#fff8e8,#fff);border-color:#e8d8ad}
+.outline{color:#8c1825;border-color:#8c1825}
+.closing{border-top-color:#e8eaf0}
+.closing img{background:#f4f6f9;border:1px solid #e8eaf0}
+footer{border-top-color:#e8eaf0;color:#7b8798;background:#fff}
+footer button{color:#526071}
+.status i{background:#66b9b5}
+.sheet-backdrop{background:#26364d66}
+.sheet-return{background:#8c1825;color:#fff}
+.contact-heading{color:#26364d}
+.contact-link{background:#f4f6f9;border-color:#e3e7ed;color:#26364d}
+.contact-link:hover,.contact-link:focus-visible{background:#fff;outline-color:#d8b45a}
+.contact-link span{color:#8c1825}
+.admin-contact{background:#f4f6f9;border-color:#e3e7ed}
+.admin-contact h3{color:#26364d}.admin-contact p{color:#667085}
+.contact-primary{background:#8c1825;color:#fff}
+.contact-signature{color:#667085}
+.map-affiliation{background:linear-gradient(120deg,#ffffffed,#f4f6f9ed);border-color:#e4d5ad;box-shadow:0 12px 30px #26364d12}
+.map-affiliation b{color:#26364d}.map-affiliation small{color:#667085}
+.affiliation-mark{background:#d8b45a24;color:#8c1825}
+.affiliation-open{color:#8c1825}
+.hero-map{border-color:#e6e9ef;background:radial-gradient(ellipse at 50% 54%,#66b9b51b 0%,#f4f6f9 50%,#fff 78%)}
+.hero-map:before{border-color:#d8b45a40}
+.hero-map img{filter:drop-shadow(0 12px 18px #26364d12)}
+.location-model{background:linear-gradient(155deg,#fff 0%,#f4f6f9 55%,#edf6f5 100%);border-color:#e2d4ad;box-shadow:0 15px 35px #26364d12,inset 0 1px #fff}
+.location-model:hover,.location-model:focus-visible{border-color:#d8b45a;box-shadow:0 18px 40px #26364d18,0 0 0 3px #d8b45a20}
+.model-caption{color:#667085}.location-label{color:#8c1825}.location-hint{color:#7b8798}
+@media(prefers-reduced-motion:reduce){.location-model{transition:none}}
