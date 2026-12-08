@@ -1,27 +1,83 @@
 const sections={library:{title:"المكتبة الدراسية",kicker:"المصادر والمواد",description:"المكتبة مرتبة حسب المرحلة والصف والمادة. ستظهر الملفات المنشورة بعد ربط قاعدة المحتوى المدرسية.",message:"لا توجد مواد مرتبطة حالياً. عند ربط مكتبة المدرسة ستظهر الكتب والملازم والملخصات."},schedule:{title:"جدول الدروس",kicker:"الوقت والتنظيم",description:"جدول أسبوعي واضح حسب الصف والشعبة.",message:"الجدول الرسمي لم يُربط بعد. لن نعرض مواعيد تجريبية على أنها جدول المدرسة."},notices:{title:"التوجيهات المدرسية",kicker:"القناة الأولى · توجيهات الإدارة",description:"القناة الرسمية لتوجيهات وتعليمات إدارة المدرسة.",channel:"school"},guidance:{title:"المرشد التربوي (أ. أحمد زبون الساعدي)",kicker:"القناة الثانية · الإرشاد التربوي",description:"مساحة مستقلة للإرشادات والتوجيهات التربوية المنشورة للطلبة.",channel:"guidance"},staff:{title:"الكادر التدريسي",kicker:"إدارة ومدرسون",description:"الأسماء والمواد حسب المرحلة، مع اعتماد البيانات قبل نشرها.",staff:true},calendar:{title:"التقويم والفعاليات",kicker:"مواعيد المدرسة",description:"مواعيد الامتحانات والأنشطة والإعلانات الزمنية.",message:"التقويم بانتظار ربط المواعيد المعتمدة من إدارة المدرسة."},assistant:{title:"المساعد المدرسي",kicker:"دليل المنصة",description:"يساعدك على معرفة الأقسام والخدمات المتاحة داخل التطبيق.",message:"يمكنك فتح المكتبة الدراسية، جدول الدروس، التوجيهات، الكادر أو التقويم من الرئيسية. المساعد الذكي سيعتمد لاحقاً على معلومات المدرسة المنشورة ويشير إلى مصادرها."},admin:{title:"بوابة الإدارة",kicker:"دخول مخوّل فقط",description:"إدارة النشر والمرفقات وسجلات الطلاب تحتاج تحققاً وصلاحيات من الخادم.",message:"بوابة الإدارة لن تفتح قبل إعداد المصادقة والتحقق الآمن. لا توجد كلمة مرور تجريبية أو صلاحية مخفية داخل الواجهة."},account:{title:"حساب الطالب",kicker:"هوية مدرسية",description:"الدخول إلى الخدمات الداخلية يتطلب حساباً مدرسياً موثّقاً.",message:"تسجيل الحساب وربطه بالتحقق المدرسي قيد بناء طبقة المصادقة. لا تدخل بيانات شخصية في واجهة غير متصلة بخدمة آمنة."},about:{title:"عن التطبيق",kicker:"إعدادية صلاح الدين للبنين",description:"معلومات عن التطبيق المدرسي.",message:"تطبيق إعدادية صلاح الدين للبنين."},apps:{title:"قائمة التطبيقات",kicker:"مركز التشغيل المدرسي",description:"اختر مساحة مستقلة؛ لا تُعرض الخدمات كلها على الشاشة الرئيسية.",apps:true},contact:{title:"تواصل مع المدرسة",kicker:"قنوات المدرسة",description:"اختر قناة التواصل المناسبة. قنوات التبليغات والمراحل تفتح مباشرة، أما طلبات الإدارة فتُرسل كتابةً عبر واتساب فقط.",contact:true}};
 const backdrop=document.querySelector("#backdrop"),title=document.querySelector("#sheet-title"),kicker=document.querySelector("#sheet-kicker"),description=document.querySelector("#sheet-description"),content=document.querySelector("#sheet-content");let lastFocus=null;
 let activeSection=null,sectionTrail=[];async function renderChannelPosts(channelKey){
- const loading=document.createElement("div");loading.className="empty-state";loading.textContent="جارٍ تحميل المنشورات المنشورة...";content.append(loading);
- try{
-  const db=window.schoolBackend&&window.schoolBackend.database;
-  if(!db)throw new Error("خدمة قاعدة البيانات غير مهيأة.");
-  const snapshot=await db.ref("public/notices").orderByChild("status").equalTo("published").limitToFirst(100).once("value");
-  const records=[];snapshot.forEach(child=>{const item=child.val()||{};const key=String(item.channel||item.channelKey||item.category||"").toLowerCase();const isSchool=["school","admin","notices","التوجيهات المدرسية"].includes(key);const isGuidance=["guidance","counselor","الإرشاد","الارشاد"].includes(key);if(item.visibility==="public"&&((channelKey==="school"&&isSchool)||(channelKey==="guidance"&&isGuidance)))records.push({id:child.key,...item});});
-  records.sort((x,y)=>Number(y.publishedAt||y.updatedAt||y.createdAt||0)-Number(x.publishedAt||x.updatedAt||x.createdAt||0));
-  loading.remove();
-  if(!records.length){const empty=document.createElement("div");empty.className="empty-state";empty.textContent="لا توجد منشورات منشورة في هذه القناة حالياً.";content.append(empty);return;}
-  records.forEach(post=>{
-   const card=document.createElement("article");card.className="channel-post";
-   const meta=document.createElement("div");meta.className="channel-post-meta";meta.textContent=channelKey==="guidance"?"إرشاد تربوي":"توجيه مدرسي";card.append(meta);
-   if(post.title){const heading=document.createElement("h3");heading.textContent=String(post.title);card.append(heading);}
-   const body=document.createElement("p");body.textContent=String(post.body||post.text||"");card.append(body);
-   const imageUrl=post.imageUrl||post.image||post.attachmentUrl;
-   if(typeof imageUrl==="string"){try{const url=new URL(imageUrl,location.href);if(["https:","http:"].includes(url.protocol)){const img=document.createElement("img");img.src=url.href;img.alt=post.title||"مرفق التوجيه";img.loading="lazy";card.append(img);}}catch(_){}}
-   const dateValue=post.publishedAt||post.updatedAt||post.createdAt;
-   if(dateValue){const date=document.createElement("time");date.className="channel-post-date";const parsed=typeof dateValue==="number"?new Date(dateValue<1e12?dateValue*1000:dateValue):new Date(dateValue);if(!Number.isNaN(parsed.getTime())){date.dateTime=parsed.toISOString();date.textContent=new Intl.DateTimeFormat("ar-IQ",{dateStyle:"medium"}).format(parsed);card.append(date);}}
-   content.append(card);
-  });
- }catch(error){loading.textContent="تعذر تحميل المنشورات حالياً. تحقق من اتصال قاعدة البيانات وصلاحية القراءة العامة.";console.warn("[School channels]",error);}
+ const config=channelKey==="guidance"?{name:"المرشد التربوي",subtitle:"أ. أحمد زبون الساعدي",description:"الإرشادات التربوية والدعم المدرسي والإعلانات الخاصة بالطلبة.",avatar:"م",kind:"guidance"}:{name:"التوجيهات المدرسية",subtitle:"إدارة إعدادية صلاح الدين للبنين",description:"الإعلانات والتعليمات والتوجيهات الرسمية المعتمدة من إدارة المدرسة.",avatar:"ص",kind:"school"};
+ const shell=document.createElement("section");shell.className="channel-shell";shell.dataset.channel=channelKey;
+ const cover=document.createElement("div");cover.className="channel-cover";
+ const identity=document.createElement("div");identity.className="channel-identity";
+ const avatar=document.createElement("div");avatar.className="channel-avatar";avatar.textContent=config.avatar;avatar.setAttribute("aria-hidden","true");
+ const identityText=document.createElement("div");identityText.className="channel-identity-text";
+ const name=document.createElement("h3");name.textContent=config.name;
+ const subtitle=document.createElement("p");subtitle.textContent=config.subtitle;
+ identityText.append(name,subtitle);identity.append(avatar,identityText);
+ const about=document.createElement("p");about.className="channel-about";about.textContent=config.description;
+ const tools=document.createElement("div");tools.className="channel-toolbar";
+ const feedLabel=document.createElement("div");feedLabel.className="channel-feed-label";
+ const feedTitle=document.createElement("b");feedTitle.textContent="منشورات القناة";
+ const feedHint=document.createElement("small");feedHint.textContent="الأحدث أولاً · قناة إعلانات للقراءة";
+ feedLabel.append(feedTitle,feedHint);
+ const refresh=document.createElement("button");refresh.type="button";refresh.className="channel-refresh";refresh.textContent="تحديث ↻";refresh.setAttribute("aria-label","تحديث منشورات القناة");
+ tools.append(feedLabel,refresh);
+ const feed=document.createElement("div");feed.className="channel-feed";feed.setAttribute("aria-live","polite");
+ shell.append(cover,identity,about,tools,feed);content.append(shell);
+ async function load(){
+  feed.replaceChildren();
+  const loading=document.createElement("div");loading.className="channel-state";loading.textContent="جارٍ جلب آخر المنشورات...";feed.append(loading);
+  refresh.disabled=true;refresh.textContent="جارٍ التحديث…";
+  try{
+   const db=window.schoolBackend&&window.schoolBackend.database;
+   if(!db)throw new Error("خدمة قاعدة البيانات غير مهيأة.");
+   const snapshot=await db.ref("public/notices").orderByChild("status").equalTo("published").limitToFirst(100).once("value");
+   const records=[];
+   snapshot.forEach(child=>{
+    const item=child.val()||{};
+    const key=String(item.channel||item.channelKey||item.category||"").toLowerCase();
+    const isSchool=["school","admin","notices","التوجيهات المدرسية"].includes(key);
+    const isGuidance=["guidance","counselor","الإرشاد","الارشاد"].includes(key);
+    if(item.visibility==="public"&&((channelKey==="school"&&isSchool)||(channelKey==="guidance"&&isGuidance)))records.push({id:child.key,...item});
+   });
+   records.sort((x,y)=>Number(y.publishedAt||y.updatedAt||y.createdAt||0)-Number(x.publishedAt||x.updatedAt||x.createdAt||0));
+   feed.replaceChildren();
+   if(!records.length){
+    const empty=document.createElement("div");empty.className="channel-state channel-empty";
+    const mark=document.createElement("span");mark.className="channel-empty-mark";mark.textContent="▤";
+    const heading=document.createElement("b");heading.textContent="القناة جاهزة لاستقبال المنشورات";
+    const message=document.createElement("p");message.textContent=channelKey==="guidance"?"لم تُنشر إرشادات تربوية في هذه القناة بعد. ستظهر هنا فور اعتمادها ونشرها.":"لم تصدر توجيهات منشورة في هذه القناة بعد. ستظهر الإعلانات الرسمية هنا عند نشرها.";
+    empty.append(mark,heading,message);feed.append(empty);return;
+   }
+   records.forEach(post=>{
+    const card=document.createElement("article");card.className="channel-post";
+    const head=document.createElement("div");head.className="channel-post-head";
+    const author=document.createElement("div");author.className="channel-post-author";
+    const authorMark=document.createElement("span");authorMark.className="channel-post-author-mark";authorMark.textContent=config.avatar;
+    const authorName=document.createElement("b");authorName.textContent=config.subtitle;
+    author.append(authorMark,authorName);head.append(author);
+    const dateValue=post.publishedAt||post.updatedAt||post.createdAt;
+    if(dateValue){
+     const date=document.createElement("time");date.className="channel-post-date";
+     const parsed=typeof dateValue==="number"?new Date(dateValue<1e12?dateValue*1000:dateValue):new Date(dateValue);
+     if(!Number.isNaN(parsed.getTime())){date.dateTime=parsed.toISOString();date.textContent=new Intl.DateTimeFormat("ar-IQ",{dateStyle:"medium",timeStyle:"short"}).format(parsed);head.append(date);}
+    }
+    card.append(head);
+    if(post.title){const heading=document.createElement("h4");heading.className="channel-post-title";heading.textContent=String(post.title);card.append(heading);}
+    const bodyText=post.body||post.text||post.message||"";
+    if(bodyText){const body=document.createElement("p");body.className="channel-post-body";body.textContent=String(bodyText);card.append(body);}
+    const imageUrl=post.imageUrl||post.image||post.attachmentUrl;
+    if(typeof imageUrl==="string"&&imageUrl){
+     try{const url=new URL(imageUrl,location.href);if(["https:","http:"].includes(url.protocol)){
+      if(/\.(?:png|jpe?g|webp|gif)(?:$|\?)/i.test(url.href)||post.imageUrl||post.image){
+       const img=document.createElement("img");img.src=url.href;img.alt=post.title||"مرفق القناة";img.loading="lazy";img.decoding="async";card.append(img);
+      }else{const link=document.createElement("a");link.className="channel-attachment";link.href=url.href;link.target="_blank";link.rel="noopener noreferrer";link.textContent="فتح المرفق ↗";card.append(link);}
+     }}catch(_){}
+    }
+    feed.append(card);
+   });
+  }catch(error){
+   feed.replaceChildren();const failed=document.createElement("div");failed.className="channel-state channel-error";failed.textContent="تعذر تحميل منشورات القناة حالياً. قد تكون خدمة القراءة أو صلاحيات قاعدة البيانات غير مهيأة بعد.";feed.append(failed);console.warn("[School channels]",error);
+  }finally{refresh.disabled=false;refresh.textContent="تحديث ↻";}
+ }
+ refresh.addEventListener("click",load);
+ load();
 }
 function openSection(id,fromHistory=false){const s=sections[id]||sections.about;if(!fromHistory&&activeSection&&activeSection!==id)sectionTrail.push(activeSection);activeSection=id;lastFocus=document.activeElement;title.textContent=s.title;kicker.textContent=s.kicker;description.textContent=s.description;content.replaceChildren();if(s.apps){const categories=[{name:"الدراسة",items:[["المكتبة الدراسية","library","كتب ومواد ومراجعات"],["جدول الدروس","schedule","الجدول حسب الصف والشعبة"],["الكادر التدريسي","staff","الإدارة والمدرسون"]]},{name:"المدرسة",items:[["التوجيهات المدرسية","notices","قناة توجيهات الإدارة"],["المرشد التربوي (أ. أحمد زبون الساعدي)","guidance","قناة الإرشادات التربوية"],["التقويم والفعاليات","calendar","المواعيد والأنشطة"],["تواصل مع المدرسة","contact","القنوات المدرسية"]]},{name:"المساحات الخاصة",items:[["المساعد المدرسي","assistant","دليل وخدمات التطبيق"],["حساب الطالب","account","هوية وخدمات الطالب"],["بوابة الإدارة","admin","للمخولين فقط"],["عن التطبيق","about","معلومات المنصة"]]}];categories.forEach((group,index)=>{const heading=document.createElement("h3");heading.className="app-category-title";heading.textContent=group.name;content.append(heading);const grid=document.createElement("div");grid.className="app-menu-grid";group.items.forEach(([name,id,detail],n)=>{const button=document.createElement("button");button.className="app-menu-item";button.type="button";button.dataset.open=id;button.style.setProperty("--launch-delay",(index*4+n)*35+"ms");const icon=document.createElement("span");icon.className="app-menu-icon";icon.setAttribute("aria-hidden","true");icon.textContent=["➤","▤","◷","⌘","▧","▦","◎","✳","◉","◇","ⓘ"][index*4+n]||"◈";const title=document.createElement("b");title.textContent=name;const desc=document.createElement("small");desc.textContent=detail;button.append(icon,title,desc);button.addEventListener("click",()=>openSection(id));grid.append(button)});content.append(grid)});}else if(s.contact){const groups=[{heading:"قنوات التبليغات",items:[["قناة التبليغات العامة","https://t.me/SD_Alerts"],["تبليغات السادس العلمي","https://t.me/SD_6th"],["تبليغات الخامس العلمي","https://t.me/SD_5th"],["تبليغات الرابع العلمي","https://t.me/SD_4th"],["قناة التبليغات على واتساب","https://whatsapp.com/channel/0029Vb9JY3I8aKvAQoabMd0j"]]},{heading:"مجموعات المدرسة",items:[["مجموعة متطوعي المدرسة – الصيانة","https://chat.whatsapp.com/CL37DRkH6hy1UBdApFeyus?s=cl&p=a&iam=2"]]}];groups.forEach(group=>{const heading=document.createElement("h3");heading.className="contact-heading";heading.textContent=group.heading;content.append(heading);const list=document.createElement("div");list.className="contact-links";group.items.forEach(([label,url])=>{const a=document.createElement("a");a.className="contact-link";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;const arrow=document.createElement("span");arrow.textContent="↗";a.append(arrow);list.append(a)});content.append(list)});const admin=document.createElement("section");admin.className="admin-contact";const heading=document.createElement("h3");heading.textContent="رسالة إلى إدارة المدرسة";const intro=document.createElement("p");intro.textContent="للطلب المهم أو الشكوى أو المقترح أو طلب المساعدة: التواصل كتابياً عبر واتساب حصراً، وعدم الاتصال هاتفياً.";const number=document.createElement("p");number.className="admin-number";number.textContent="07763798303";const user=document.createElement("p");user.textContent="اليوزر: @mo_ak89";const steps=document.createElement("p");steps.textContent="يرجى كتابة الاسم الثلاثي، والصف والشعبة، ثم شرح الطلب أو المشكلة بوضوح.";const wa=document.createElement("a");wa.className="contact-primary";wa.href="https://wa.me/9647763798303";wa.target="_blank";wa.rel="noopener noreferrer";wa.textContent="فتح واتساب لإرسال رسالة";admin.append(heading,intro,number,user,steps,wa);content.append(admin);const sign=document.createElement("p");sign.className="contact-signature";sign.textContent="إدارة إعدادية صلاح الدين للبنين · المدير: م.م محمد أكرم الربيعي";content.append(sign)}else if(s.channel){renderChannelPosts(s.channel);}else if(s.staff){const rows=[["الإدارة","قيد اعتماد الأسماء"],["الرابع العلمي","المواد والكادر"],["الخامس العلمي","المواد والكادر"],["السادس العلمي","المواد والكادر"]],list=document.createElement("div");list.className="staff-list";rows.forEach(([a,b])=>{const row=document.createElement("div");row.className="staff-row";const strong=document.createElement("b"),small=document.createElement("small");strong.textContent=a;small.textContent=b;row.append(strong,small);list.append(row)});content.append(list);const note=document.createElement("p");note.className="empty-state";note.textContent="سيتم تحميل الأسماء المعتمدة من مصدر الإدارة، وعدم عرض بيانات غير مؤكدة.";content.append(note)}else{const box=document.createElement("div");box.className="empty-state";box.textContent=s.message;content.append(box)}backdrop.hidden=false;document.querySelector("#app").inert=true;document.body.style.overflow="hidden";if(!fromHistory)history.pushState({schoolSheet:id},"","#section-"+id);document.querySelector("#close-sheet").focus()}
 function closeSection(fromPop=false){if(backdrop.hidden)return;backdrop.hidden=true;activeSection=null;sectionTrail=[];document.querySelector("#app").inert=false;document.body.style.overflow="";if(!fromPop&&history.state&&history.state.schoolSheet)history.back();if(lastFocus&&lastFocus.focus)lastFocus.focus()}
