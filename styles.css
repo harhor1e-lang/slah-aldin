@@ -152,3 +152,13 @@ h1 em,.hero-copy h1 em{color:#8c1825!important}
 .location-model{background:linear-gradient(155deg,#fff 0%,#f4f6f9 55%,#edf6f5 100%)!important;border-color:#e2d4ad!important}
 .location-label{color:#8c1825!important}.location-hint,.model-caption{color:#667085!important}
 .sheet-backdrop{background:#26364d66!important}
+
+
+/* Map correction: keep Iraq fully inside its frame, north-up, and never RTL-mirrored */
+.hero-map{position:relative;display:grid;place-items:center;overflow:hidden;direction:ltr!important;isolation:isolate;}
+.hero-map img{position:absolute!important;left:50%!important;top:54%!important;width:94%!important;height:82%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important;transform:translate(-50%,-50%)!important;rotate:0deg!important;scale:1!important;direction:ltr!important;}
+@media(max-width:800px){.hero-map img{top:57%!important;width:98%!important;height:78%!important;}}
+@media(max-width:480px){.hero-map img{top:59%!important;width:100%!important;height:76%!important;}}
+/* Signature motion detail: a restrained border shimmer, without expensive scroll effects */
+.hero-map:after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,transparent 22%,#d8b45a20 48%,#66b9b520 62%,transparent 78%);opacity:.65;mix-blend-mode:screen;}
+@media(prefers-reduced-motion:reduce){.hero-map:after{display:none}}
