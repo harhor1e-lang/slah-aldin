@@ -116,8 +116,29 @@ function createMemoryCard(item,isDemo){
  card.append(body);return card;
 }
 async function renderBroadcast(){
- const panel=document.createElement("section");panel.className="broadcast-panel";const banner=document.createElement("div");banner.className="broadcast-banner";const live=document.createElement("span");live.className="broadcast-live";live.textContent="رسائل الإدارة";const symbol=document.createElement("span");symbol.className="broadcast-symbol";symbol.textContent="◉";symbol.setAttribute("aria-hidden","true");const heading=document.createElement("h3");heading.textContent="البث المباشر";const sub=document.createElement("p");sub.textContent="كل رسالة مهمة من إدارة المدرسة تظهر هنا بوضوح وفي مكان واحد.";banner.append(live,symbol,heading,sub);const feed=adminNode("div","broadcast-feed");feed.append(adminNode("p","broadcast-waiting","جارٍ تحميل الرسائل المنشورة…"));panel.append(banner,feed);content.append(panel);
- try{const db=window.schoolBackend&&window.schoolBackend.database;if(!db)throw new Error("Firebase غير مهيأ");const snap=await db.ref("public/notices").orderByChild("status").equalTo("published").limitToFirst(100).once("value");const rows=[];snap.forEach(child=>{const x=child.val()||{},channel=String(x.channel||x.channelKey||x.category||"").toLowerCase();if(x.visibility==="public"&&["school","admin","notices","التوجيهات المدرسية"].includes(channel))rows.push({id:child.key,...x});});rows.sort((a,b)=>Number(b.publishedAt||b.updatedAt||b.createdAt||0)-Number(a.publishedAt||a.updatedAt||a.createdAt||0));feed.replaceChildren();if(!rows.length){feed.append(adminNode("div","broadcast-message broadcast-waiting","لا توجد رسائل منشورة حالياً."));return;}rows.forEach(item=>{const card=adminNode("article","broadcast-message");card.append(adminNode("div","broadcast-message-meta","رسالة من إدارة المدرسة"),adminNode("h4","",item.title||"تنبيه مدرسي"),adminNode("p","",item.body||item.text||""));const timeValue=item.publishedAt||item.updatedAt||item.createdAt;if(timeValue)card.append(adminNode("time","",new Date(typeof timeValue==="number"&&timeValue<1e12?timeValue*1000:timeValue).toLocaleString("ar-IQ")));feed.append(card);});}catch(error){feed.replaceChildren(adminNode("p","broadcast-waiting","تعذر تحميل البث حالياً. تحقق من اتصال القراءة وصلاحيات Firebase."));console.warn("[School broadcast]",error);}
+ const panel=document.createElement("section");panel.className="broadcast-panel";
+ const banner=document.createElement("div");banner.className="broadcast-banner";
+ const live=document.createElement("span");live.className="broadcast-live";live.textContent="رسائل الإدارة";
+ const symbol=document.createElement("span");symbol.className="broadcast-symbol";symbol.textContent="◉";symbol.setAttribute("aria-hidden","true");
+ const heading=document.createElement("h3");heading.textContent="البث المباشر";
+ const sub=document.createElement("p");sub.textContent="الرسالة الرسمية التي تبثها إدارة المدرسة لجميع الزوار تظهر هنا.";
+ banner.append(live,symbol,heading,sub);
+ const feed=adminNode("div","broadcast-feed");feed.append(adminNode("p","broadcast-waiting","جارٍ تحميل رسالة الإدارة…"));
+ panel.append(banner,feed);content.append(panel);
+ try{
+  const db=window.schoolBackend&&window.schoolBackend.database;if(!db)throw new Error("Firebase غير مهيأ");
+  const snap=await db.ref("liveBroadcast").once("value"),item=snap.val()||{};
+  feed.replaceChildren();
+  const message=typeof item.message==="string"?item.message.trim().slice(0,500):"";
+  if(item.active!==true||!message){feed.append(adminNode("div","broadcast-message broadcast-waiting","لا توجد رسالة مباشرة منشورة حالياً."));return;}
+  const card=adminNode("article","broadcast-message");
+  card.append(adminNode("div","broadcast-message-meta","رسالة مباشرة من إدارة المدرسة"),adminNode("h4","","تنبيه الإدارة"),adminNode("p","",message));
+  if(item.updatedAt){const time=Number(item.updatedAt);if(Number.isFinite(time)&&time>0)card.append(adminNode("time","",new Date(time).toLocaleString("ar-IQ")));}
+  feed.append(card);
+ }catch(error){
+  feed.replaceChildren(adminNode("p","broadcast-waiting","تعذر تحميل رسالة البث حالياً. تحقق من اتصال القراءة وصلاحيات Firebase."));
+  console.warn("[School broadcast]",error);
+ }
 }
 const ADMIN_DEMO_PIN="2468";
 const adminDemoData={};
