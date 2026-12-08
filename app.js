@@ -199,7 +199,7 @@ function renderAdminModule(id,host){
   form.addEventListener("submit",e=>{
    e.preventDefault();
    const selected=fileInput.files&&fileInput.files[0];
-   if(!selected||!/^image\\/(jpeg|png|webp)$/.test(selected.type)){hint.textContent="اختر صورة بصيغة JPG أو PNG أو WebP.";return;}
+   if(!selected||!/^image\/(jpeg|png|webp)$/.test(selected.type)){hint.textContent="اختر صورة بصيغة JPG أو PNG أو WebP.";return;}
    if(selected.size>1200000){hint.textContent="حجم الصورة أكبر من 1.2 ميغابايت. اختر صورة أصغر للمعاينة.";return;}
    const reader=new FileReader();
    reader.onload=()=>{
