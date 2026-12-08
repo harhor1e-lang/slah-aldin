@@ -1,7 +1,7 @@
 /* School site update-safe service worker.
    Versioned cache + network-first for page and application files. */
 const CACHE_PREFIX = "salahaldin-shell-";
-const CACHE_NAME = CACHE_PREFIX + "v2";
+const CACHE_NAME = CACHE_PREFIX + "v3";
 const CORE_FILES = [
   "./",
   "./index.html",
@@ -41,7 +41,7 @@ self.addEventListener("fetch", event => {
   // This prevents a previous cached release from masking new commits.
   const isPageOrAppAsset =
     request.mode === "navigate" ||
-    /\\.(?:html|css|js|webmanifest)$/i.test(url.pathname);
+    /\.(?:html|css|js|webmanifest)$/i.test(url.pathname);
 
   if (isPageOrAppAsset) {
     event.respondWith(
