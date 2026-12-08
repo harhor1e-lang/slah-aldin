@@ -1,0 +1,30 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+    function isPublicPublished() {
+      return resource != null
+        && resource.metadata.visibility == 'public'
+        && resource.metadata.status == 'published';
+    }
+    match /library/{filePath=**} {
+      allow read: if isAdmin() || isPublicPublished();
+      allow write: if isAdmin()
+        && request.resource != null
+        && request.resource.size < 20 * 1024 * 1024
+        && request.resource.contentType.matches('application/pdf|image/(jpeg|png|webp)');
+    }
+    match /notices/{filePath=**} {
+      allow read: if isAdmin() || isPublicPublished();
+      allow write: if isAdmin()
+        && request.resource != null
+        && request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}
