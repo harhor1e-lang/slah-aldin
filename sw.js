@@ -7,6 +7,7 @@ const CORE_FILES = [
   "./index.html",
   "./styles.css",
   "./app.js",
+  "./weather.js",
   "./manifest.webmanifest",
   "./public/images/identity/school-logo-optimized.webp"
 ];
