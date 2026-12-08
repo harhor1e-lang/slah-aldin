@@ -1,7 +1,7 @@
 /* School site update-safe service worker.
    Versioned cache + network-first for page and application files. */
 const CACHE_PREFIX = "salahaldin-shell-";
-const CACHE_NAME = CACHE_PREFIX + "v12";
+const CACHE_NAME = CACHE_PREFIX + "v13";
 const CORE_FILES = [
   "./",
   "./index.html",
