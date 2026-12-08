@@ -171,17 +171,58 @@ async function renderPublishedCollection(id){
  content.append(shell);
 }
 function renderPrivateSubmission(kind){
- const msg=kind==="messages",store=msg?"salahaldin_correspondence_v1":"salahaldin_requests_v1",panel=adminNode("section","private-submission");
+ const msg=kind==="messages",panel=adminNode("section","private-submission");
  panel.append(adminNode("h3","",msg?"مراسلة الإدارة بسرية":"تقديم طلب للإدارة"));
- const form=adminNode("form","admin-editor-form"),tl=adminNode("label","admin-field-label",msg?"نوع المراسلة":"نوع الطلب"),type=document.createElement("select");
- (msg?["استفسار","مقترح","شكوى","طلب مساعدة"]:["طلب وثيقة","طلب إداري","استفسار","مقترح","أخرى"]).forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;type.append(o)});tl.append(type);
- const nl=adminNode("label","admin-field-label","الاسم (اختياري)"),name=document.createElement("input");name.maxLength=80;nl.append(name);
- const bl=adminNode("label","admin-field-label","اكتب رسالتك"),body=document.createElement("textarea");body.required=true;body.maxLength=1500;body.rows=5;bl.append(body);
- const submit=adminNode("button","admin-action-primary",msg?"إرسال للإدارة":"إرسال الطلب");submit.type="submit";form.append(tl,nl,bl,submit,adminNode("small","admin-file-info","سيظهر لك كود مرجعي لمتابعة الحالة على هذا الجهاز."));
- form.addEventListener("submit",e=>{e.preventDefault();const code="SD-"+Math.random().toString(36).slice(2,6).toUpperCase()+"-"+Date.now().toString().slice(-5),items=JSON.parse(localStorage.getItem(store)||"[]");items.unshift({code,type:type.value,name:name.value.trim(),body:body.value.trim(),status:"received",reply:"",createdAt:Date.now()});localStorage.setItem(store,JSON.stringify(items));form.replaceChildren(adminNode("h3","", "تم التسجيل في المعاينة"),adminNode("p","", "كود المتابعة الخاص بك:"),adminNode("strong","reference-code",code),adminNode("p","","احتفظ بالكود لمتابعة الحالة والرد على هذا الجهاز."))});
- panel.append(form);
- const track=adminNode("form","tracking-form");track.append(adminNode("h4","","متابعة باستخدام الكود"));const code=document.createElement("input");code.placeholder="أدخل كود المتابعة";code.required=true;const result=adminNode("div","tracking-result"),btn=adminNode("button","admin-action-secondary","عرض الحالة");btn.type="submit";track.append(code,btn,result);
- track.addEventListener("submit",e=>{e.preventDefault();const item=JSON.parse(localStorage.getItem(store)||"[]").find(x=>x.code===code.value.trim().toUpperCase());result.replaceChildren();if(!item){result.textContent="لم يتم العثور على الكود على هذا الجهاز.";return}result.append(adminNode("b","",({received:"وصلت للإدارة",in_review:"قيد المعالجة",answered:"تم الرد",closed:"مغلقة"})[item.status]||item.status),adminNode("p","",item.reply||"لا يوجد رد حتى الآن."))});panel.append(track);content.append(panel);
+ const form=adminNode("form","admin-editor-form");
+ const typeLabel=adminNode("label","admin-field-label",msg?"نوع المراسلة":"نوع الطلب"),type=document.createElement("select");
+ const options=msg?["استفسار","مقترح","شكوى","طلب مساعدة"]:["طلب وثيقة","طلب إداري","استفسار","مقترح","أخرى"];
+ options.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;type.append(o)});typeLabel.append(type);
+ const nameLabel=adminNode("label","admin-field-label","الاسم الكامل"),name=document.createElement("input");name.maxLength=100;name.required=true;name.autocomplete="name";nameLabel.append(name);
+ const phoneLabel=adminNode("label","admin-field-label","رقم للتواصل (اختياري)"),phone=document.createElement("input");phone.maxLength=40;phone.inputMode="tel";phone.autocomplete="tel";phoneLabel.append(phone);
+ const detailsLabel=adminNode("label","admin-field-label","اكتب التفاصيل"),details=document.createElement("textarea");details.required=true;details.maxLength=3000;details.minLength=10;details.rows=5;detailsLabel.append(details);
+ const hint=adminNode("small","admin-file-info",msg?"المراسلات السرية تحتاج تفعيل مسارها السحابي قبل إرسالها. لا تحفظ هذه الصفحة الرسالة محلياً.":"سيتم إرسال الطلب إلى خادم المدرسة وإرجاع رقم ورمز متابعة. احتفظ بهما بسرية.");
+ const submit=adminNode("button","admin-action-primary",msg?"إرسال مراسلة":"إرسال الطلب");submit.type="submit";
+ form.append(typeLabel,nameLabel,phoneLabel,detailsLabel,submit,hint);
+ const track=adminNode("form","tracking-form");track.append(adminNode("h4","","متابعة الطلب"));
+ const code=document.createElement("input");code.placeholder="رقم المتابعة SD-…";code.required=true;code.autocomplete="off";
+ const token=document.createElement("input");token.placeholder="رمز المتابعة السري";token.required=true;token.autocomplete="off";
+ const result=adminNode("div","tracking-result");const trackBtn=adminNode("button","admin-action-secondary","عرض الحالة");trackBtn.type="submit";track.append(code,token,trackBtn,result);
+ if(msg){
+  hint.textContent="مسار المراسلات السري غير مربوط بالخادم بعد؛ لن تُرسل أو تُخزّن الرسالة في هذه المعاينة.";
+  submit.disabled=true;form.append(hint);
+ }else{
+  form.addEventListener("submit",async e=>{
+   e.preventDefault();if(submit.disabled)return;
+   const client=window.schoolBackend&&window.schoolBackend.supabase;
+   if(!client){hint.textContent="الخدمة غير مهيأة. لم يتم إرسال الطلب.";return}
+   const typeMap={"طلب وثيقة":"document","طلب إداري":"enrollment","استفسار":"inquiry","مقترح":"inquiry","أخرى":"other"};
+   submit.disabled=true;submit.textContent="جارٍ الإرسال…";hint.textContent="يتصل بخادم المدرسة…";
+   try{
+    const {data,error}=await client.functions.invoke("school-public-portal",{body:{action:"create-request",applicantName:name.value.trim(),contactPhone:phone.value.trim(),requestType:typeMap[type.value]||"other",details:details.value.trim()}});
+    if(error)throw error;
+    if(!data||!data.ok||!data.trackingCode||!data.trackingToken)throw new Error(data?.error||"لم يرجع الخادم بيانات متابعة كاملة.");
+    form.replaceChildren(adminNode("h3","","تم استلام الطلب من الخادم"),adminNode("p","","رقم المتابعة:"),adminNode("strong","reference-code",data.trackingCode),adminNode("p","","رمز المتابعة السري (يُعرض مرة واحدة):"),adminNode("strong","reference-code",data.trackingToken),adminNode("p","","احتفظ بالرقمين. لا تشارك رمز المتابعة مع الآخرين."));
+    code.value=data.trackingCode;token.value=data.trackingToken;hint.textContent=data.message||"تم الاستلام.";
+   }catch(err){hint.textContent=err?.message&&/429/.test(err.message)?"بلغت الحد المؤقت. جرّب لاحقاً.":"تعذر إرسال الطلب الآن. لم نعرض تأكيداً غير صحيح؛ حاول لاحقاً.";console.warn("[School request submit]",err)}
+   finally{submit.disabled=false;submit.textContent="إرسال الطلب"}
+  });
+ }
+ track.addEventListener("submit",async e=>{
+  e.preventDefault();result.replaceChildren();
+  if(msg){result.textContent="متابعة المراسلات غير مفعلة سحابياً بعد.";return}
+  const client=window.schoolBackend&&window.schoolBackend.supabase;
+  if(!client){result.textContent="خدمة المتابعة غير مهيأة.";return}
+  const btn=trackBtn;btn.disabled=true;btn.textContent="جارٍ التحقق…";
+  try{
+   const {data,error}=await client.functions.invoke("school-public-portal",{body:{action:"track-request",trackingCode:code.value.trim().toUpperCase(),trackingToken:token.value.trim()}});
+   if(error)throw error;
+   if(!data?.request)throw new Error("لم يُعثر على الطلب.");
+   const labels={pending:"قيد الانتظار",in_review:"قيد المعالجة",needs_info:"يتطلب معلومات إضافية",approved:"تمت الموافقة",rejected:"تم الرفض",completed:"مكتمل"};
+   result.append(adminNode("b","",labels[data.request.status]||data.request.status),adminNode("p","",data.request.public_message||"لا توجد رسالة من الإدارة حالياً."));
+  }catch(err){result.textContent="لم نتمكن من التحقق. تأكد من رقم المتابعة والرمز السري.";console.warn("[School request tracking]",err)}
+  finally{btn.disabled=false;btn.textContent="عرض الحالة"}
+ });
+ panel.append(form,track);content.append(panel);
 }
 function adminNode(tag,cls,txt){const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n}
 function renderAdminPortal(view="login"){
