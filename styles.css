@@ -162,3 +162,22 @@ h1 em,.hero-copy h1 em{color:#8c1825!important}
 /* Signature motion detail: a restrained border shimmer, without expensive scroll effects */
 .hero-map:after{content:"";position:absolute;inset:1px;border-radius:inherit;pointer-events:none;background:linear-gradient(125deg,transparent 22%,#d8b45a20 48%,#66b9b520 62%,transparent 78%);opacity:.65;mix-blend-mode:screen;}
 @media(prefers-reduced-motion:reduce){.hero-map:after{display:none}}
+
+
+/* Map rebuild: genuine frame-contained geometry; reserve clear space for the ministry label. */
+.map-stage{grid-template-columns:minmax(0,1.55fr) minmax(135px,.55fr)!important;align-items:stretch!important}
+.hero-map{height:clamp(300px,36vw,420px)!important;min-height:0!important;display:block!important;position:relative!important;overflow:hidden!important;direction:ltr!important;isolation:isolate!important}
+.hero-map img{position:absolute!important;inset:54px 10px 10px!important;width:calc(100% - 20px)!important;height:calc(100% - 64px)!important;max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center center!important;display:block!important;padding:0!important;margin:0!important;transform:none!important;rotate:0deg!important;scale:1!important;animation:none!important;filter:drop-shadow(0 9px 13px #26364d12)!important}
+.map-affiliation{z-index:3!important;pointer-events:none!important;cursor:default!important;transform:translateX(50%)!important;max-width:calc(100% - 22px)!important}
+.map-affiliation:hover,.map-affiliation:focus-visible{transform:translateX(50%)!important;box-shadow:0 12px 30px #26364d12!important;border-color:#e4d5ad!important;outline:none!important}
+.affiliation-open{display:none!important}
+.location-model{position:relative!important;overflow:hidden!important;cursor:default!important;pointer-events:none!important;justify-self:stretch!important;width:100%!important;min-height:100%!important}
+.location-model:before{content:"";position:absolute;inset:8px;border:1px solid #66b9b540;border-radius:inherit;pointer-events:none;animation:schoolPulse 4.8s ease-in-out infinite}
+.location-model:after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#d8b45a12 50%,transparent 65%);transform:translateX(-110%);animation:schoolSweep 7s ease-in-out infinite;pointer-events:none}
+.location-orb{animation:locationFloat 5.5s ease-in-out infinite,schoolGlow 3.8s ease-in-out infinite!important}
+@keyframes schoolPulse{0%,100%{opacity:.35;transform:scale(.985)}50%{opacity:.9;transform:scale(1)}}
+@keyframes schoolSweep{0%,55%{transform:translateX(-110%)}80%,100%{transform:translateX(110%)}}
+@keyframes schoolGlow{0%,100%{filter:brightness(1)}50%{filter:brightness(1.12)}}
+@media(max-width:800px){.map-stage{grid-template-columns:minmax(0,1fr) 118px!important;gap:8px!important}.hero-map{height:285px!important}.hero-map img{inset:49px 6px 7px!important;width:calc(100% - 12px)!important;height:calc(100% - 56px)!important}.location-model{min-height:200px!important}}
+@media(max-width:480px){.map-stage{grid-template-columns:minmax(0,1fr) 94px!important;gap:6px!important}.hero-map{height:235px!important;border-radius:17px!important}.hero-map img{inset:46px 3px 5px!important;width:calc(100% - 6px)!important;height:calc(100% - 51px)!important}.map-affiliation{top:6px!important;padding:7px 8px!important}.map-affiliation b{font-size:10px!important}.map-affiliation small{font-size:9px!important}.location-model{min-height:170px!important;padding:8px 4px!important}.location-orb{width:65px!important;height:65px!important}.orb-pin{top:15px!important;left:22px!important;width:21px!important;height:21px!important}.orb-pin i{inset:6px!important}.location-label{font-size:9px!important}.location-hint,.model-caption{font-size:8px!important}}
+@media(prefers-reduced-motion:reduce){.location-model:before,.location-model:after,.location-orb{animation:none!important}.hero-map img{animation:none!important}}
