@@ -9,11 +9,24 @@
           ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
           ".write": "auth != null && auth.token.admin === true",
           ".validate": "newData.hasChildren(['title', 'body', 'status', 'visibility', 'updatedAt'])",
-          "title": { ".validate": "newData.isString() && newData.val().length <= 180" },
-          "body": { ".validate": "newData.isString() && newData.val().length <= 12000" },
-          "status": { ".validate": "newData.val() === 'draft' || newData.val() === 'published' || newData.val() === 'archived'" },
-          "visibility": { ".validate": "newData.val() === 'public' || newData.val() === 'internal'" },
-          "$other": { ".validate": true }
+          "title": {
+            ".validate": "newData.isString() && newData.val().length <= 180"
+          },
+          "body": {
+            ".validate": "newData.isString() && newData.val().length <= 12000"
+          },
+          "status": {
+            ".validate": "newData.val() === 'draft' || newData.val() === 'published' || newData.val() === 'archived'"
+          },
+          "visibility": {
+            ".validate": "newData.val() === 'public' || newData.val() === 'internal'"
+          },
+          "$other": {
+            ".validate": true
+          }
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
         }
       },
       "library": {
@@ -21,6 +34,9 @@
         "$resourceId": {
           ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
           ".write": "auth != null && auth.token.admin === true"
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
         }
       },
       "schedules": {
@@ -28,6 +44,9 @@
         "$scheduleId": {
           ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
           ".write": "auth != null && auth.token.admin === true"
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
         }
       },
       "staff": {
@@ -35,6 +54,9 @@
         "$staffId": {
           ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
           ".write": "auth != null && auth.token.admin === true"
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
         }
       },
       "calendar": {
@@ -42,6 +64,9 @@
         "$eventId": {
           ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
           ".write": "auth != null && auth.token.admin === true"
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
         }
       }
     },
@@ -51,7 +76,17 @@
         ".write": false
       }
     },
-    "roles": { ".read": false, ".write": false },
-    "audit": { ".read": false, ".write": false }
+    "roles": {
+      ".read": false,
+      ".write": false
+    },
+    "audit": {
+      ".read": false,
+      ".write": false
+    },
+    "private": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
+    }
   }
 }
