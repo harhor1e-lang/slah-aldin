@@ -9,6 +9,8 @@
   function updateBaghdadDate() {
     const date = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Baghdad",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date());
     dateNode.textContent = date;
+    dateNode.style.display = "block";
+    dateNode.style.visibility = "visible";
     dateNode.setAttribute("aria-label", "تاريخ بغداد " + date);
   }
   updateBaghdadDate();
