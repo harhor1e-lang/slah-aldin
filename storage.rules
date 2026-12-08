@@ -16,6 +16,13 @@ service firebase.storage {
         && request.resource.size < 20 * 1024 * 1024
         && request.resource.contentType.matches('application/pdf|image/(jpeg|png|webp)');
     }
+    match /memories/{filePath=**} {
+      allow read: if isAdmin() || isPublicPublished();
+      allow write: if isAdmin()
+        && request.resource != null
+        && request.resource.size < 8 * 1024 * 1024
+        && request.resource.contentType.matches('image/(jpeg|png|webp)');
+    }
     match /notices/{filePath=**} {
       allow read: if isAdmin() || isPublicPublished();
       allow write: if isAdmin()
