@@ -452,7 +452,7 @@ body{background:#fff!important;color:#17283d!important}
 .memories-demo-note{margin:0;padding:11px 13px;border:1px solid #e4d8b6;border-radius:12px;background:#fff9e9;color:#765e2d;font-size:11px;line-height:1.8}
 .memories-gallery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .memory-card{overflow:hidden;border:1px solid #e1e3e5;border-radius:17px;background:#fff;box-shadow:0 8px 24px #17283d0a}
-.memory-card-image{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8e9e6}
+.memory-card-image{display:block;width:100%;height:auto;max-height:460px;aspect-ratio:auto;object-fit:contain;background:#e8e9e6}
 .memory-card-body{display:grid;gap:6px;padding:12px}
 .memory-card-body b{color:#24364b;font-size:13px;line-height:1.6}
 .memory-card-body p{margin:0;color:#657386;font-size:11px;line-height:1.8}
@@ -462,7 +462,7 @@ body{background:#fff!important;color:#17283d!important}
 .memories-refresh{justify-self:start}
 .memories-admin-form{margin-top:3px}
 .memories-admin-record{grid-template-columns:78px 1fr;align-items:center}
-.memories-admin-thumb{grid-row:span 3;width:78px;height:78px;border-radius:12px;object-fit:cover;background:#eee}
+.memories-admin-thumb{grid-row:span 3;width:78px;height:78px;border-radius:12px;object-fit:contain;background:#eee}
 .memories-admin-record .admin-delete{grid-column:1/-1;justify-self:start}
 @media(max-width:390px){.memories-gallery-grid{gap:8px}.memory-card-body{padding:9px}.memory-card-body b{font-size:12px}}
 
@@ -515,3 +515,9 @@ body{background:#fff!important;color:#17283d!important}
 .admin-cloud-update textarea{resize:vertical;min-height:65px}
 .admin-error{padding:12px;border-radius:12px;background:rgba(160,35,45,.1);color:var(--text,inherit)}
 .admin-empty{padding:18px;text-align:center;opacity:.8}
+
+
+/* Stage 82 — preserve full image framing in published school media. */
+.channel-post img,.published-item img,.memory-card-image{object-fit:contain!important;object-position:center!important;}
+.memory-card-image{height:auto!important;max-height:460px;aspect-ratio:auto!important;}
+.memories-admin-thumb{object-fit:contain!important;object-position:center!important;}
