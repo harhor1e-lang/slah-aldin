@@ -338,7 +338,7 @@ function renderAdminModule(id,host){
    e.preventDefault();
    const selected=fileInput.files&&fileInput.files[0];
    if(!selected||!/^image\/(jpeg|png|webp)$/.test(selected.type)){hint.textContent="اختر صورة بصيغة JPG أو PNG أو WebP.";return;}
-   if(selected.size>1200000){hint.textContent="حجم الصورة أكبر من 1.2 ميغابايت. اختر صورة أصغر للمعاينة.";return;}
+   if(selected.size>1200000){hint.textContent="حجم الصورة أكبر من 1.2 ميغابايت. اختر صورة أصغر.";return;}
    const reader=new FileReader();
    reader.onload=()=>{
     const item={id:"demo-"+Date.now(),title:titleInput.value.trim(),body:bodyInput.value.trim(),image:String(reader.result),createdAt:Date.now(),status:"published",demo:true};
