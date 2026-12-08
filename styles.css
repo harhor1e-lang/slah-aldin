@@ -76,3 +76,17 @@
 @media(max-width:800px){.map-stage{grid-template-columns:minmax(0,1fr) minmax(118px,.42fr);gap:8px}.hero-map{grid-row:auto;height:270px}.location-model{min-height:205px;padding:12px 7px;border-radius:19px}.location-orb{width:88px;height:88px}.orb-pin{top:21px;left:31px;width:25px;height:25px}.orb-pin i{inset:7px}.map-affiliation{right:50%;transform:translateX(50%);max-width:95%;white-space:normal;text-align:center}.hero-map img{padding-top:42px;width:100%;height:100%}}
 @media(max-width:480px){.map-stage{grid-template-columns:minmax(0,1fr) 108px;gap:4px}.hero-map{height:220px}.location-model{width:108px;min-height:175px;padding:9px 5px;gap:9px}.location-orb{width:70px;height:70px}.orb-pin{top:16px;left:24px;width:22px;height:22px}.orb-pin i{inset:6px}.model-caption,.location-hint{font-size:9px}.location-label{font-size:10px;gap:4px}.hero-map img{padding-top:44px}.map-affiliation{padding:7px 8px!important}.map-affiliation b{font-size:10px!important}.map-affiliation small{font-size:9px!important}}
 @media(prefers-reduced-motion:reduce){.location-orb{animation:none}}
+
+
+/* Refined map presentation + clickable ministry/location badge */
+.map-stage{grid-template-columns:minmax(0,1.55fr) minmax(160px,.62fr);gap:clamp(14px,2.5vw,30px);align-items:center}
+.hero-map{position:relative;isolation:isolate;overflow:hidden;border:1px solid #8bb7c31c;border-radius:28px;background:radial-gradient(ellipse at 50% 54%,#214b6348 0%,#10263a2a 48%,transparent 74%);}
+.hero-map:before{content:"";position:absolute;inset:14px;border:1px solid #d8b45a18;border-radius:20px;pointer-events:none;z-index:-1}
+.hero-map img{width:89%;height:89%;padding-top:35px;filter:drop-shadow(0 16px 24px #0006) drop-shadow(0 0 12px #73c5bd18);}
+.map-affiliation{top:12px;display:flex;text-decoration:none;cursor:pointer;transition:transform .2s,border-color .2s,box-shadow .2s;}
+.map-affiliation:hover,.map-affiliation:focus-visible{transform:translateX(50%) translateY(-2px);border-color:#e5c36d;box-shadow:0 15px 36px #0005,0 0 0 3px #d8b45a20;outline:none}
+.affiliation-open{font-size:15px;color:#d8b45a;margin-inline-start:3px}
+.location-model{background:linear-gradient(155deg,#173b54 0%,#10283e 52%,#09182b 100%);border-color:#d8b45a35;}
+@media(max-width:800px){.map-stage{grid-template-columns:minmax(0,1fr) minmax(120px,.43fr);gap:9px}.hero-map{border-radius:21px}.hero-map:before{inset:9px;border-radius:15px}.hero-map img{width:94%;height:94%;padding-top:46px}.map-affiliation{top:8px;gap:7px}.map-affiliation:hover,.map-affiliation:focus-visible{transform:translateX(50%) translateY(-2px)}}
+@media(max-width:480px){.map-stage{grid-template-columns:minmax(0,1fr) 106px;gap:5px}.hero-map{height:225px;border-radius:17px}.hero-map:before{inset:7px;border-radius:12px}.hero-map img{width:100%;height:100%;padding-top:48px}.map-affiliation{top:6px;padding:7px 8px!important;gap:5px}.map-affiliation b{font-size:10px!important}.map-affiliation small{font-size:9px!important}.affiliation-open{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.map-affiliation{transition:none}}
