@@ -552,27 +552,5 @@ body{background:#fff!important;color:#17283d!important}
 @media(display-mode:standalone){.install-app-btn{display:none}}
 
 
-/* Install action: match the adjacent account button exactly. */
-.install-app-btn{
-  display:inline-flex;align-items:center;gap:9px;
-  min-height:42px;padding:8px 15px;
-  border:1px solid #e3e7ed;border-radius:50px;
-  background:#f4f6f9;color:#26364d;
-  font:500 13px 'IBM Plex Sans Arabic',system-ui,sans-serif;
-  box-shadow:none;transition:background .2s,border-color .2s,transform .2s;
-}
-.install-app-btn span:first-child{
-  display:grid;place-items:center;width:26px;height:26px;flex:0 0 26px;
-  border-radius:50%;background:#8c1825;color:#fff;
-  font-size:17px;line-height:1;
-}
-.install-app-btn:hover{background:#eef1f5;border-color:#d5dbe4}
-.install-app-btn:active{transform:scale(.985)}
-.install-app-btn:focus-visible{outline:2px solid #66b9b5;outline-offset:2px}
-.christmas-season .install-app-btn{background:#f4faf6;border-color:#d8e7dd;color:#26364d;box-shadow:none}
-.christmas-season .install-app-btn span:first-child{background:var(--christmas-red);color:#fff}
-@media(max-width:480px){
- .install-app-btn{min-height:38px;padding:6px 9px;gap:5px;font-size:11px}
- .install-app-btn span:first-child{width:22px;height:22px;flex-basis:22px;font-size:15px}
-}
-@media(display-mode:standalone){.install-app-btn{display:none}}
+/* Install button shares the exact account-button component styling. */
+@media(display-mode:standalone){.install-app-btn{display:none!important}}
