@@ -1,4 +1,4 @@
-const sections={teachersFeed:{title:"إعلانات المدرسين",kicker:"إعلانات الكادر",description:"الإعلانات التي تعتمدها الإدارة للطلبة.",collection:"teachers"},announcements:{title:"التبليغات والإعلانات",kicker:"مركز الإعلانات",description:"الإعلانات والتنبيهات المعتمدة من إدارة المدرسة.",collection:"announcements"},correspondence:{title:"مراسلات الإدارة",kicker:"تواصل بسرية",description:"أرسل مراسلة للإدارة واحتفظ بكود المتابعة.",correspondence:true},requestPortal:{title:"طلبات الإدارة",kicker:"تقديم ومتابعة الطلبات",description:"أرسل طلبك وتابع حالته باستخدام الكود المرجعي.",requests:true},archive:{title:"أرشيف المدرسة",kicker:"المحتوى المؤرشف المنشور",description:"مواد مدرسية اختارت الإدارة إتاحتها في الأرشيف.",collection:"archive"},branding:{title:"هوية المدرسة",kicker:"الهوية الرسمية",description:"الشعار وصورة العرض المعتمدان من الإدارة.",branding:true},library:{title:"المكتبة الدراسية",kicker:"المصادر والمواد",description:"المكتبة مرتبة حسب المرحلة والصف والمادة. ستظهر الملفات المنشورة بعد ربط قاعدة المحتوى المدرسية.",message:"لا توجد مواد مرتبطة حالياً. عند ربط مكتبة المدرسة ستظهر الكتب والملازم والملخصات.",collection:"resources"},schedule:{title:"جدول الدروس",kicker:"الوقت والتنظيم",description:"جدول أسبوعي واضح حسب الصف والشعبة.",message:"سيظهر الجدول الرسمي عند ربط بيانات المدرسة المعتمدة.",collection:"schedules"},notices:{title:"التوجيهات المدرسية",kicker:"القناة الأولى · توجيهات الإدارة",description:"القناة الرسمية لتوجيهات وتعليمات إدارة المدرسة.",channel:"school"},broadcast:{title:"البث المباشر",kicker:"رسائل إدارة المدرسة",description:"مساحة مخصصة للرسائل العاجلة التي تبثها إدارة المدرسة للطلبة.",broadcast:true},memories:{title:"الصور التذكارية",kicker:"ذاكرة المدرسة",description:"معرض صور المناسبات والأنشطة واللحظات المدرسية المعتمدة.",memories:true},guidance:{title:"المرشد التربوي (أ. أحمد زبون الساعدي)",kicker:"القناة الثانية · الإرشاد التربوي",description:"مساحة مستقلة للإرشادات والتوجيهات التربوية المنشورة للطلبة.",channel:"guidance"},staff:{title:"الكادر التدريسي",kicker:"إدارة ومدرسون",description:"الأسماء والمواد حسب المرحلة، مع اعتماد البيانات قبل نشرها.",staff:true},calendar:{title:"التقويم والفعاليات",kicker:"مواعيد المدرسة",description:"مواعيد الامتحانات والأنشطة والإعلانات الزمنية.",message:"التقويم بانتظار ربط المواعيد المعتمدة من إدارة المدرسة."},assistant:{id:"schoolAI",title:"المساعد الذكي المدرسي",kicker:"اسأل وتعلّم",description:"مساعد عربي للأسئلة العامة والتقنية والتعلم، مع مراعاة خصوصية الطلبة.",message:""},admin:{title:"بوابة الإدارة",kicker:"إدارة المدرسة",description:"لوحة إدارة المدرسة.",admin:true},account:{title:"حساب الطالب",kicker:"هوية مدرسية",description:"الدخول إلى الخدمات الداخلية يتطلب حساباً مدرسياً موثّقاً.",message:"تسجيل الحساب وربطه بالتحقق المدرسي قيد بناء طبقة المصادقة. لا تدخل بيانات شخصية في واجهة غير متصلة بخدمة آمنة."},about:{title:"عن التطبيق",kicker:"إعدادية صلاح الدين للبنين",description:"معلومات عن التطبيق المدرسي.",message:"تطبيق إعدادية صلاح الدين للبنين."},apps:{title:"قائمة التطبيقات",kicker:"مركز التشغيل المدرسي",description:"اختر مساحة مستقلة؛ لا تُعرض الخدمات كلها على الشاشة الرئيسية.",apps:true},contact:{title:"تواصل مع المدرسة",kicker:"قنوات المدرسة",description:"اختر قناة التواصل المناسبة. قنوات التبليغات والمراحل تفتح مباشرة، أما طلبات الإدارة فتُرسل كتابةً عبر واتساب فقط.",contact:true}};
+const sections={teachersFeed:{title:"إعلانات المدرسين",kicker:"إعلانات الكادر",description:"الإعلانات التي تعتمدها الإدارة للطلبة.",collection:"teachers"},announcements:{title:"التبليغات والإعلانات",kicker:"مركز الإعلانات",description:"الإعلانات والتنبيهات المعتمدة من إدارة المدرسة.",collection:"announcements"},correspondence:{title:"مراسلات الإدارة",kicker:"تواصل بسرية",description:"أرسل مراسلة للإدارة واحتفظ بكود المتابعة.",correspondence:true},requestPortal:{title:"طلبات الإدارة",kicker:"تقديم ومتابعة الطلبات",description:"أرسل طلبك وتابع حالته باستخدام الكود المرجعي.",requests:true},archive:{title:"أرشيف المدرسة",kicker:"المحتوى المؤرشف المنشور",description:"مواد مدرسية اختارت الإدارة إتاحتها في الأرشيف.",collection:"archive"},branding:{title:"هوية المدرسة",kicker:"الهوية الرسمية",description:"الشعار وصورة العرض المعتمدان من الإدارة.",branding:true},library:{title:"المكتبة الدراسية",kicker:"المصادر والمواد",description:"المكتبة مرتبة حسب المرحلة والصف والمادة. ستظهر الملفات المنشورة بعد ربط قاعدة المحتوى المدرسية.",message:"لا توجد مواد مرتبطة حالياً. عند ربط مكتبة المدرسة ستظهر الكتب والملازم والملخصات.",collection:"resources"},schedule:{title:"جدول الدروس",kicker:"الوقت والتنظيم",description:"جدول أسبوعي واضح حسب الصف والشعبة.",message:"سيظهر الجدول الرسمي عند ربط بيانات المدرسة المعتمدة.",collection:"schedules"},notices:{title:"التوجيهات المدرسية",kicker:"القناة الأولى · توجيهات الإدارة",description:"القناة الرسمية لتوجيهات وتعليمات إدارة المدرسة.",channel:"school"},broadcast:{title:"البث المباشر",kicker:"رسائل إدارة المدرسة",description:"مساحة مخصصة للرسائل العاجلة التي تبثها إدارة المدرسة للطلبة.",broadcast:true},memories:{title:"الصور التذكارية",kicker:"ذاكرة المدرسة",description:"معرض صور المناسبات والأنشطة واللحظات المدرسية المعتمدة.",memories:true},guidance:{title:"المرشد التربوي (أ. أحمد زبون الساعدي)",kicker:"القناة الثانية · الإرشاد التربوي",description:"مساحة مستقلة للإرشادات والتوجيهات التربوية المنشورة للطلبة.",channel:"guidance"},staff:{title:"الكادر التدريسي",kicker:"إدارة ومدرسون",description:"الأسماء والمواد حسب المرحلة، مع اعتماد البيانات قبل نشرها.",staff:true},calendar:{title:"التقويم والفعاليات",kicker:"مواعيد المدرسة",description:"مواعيد الامتحانات والأنشطة والإعلانات الزمنية.",message:"التقويم بانتظار ربط المواعيد المعتمدة من إدارة المدرسة."},assistant:{id:"schoolAI",title:"المساعد الذكي المدرسي",kicker:"اسأل وتعلّم",description:"مساعد عربي للأسئلة العامة والتقنية والتعلم، مع مراعاة خصوصية الطلبة.",message:""},admin:{title:"بوابة الإدارة",kicker:"إدارة المدرسة",description:"لوحة إدارة المدرسة.",admin:true},account:{title:"حساب الطالب",kicker:"هوية مدرسية",description:"الدخول إلى الخدمات الداخلية يتطلب حساباً مدرسياً موثّقاً.",message:"الدخول إلى الخدمات الداخلية يتطلب حساباً مدرسياً موثّقاً."},about:{title:"عن التطبيق",kicker:"إعدادية صلاح الدين للبنين",description:"معلومات عن التطبيق المدرسي.",message:"تطبيق إعدادية صلاح الدين للبنين."},apps:{title:"قائمة التطبيقات",kicker:"مركز التشغيل المدرسي",description:"اختر مساحة مستقلة؛ لا تُعرض الخدمات كلها على الشاشة الرئيسية.",apps:true},contact:{title:"تواصل مع المدرسة",kicker:"قنوات المدرسة",description:"اختر قناة التواصل المناسبة. قنوات التبليغات والمراحل تفتح مباشرة، أما طلبات الإدارة فتُرسل كتابةً عبر واتساب فقط.",contact:true}};
 const backdrop=document.querySelector("#backdrop"),title=document.querySelector("#sheet-title"),kicker=document.querySelector("#sheet-kicker"),description=document.querySelector("#sheet-description"),content=document.querySelector("#sheet-content");let lastFocus=null;
 let activeSection=null,sectionTrail=[];async function renderChannelPosts(channelKey){
  const config=channelKey==="guidance"?{name:"المرشد التربوي",subtitle:"أ. أحمد زبون الساعدي",description:"الإرشادات التربوية والدعم المدرسي والإعلانات الخاصة بالطلبة.",avatar:"م",kind:"guidance"}:{name:"التوجيهات المدرسية",subtitle:"إدارة إعدادية صلاح الدين للبنين",description:"الإعلانات والتعليمات والتوجيهات الرسمية المعتمدة من إدارة المدرسة.",avatar:"ص",kind:"school"};
@@ -84,35 +84,28 @@ async function renderMemoriesGallery(){
  const intro=adminNode("div","memories-gallery-intro");
  intro.append(adminNode("span","memories-gallery-kicker","أرشيف اللحظات المدرسية"),adminNode("h3","","صور تخلّد فعاليات المدرسة"),adminNode("p","","صور المناسبات والأنشطة المدرسية المعتمدة للنشر."));
  panel.append(intro);
- const localNotice=adminNode("p","memories-demo-note","يمكن للإدارة اختيار الصور من الجهاز. النشر لجميع الزوار يتطلب خدمة رفع واعتماد متصلة.");
- panel.append(localNotice);
  const grid=adminNode("div","memories-gallery-grid");
- let localItems=[];try{localItems=JSON.parse(localStorage.getItem("salahaldin_memories_demo_v1")||"[]");}catch(_){}
- localItems.forEach(item=>grid.append(createMemoryCard(item,true)));
- let remoteCount=0;
  try{
   const db=window.schoolBackend&&window.schoolBackend.database;
   if(db){
    const snap=await db.ref("public/memories").orderByChild("status").equalTo("published").limitToFirst(50).once("value");
    const remote=[];snap.forEach(child=>{const item=child.val()||{};if(item.visibility==="public"&&(item.imageUrl||item.image))remote.push({id:child.key,...item});});
    remote.sort((a,b)=>Number(b.publishedAt||b.updatedAt||0)-Number(a.publishedAt||a.updatedAt||0));
-   remote.forEach(item=>{grid.append(createMemoryCard(item,false));remoteCount++;});
+   remote.forEach(item=>grid.append(createMemoryCard(item,false)));
   }
  }catch(error){console.warn("[School memories] Public gallery read unavailable:",error);}
  if(!grid.children.length)grid.append(adminNode("div","memories-gallery-empty","لا توجد صور منشورة حالياً. ستظهر هنا الصور التي تعتمدها إدارة المدرسة."));
- else if(!remoteCount&&localItems.length)grid.prepend(adminNode("div","memories-demo-note memories-demo-note-wide","المعروض الآن صور محفوظة على هذا الجهاز."));
  panel.append(grid);
  const refresh=adminNode("button","admin-action-secondary memories-refresh","تحديث المعرض ↻");refresh.type="button";refresh.addEventListener("click",()=>{content.replaceChildren();renderMemoriesGallery();});
  panel.append(refresh);content.append(panel);
 }
-function createMemoryCard(item,isDemo){
+function createMemoryCard(item){
  const card=adminNode("article","memory-card");
  const image=adminNode("img","memory-card-image");image.src=item.imageUrl||item.image;image.alt=String(item.title||"صورة تذكارية للمدرسة");image.loading="lazy";image.decoding="async";card.append(image);
  const body=adminNode("div","memory-card-body");body.append(adminNode("b","",String(item.title||"فعالية مدرسية")));
  if(item.body||item.description)body.append(adminNode("p","",String(item.body||item.description)));
  const time=item.publishedAt||item.createdAt||item.updatedAt;
  if(time){const date=adminNode("small","",new Intl.DateTimeFormat("ar-IQ",{dateStyle:"medium"}).format(new Date(typeof time==="number"&&time<1e12?time*1000:time)));body.append(date);}
- if(isDemo)body.append(adminNode("small","memory-demo-label","محفوظة على هذا الجهاز"));
  card.append(body);return card;
 }
 async function renderBroadcast(){
@@ -141,7 +134,7 @@ async function renderBroadcast(){
  }
 }
 let adminSessionToken="";
-let adminDemoUnlocked=false;
+let adminSessionActive=false;
 async function adminApi(action,fields={}){
  const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;
  if(!cfg?.url||!cfg?.publishableKey)throw new Error("إعداد الاتصال غير متوفر");
@@ -272,7 +265,7 @@ function renderAdminPortal(view="login"){
  if(view==="login"&&adminSessionToken)view="dashboard";
  if(view==="dashboard"&&!adminSessionToken)view="login";
  content.replaceChildren();
- const root=adminNode("section","admin-demo admin-console");
+ const root=adminNode("section","admin-console admin-console");
  if(view==="login"&&!adminSessionToken){
   const card=adminNode("div","admin-login-card");
   card.append(adminNode("h3","","دخول الإدارة الآمن"),adminNode("p","","أدخل رمز المدير المعتمد على الخادم."));
@@ -284,7 +277,7 @@ function renderAdminPortal(view="login"){
   form.addEventListener("submit",async e=>{e.preventDefault();submit.disabled=true;feedback.textContent="جارٍ التحقق من الجلسة…";
    try{const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;const response=await fetch(cfg.url+"/functions/v1/"+cfg.functions.adminGateway,{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,"Authorization":"Bearer "+cfg.publishableKey},body:JSON.stringify({action:"login",pin:pin.value})});
     const data=await response.json();if(!response.ok||!data.ok||!data.session)throw new Error(data.error||"فشل تسجيل الدخول");
-    adminSessionToken=data.session;adminDemoUnlocked=true;renderAdminPortal("dashboard");
+    adminSessionToken=data.session;adminSessionActive=true;renderAdminPortal("dashboard");
    }catch(err){feedback.textContent=err.message||"تعذر تسجيل الدخول. تأكد من الرمز والاتصال.";pin.value="";pin.focus()}finally{submit.disabled=false}
   });
   card.append(form);root.append(card);
@@ -293,14 +286,14 @@ function renderAdminPortal(view="login"){
   root.append(top,adminNode("p","admin-dashboard-intro","صندوق الطلبات والمراسلات متصلان بقاعدة البيانات، وتُحفظ الردود من خلال جلسة المدير."));
   const grid=adminNode("div","admin-module-grid");
   adminModules.forEach(m=>{const b=adminNode("button","admin-module-card");b.type="button";b.append(adminNode("span","admin-module-icon",m.icon),adminNode("b","",m.title),adminNode("small","",m.desc));b.addEventListener("click",()=>renderAdminModule(m.id));grid.append(b)});
-  const logout=adminNode("button","admin-action-secondary","إنهاء جلسة الإدارة");logout.type="button";logout.addEventListener("click",()=>{adminSessionToken="";adminDemoUnlocked=false;renderAdminPortal("login")});
+  const logout=adminNode("button","admin-action-secondary","إنهاء جلسة الإدارة");logout.type="button";logout.addEventListener("click",()=>{adminSessionToken="";adminSessionActive=false;renderAdminPortal("login")});
   root.append(grid,logout);
  }else if(view==="dashboard"){renderAdminPortal("login");return}
  else{renderAdminModule(view,root)}
  content.append(root);
 }
 function renderAdminModule(id,host){
- const root=host||content.querySelector(".admin-demo")||adminNode("section","admin-demo");
+ const root=host||content.querySelector(".admin-console")||adminNode("section","admin-console");
  if(!host)root.replaceChildren();
  const module=adminModules.find(m=>m.id===id);if(!module){root.append(adminNode("p","admin-error","القسم المطلوب غير معروف؛ رجعنا إلى لوحة الإدارة بدلاً من فتح قسم آخر."));if(!host)content.append(root);return;}
  const head=adminNode("div","admin-module-head");
@@ -331,7 +324,7 @@ function renderAdminModule(id,host){
   const bodyInput=document.createElement("textarea");bodyInput.rows=3;bodyInput.maxLength=500;bodyInput.placeholder="اكتب وصفاً مناسباً للصورة";bodyLabel.append(bodyInput);
   const fileLabel=adminNode("label","admin-field-label","اختيار صورة مصرح بنشرها");
   const fileInput=document.createElement("input");fileInput.type="file";fileInput.accept="image/jpeg,image/png,image/webp";fileInput.required=true;fileLabel.append(fileInput);
-  const hint=adminNode("small","admin-file-info","اختر صورة من جهازك. إتاحتها لجميع الزوار تتطلب خدمة رفع واعتماد.");
+  const hint=adminNode("small","admin-file-info","");
   const submit=adminNode("button","admin-action-primary","حفظ الإعلان");submit.type="submit";
   form.append(titleLabel,bodyLabel,fileLabel,hint,submit);
   form.addEventListener("submit",e=>{
@@ -341,7 +334,7 @@ function renderAdminModule(id,host){
    if(selected.size>1200000){hint.textContent="حجم الصورة أكبر من 1.2 ميغابايت. اختر صورة أصغر.";return;}
    const reader=new FileReader();
    reader.onload=()=>{
-    const item={id:"demo-"+Date.now(),title:titleInput.value.trim(),body:bodyInput.value.trim(),image:String(reader.result),createdAt:Date.now(),status:"published",demo:true};
+    const item={id:"memory-"+Date.now(),title:titleInput.value.trim(),body:bodyInput.value.trim(),image:String(reader.result),createdAt:Date.now(),status:"published"};
     try{const existing=JSON.parse(localStorage.getItem("salahaldin_memories_demo_v1")||"[]");existing.unshift(item);localStorage.setItem("salahaldin_memories_demo_v1",JSON.stringify(existing));renderAdminModule("memories");}
     catch(_){hint.textContent="تعذر الحفظ المحلي. قد تكون مساحة التخزين ممتلئة.";}
    };
@@ -349,40 +342,40 @@ function renderAdminModule(id,host){
    reader.readAsDataURL(selected);
   });
   root.append(form);
-  const list=adminNode("div","admin-demo-records");list.append(adminNode("h4","","الصور المحفوظة"));
+  const list=adminNode("div","admin-records");list.append(adminNode("h4","","الصور المحفوظة"));
   let items=[];try{items=JSON.parse(localStorage.getItem("salahaldin_memories_demo_v1")||"[]");}catch(_){}
-  if(!items.length)list.append(adminNode("p","admin-demo-empty","لا توجد صور محفوظة بعد."));
+  if(!items.length)list.append(adminNode("p","admin-empty-state","لا توجد صور محفوظة بعد."));
   items.forEach(item=>{
-   const card=adminNode("article","admin-demo-record memories-admin-record");
+   const card=adminNode("article","admin-record memories-admin-record");
    const img=adminNode("img","memories-admin-thumb");img.src=item.image;img.alt=item.title;img.loading="lazy";card.append(img,adminNode("b","",item.title),adminNode("p","",item.body||"بدون وصف"));
    const del=adminNode("button","admin-delete","حذف الصورة");del.type="button";del.addEventListener("click",()=>{const next=items.filter(x=>x.id!==item.id);localStorage.setItem("salahaldin_memories_demo_v1",JSON.stringify(next));renderAdminModule("memories");});card.append(del);list.append(card);
   });
-  root.append(list,adminNode("p","admin-demo-note","الصور المحفوظة هنا تظهر على هذا الجهاز. نشرها لجميع الزوار يتطلب ربط خدمة التخزين والنشر."));
+  root.append(list);
   if(!host)content.append(root);return;
  }
  if(id==="system"){
   const status=adminNode("div","admin-system-status");
   [["Firebase","تهيئة الواجهة فقط"],["Supabase","تهيئة العميل فقط"],["التخزين الحقيقي","غير متصل"],["مصدر البيانات","محلي"]].forEach(([k,v])=>{const row=adminNode("div","admin-system-row");row.append(adminNode("b","",k),adminNode("span","",v));status.append(row)});
-  const note=adminNode("p","admin-demo-note","إعدادات الاتصال والصلاحيات تُدار من الخادم.");
+  const note=adminNode("p","admin-note","إعدادات الاتصال والصلاحيات تُدار من الخادم.");
   root.append(status,note);if(!host)content.append(root);return;
  }
  if(id==="messages"||id==="requests"){
  const store=id==="messages"?"salahaldin_correspondence_v1":"salahaldin_requests_v1",records=JSON.parse(localStorage.getItem(store)||"[]");
- root.append(adminNode("p","admin-demo-note","هذا القسم غير متصل حالياً بصندوق الوارد السحابي."));
- if(!records.length)root.append(adminNode("p","admin-demo-empty","لا توجد مراسلات أو طلبات واردة."));
- records.forEach((x,n)=>{const card=adminNode("article","admin-demo-record");card.append(adminNode("b","",x.type+" · "+x.code),adminNode("p","",x.body),adminNode("small","",x.name||"بدون اسم"));const status=document.createElement("select");["received","in_review","answered","closed"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=({received:"وارد",in_review:"قيد المعالجة",answered:"تم الرد",closed:"مغلق"})[v];status.append(o)});status.value=x.status;status.addEventListener("change",()=>{records[n].status=status.value;localStorage.setItem(store,JSON.stringify(records))});const reply=document.createElement("textarea");reply.rows=2;reply.placeholder="اكتب الرد";reply.value=x.reply||"";const save=adminNode("button","admin-action-secondary","حفظ الرد");save.type="button";save.addEventListener("click",()=>{records[n].reply=reply.value;records[n].status="answered";localStorage.setItem(store,JSON.stringify(records));status.value="answered";save.textContent="تم الحفظ"});card.append(status,reply,save);root.append(card)});
+ root.append(adminNode("p","admin-note","هذا القسم غير متصل حالياً بصندوق الوارد السحابي."));
+ if(!records.length)root.append(adminNode("p","admin-empty-state","لا توجد مراسلات أو طلبات واردة."));
+ records.forEach((x,n)=>{const card=adminNode("article","admin-record");card.append(adminNode("b","",x.type+" · "+x.code),adminNode("p","",x.body),adminNode("small","",x.name||"بدون اسم"));const status=document.createElement("select");["received","in_review","answered","closed"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=({received:"وارد",in_review:"قيد المعالجة",answered:"تم الرد",closed:"مغلق"})[v];status.append(o)});status.value=x.status;status.addEventListener("change",()=>{records[n].status=status.value;localStorage.setItem(store,JSON.stringify(records))});const reply=document.createElement("textarea");reply.rows=2;reply.placeholder="اكتب الرد";reply.value=x.reply||"";const save=adminNode("button","admin-action-secondary","حفظ الرد");save.type="button";save.addEventListener("click",()=>{records[n].reply=reply.value;records[n].status="answered";localStorage.setItem(store,JSON.stringify(records));status.value="answered";save.textContent="تم الحفظ"});card.append(status,reply,save);root.append(card)});
  if(!host)content.append(root);return;
  }
- if(id==="reports"){const box=adminNode("div","admin-system-status");adminModules.forEach(m=>{const row=adminNode("div","admin-system-row");row.append(adminNode("b","",m.title),adminNode("span","",adminRead(m.id).length+" عنصر"));box.append(row)});root.append(box,adminNode("p","admin-demo-note","إحصاءات النشاط المسجل."));if(!host)content.append(root);return}
- if(id==="identity"){const form=adminNode("form","admin-editor-form"),label=adminNode("label","admin-field-label","رفع شعار المدرسة أو صورة العرض مباشرة من جهازك"),file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";file.required=true;label.append(file);const preview=adminNode("img","memories-admin-thumb");preview.hidden=true;const hint=adminNode("p","admin-demo-note","اختر صورة من الهاتف أو الملفات. تُحفظ على هذا الجهاز حالياً.");file.addEventListener("change",()=>{const f=file.files&&file.files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>1800000){file.value="";preview.hidden=true;hint.textContent="اختر JPG أو PNG أو WebP بحجم أقل من 1.8 ميغابايت.";return}const rd=new FileReader();rd.onload=()=>{preview.src=String(rd.result);preview.hidden=false};rd.readAsDataURL(f)});const save=adminNode("button","admin-action-primary","حفظ الصورة");save.type="submit";form.append(label,preview,save,hint);form.addEventListener("submit",e=>{e.preventDefault();const f=file.files&&file.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{localStorage.setItem("salahaldin_branding_demo_v1",JSON.stringify({image:String(rd.result),updatedAt:Date.now()}));hint.textContent="تم حفظ الصورة على هذا الجهاز."}catch(_){hint.textContent="تعذر الحفظ؛ الصورة كبيرة على مساحة المتصفح."}};rd.readAsDataURL(f)});root.append(form);if(!host)content.append(root);return}
+ if(id==="reports"){const box=adminNode("div","admin-system-status");adminModules.forEach(m=>{const row=adminNode("div","admin-system-row");row.append(adminNode("b","",m.title),adminNode("span","",adminRead(m.id).length+" عنصر"));box.append(row)});root.append(box,adminNode("p","admin-note","إحصاءات النشاط المسجل."));if(!host)content.append(root);return}
+ if(id==="identity"){const form=adminNode("form","admin-editor-form"),label=adminNode("label","admin-field-label","رفع شعار المدرسة أو صورة العرض مباشرة من جهازك"),file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";file.required=true;label.append(file);const preview=adminNode("img","memories-admin-thumb");preview.hidden=true;const hint=adminNode("p","admin-note","");file.addEventListener("change",()=>{const f=file.files&&file.files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>1800000){file.value="";preview.hidden=true;hint.textContent="اختر JPG أو PNG أو WebP بحجم أقل من 1.8 ميغابايت.";return}const rd=new FileReader();rd.onload=()=>{preview.src=String(rd.result);preview.hidden=false};rd.readAsDataURL(f)});const save=adminNode("button","admin-action-primary","حفظ الصورة");save.type="submit";form.append(label,preview,save,hint);form.addEventListener("submit",e=>{e.preventDefault();const f=file.files&&file.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{localStorage.setItem("salahaldin_branding_demo_v1",JSON.stringify({image:String(rd.result),updatedAt:Date.now()}));hint.textContent="تم حفظ الصورة."}catch(_){hint.textContent="تعذر الحفظ؛ الصورة كبيرة على مساحة المتصفح."}};rd.readAsDataURL(f)});root.append(form);if(!host)content.append(root);return}
  const form=adminNode("form","admin-editor-form"),label=adminNode("label","admin-field-label","عنوان العنصر"),input=document.createElement("input");input.maxLength=100;input.required=true;label.append(input);
  const bl=adminNode("label","admin-field-label","التفاصيل"),body=document.createElement("textarea");body.rows=4;body.maxLength=1200;bl.append(body);
  const fl=adminNode("label","admin-field-label","مرفق اختياري (يسجل الاسم فقط)"),file=document.createElement("input");file.type="file";file.accept="image/*,.pdf";fl.append(file);
  const save=adminNode("button","admin-action-primary","حفظ كمسودة");save.type="submit";form.append(label,bl,fl,save);
  form.addEventListener("submit",e=>{e.preventDefault();const selected=file.files&&file.files[0];if(selected&&selected.type.startsWith("image/")&&selected.size>1500000){alert("الصورة كبيرة؛ اختر صورة أقل من 1.5 ميغابايت.");return;}const saveRecord=imageData=>{const items=adminRead(id);items.unshift({id:"local-"+Date.now(),title:input.value.trim(),body:body.value.trim(),file:selected?selected.name:"",image:imageData||"",status:"draft",updatedAt:Date.now()});try{adminWrite(id,items);renderAdminModule(id)}catch(_){alert("تعذر حفظ الملف محلياً. قلّل حجم الصورة.");}};if(selected&&selected.type.startsWith("image/")){const reader=new FileReader();reader.onload=()=>saveRecord(String(reader.result));reader.onerror=()=>alert("تعذرت قراءة الصورة.");reader.readAsDataURL(selected)}else saveRecord("");});root.append(form);
- const records=adminRead(id),list=adminNode("div","admin-demo-records");list.append(adminNode("h4","","العناصر ("+records.length+")"));
- if(!records.length)list.append(adminNode("p","admin-demo-empty","لا توجد عناصر بعد."));
- records.forEach((x,n)=>{const card=adminNode("article","admin-demo-record");if(x.image){const thumb=adminNode("img","memories-admin-thumb");thumb.src=x.image;thumb.alt=x.title||"صورة مرفقة";thumb.loading="lazy";card.append(thumb)}card.append(adminNode("b","",x.title),adminNode("p","",x.body||"بدون تفاصيل"),adminNode("small","",x.file||"بدون مرفق"),adminNode("small","",x.status==="published"?"منشور":"مسودة"));const toggle=adminNode("button","admin-action-secondary",x.status==="published"?"إلغاء النشر":"نشر في التبويب العام");toggle.type="button";toggle.addEventListener("click",()=>{records[n].status=x.status==="published"?"draft":"published";records[n].updatedAt=Date.now();adminWrite(id,records);renderAdminModule(id)});const del=adminNode("button","admin-delete","حذف");del.type="button";del.addEventListener("click",()=>{records.splice(n,1);adminWrite(id,records);renderAdminModule(id)});card.append(toggle,del);list.append(card)});root.append(list);if(!host)content.append(root);
+ const records=adminRead(id),list=adminNode("div","admin-records");list.append(adminNode("h4","","العناصر ("+records.length+")"));
+ if(!records.length)list.append(adminNode("p","admin-empty-state","لا توجد عناصر بعد."));
+ records.forEach((x,n)=>{const card=adminNode("article","admin-record");if(x.image){const thumb=adminNode("img","memories-admin-thumb");thumb.src=x.image;thumb.alt=x.title||"صورة مرفقة";thumb.loading="lazy";card.append(thumb)}card.append(adminNode("b","",x.title),adminNode("p","",x.body||"بدون تفاصيل"),adminNode("small","",x.file||"بدون مرفق"),adminNode("small","",x.status==="published"?"منشور":"مسودة"));const toggle=adminNode("button","admin-action-secondary",x.status==="published"?"إلغاء النشر":"نشر في التبويب العام");toggle.type="button";toggle.addEventListener("click",()=>{records[n].status=x.status==="published"?"draft":"published";records[n].updatedAt=Date.now();adminWrite(id,records);renderAdminModule(id)});const del=adminNode("button","admin-delete","حذف");del.type="button";del.addEventListener("click",()=>{records.splice(n,1);adminWrite(id,records);renderAdminModule(id)});card.append(toggle,del);list.append(card)});root.append(list);if(!host)content.append(root);
 }
 function renderSchoolAI(){
  const panel=adminNode("section","school-ai-chat");
