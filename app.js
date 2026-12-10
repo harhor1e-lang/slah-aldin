@@ -275,6 +275,7 @@ const adminModules=[
  {id:"resources",title:"الموارد الدراسية",desc:"كتب وملازم وأسئلة ومختبرات",icon:"▥"},
  {id:"schedules",title:"الجداول والموارد الصفية",desc:"إدارة الجداول والموارد الصفية",icon:"▦"},
  {id:"archive",title:"الأرشيف",desc:"إدارة عناصر الأرشيف",icon:"▧"},
+ {id:"studentVisits",title:"سجل دخول الطلاب",desc:"متابعة زيارات الهويات الطلابية المسجلة",icon:"◷"},
  {id:"reports",title:"التقارير والأدوات",desc:"ملخص نشاط الإدارة",icon:"▤"},
  {id:"memories",title:"الصور التذكارية",desc:"إضافة صور المناسبات واعتمادها للمعرض",icon:"▧"},{id:"system",title:"تغيير رمز الإدارة",desc:"تحديث رمز الدخول من داخل اللوحة",icon:"⚙"}
 ];
@@ -382,6 +383,31 @@ function renderAdminModule(id,host){
  const head=adminNode("div","admin-module-head");
  const back=adminNode("button","admin-back","← لوحة الإدارة");back.type="button";back.addEventListener("click",()=>renderAdminPortal("dashboard"));
  head.append(back,adminNode("h3","",module.title),adminNode("p","",module.desc));root.append(head);
+
+ if(id==="studentVisits"){
+  const intro=adminNode("p","admin-dashboard-intro","سجل الزيارات المسجلة بالهوية الطلابية. الأسماء والصفوف والشعب كما أدخلها الطلاب، وليست تحققاً من الهوية الرسمية.");
+  const refresh=adminNode("button","admin-action-secondary","تحديث السجل ↻");refresh.type="button";
+  const list=adminNode("div","admin-records");
+  async function load(){
+   list.replaceChildren(adminNode("p","admin-empty-state","جارٍ تحميل سجل الدخول…"));refresh.disabled=true;
+   try{
+    const result=await adminApi("student-visits-admin-list");
+    const visits=result.visits||[];list.replaceChildren(adminNode("h4","","الزيارات المسجلة ("+visits.length+")"));
+    if(!visits.length){list.append(adminNode("p","admin-empty-state","لا توجد زيارات مسجلة بعد."));return;}
+    visits.forEach((visit,index)=>{
+     const card=adminNode("article","admin-record student-visit-record");
+     card.append(adminNode("b","","#"+(index+1)+" · "+visit.student_name));
+     card.append(adminNode("p","",visit.grade+" · الشعبة "+visit.section));
+     const date=new Date(visit.visited_at);
+     card.append(adminNode("small","",Number.isNaN(date.getTime())?"وقت غير متاح":new Intl.DateTimeFormat("ar-IQ",{dateStyle:"medium",timeStyle:"short"}).format(date)));
+     list.append(card);
+    });
+   }catch(error){list.replaceChildren(adminNode("p","admin-error",error.message||"تعذر تحميل سجل الدخول."));}
+   finally{refresh.disabled=false;}
+  }
+  refresh.addEventListener("click",load);root.append(intro,refresh,list);load();if(!host)content.append(root);return;
+ }
+
 
  if(id==="schoolGuidance"||id==="guidance"){
   const category=id==="schoolGuidance"?"school":"guidance";let editing=null,existingMedia=null;
