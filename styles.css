@@ -562,3 +562,30 @@ body{background:#fff!important;color:#17283d!important}
 .admin-registration-status{display:inline-flex;align-items:center;width:max-content;padding:6px 12px;border-radius:999px;background:#f2f4f7;color:#344054;font-size:13px}
 .admin-registration-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
 .student-registration-card{display:grid;gap:10px}
+
+
+/* Premium personal student identity card */
+.student-identity-shell{display:grid;gap:16px}
+.student-identity-intro{padding:4px 2px 10px}
+.student-identity-kicker{color:#9b7a32;font-size:12px;font-weight:700}
+.student-identity-intro h3{font-size:24px;margin:8px 0;color:#182438}
+.student-identity-intro p{color:#647184;line-height:1.9;margin:0}
+.student-identity-form{display:grid;gap:13px}
+.student-id-card{position:relative;overflow:hidden;border:1px solid #d8b45a8c;border-radius:24px;padding:20px;color:#182438;background:radial-gradient(circle at 90% 10%,#fff9df 0,transparent 35%),linear-gradient(135deg,#fffdf6,#eee8d9);box-shadow:0 18px 55px #0002}
+.student-id-card:after{content:"";position:absolute;width:190px;height:190px;border:1px solid #8c182522;border-radius:50%;left:-70px;bottom:-100px;box-shadow:0 0 0 18px #8c18220a,0 0 0 38px #8c182208;pointer-events:none}
+.student-id-top{display:flex;align-items:center;gap:11px;border-bottom:1px solid #18243818;padding-bottom:14px;position:relative;z-index:1}
+.student-id-emblem{width:42px;height:42px;border-radius:14px;background:#8c1825;color:#f6e9c3;display:grid;place-items:center;font-size:22px;font-weight:800}
+.student-id-school{display:grid;gap:3px;flex:1}
+.student-id-school b{font-size:14px;color:#182438}
+.student-id-school small{font-size:11px;color:#7d8794}
+.student-id-star{font-size:23px;color:#bd994b}
+.student-id-body{display:flex;align-items:center;gap:16px;padding:23px 0;position:relative;z-index:1}
+.student-id-avatar{width:76px;height:76px;flex:0 0 76px;border-radius:24px;display:grid;place-items:center;background:linear-gradient(145deg,#8c1825,#4e1020);color:#fff2d0;font-size:27px;font-weight:800;box-shadow:0 8px 22px #8c18252c}
+.student-id-details{min-width:0}
+.student-id-label{font-size:11px;color:#8c1825;font-weight:700}
+.student-id-details h3{font-size:21px;line-height:1.45;margin:5px 0;color:#182438;overflow-wrap:anywhere}
+.student-id-details p{margin:0;color:#657181;font-size:13px}
+.student-id-footer{display:flex;justify-content:space-between;gap:8px;padding-top:12px;border-top:1px solid #18243818;color:#77808c;font-size:10px;position:relative;z-index:1}
+.student-id-note{font-size:11px;line-height:1.8;color:#647184;margin:0}
+.student-identity-actions{display:flex;gap:10px;flex-wrap:wrap}
+@media(max-width:480px){.student-id-card{padding:16px;border-radius:20px}.student-id-body{gap:12px}.student-id-avatar{width:64px;height:64px;flex-basis:64px;border-radius:20px}.student-id-details h3{font-size:18px}.student-id-school b{font-size:12px}}
