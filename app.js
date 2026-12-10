@@ -30,18 +30,7 @@ let activeSection=null,sectionTrail=[];async function renderChannelPosts(channel
     const result=await schoolPortalPublicApi("guidance-public",{category:channelKey});
     (result.posts||[]).forEach(item=>records.push({...item,id:"supabase-"+item.id,publishedAt:item.created_at||item.updated_at}));
    }catch(apiError){console.warn("[School channels] Supabase feed unavailable:",apiError);}
-   const legacyDb=window.schoolBackend&&window.schoolBackend.database;
-   if(legacyDb){
-    try{
-     const snapshot=await legacyDb.ref("public/notices").orderByChild("status").equalTo("published").limitToFirst(100).once("value");
-     snapshot.forEach(child=>{
-      const item=child.val()||{},key=String(item.channel||item.channelKey||item.category||"").toLowerCase();
-      const isSchool=["school","admin","notices","التوجيهات المدرسية"].includes(key);
-      const isGuidance=["guidance","counselor","الإرشاد","الارشاد"].includes(key);
-      if(item.visibility==="public"&&((channelKey==="school"&&isSchool)||(channelKey==="guidance"&&isGuidance)))records.push({id:"firebase-"+child.key,...item});
-     });
-    }catch(legacyError){console.warn("[School channels] Legacy feed unavailable:",legacyError);}
-   }
+   // Legacy notice feed disabled: do not import posts or attachments from the previous website.
    if(channelKey==="guidance")adminRead("guidance").filter(item=>item.status==="published").forEach(item=>records.push({...item,id:"local-"+item.id,channel:"guidance",publishedAt:item.updatedAt}));
    records.sort((x,y)=>new Date(y.publishedAt||y.updatedAt||y.createdAt||0)-new Date(x.publishedAt||x.updatedAt||x.createdAt||0));
    feed.replaceChildren();
@@ -96,14 +85,8 @@ async function renderMemoriesGallery(){
   const result=await schoolPortalPublicApi("memories-public");
   (result.memories||[]).forEach(item=>items.push({...item,id:"supabase-"+item.id,imageUrl:item.media_url,publishedAt:item.created_at||item.updated_at}));
  }catch(error){console.warn("[School memories] Supabase gallery unavailable:",error);}
- const legacyDb=window.schoolBackend&&window.schoolBackend.database;
- if(legacyDb){
-  try{
-   const snap=await legacyDb.ref("public/memories").orderByChild("status").equalTo("published").limitToFirst(50).once("value");
-   snap.forEach(child=>{const item=child.val()||{};if(item.visibility==="public"&&(item.imageUrl||item.image))items.push({id:"firebase-"+child.key,...item});});
-  }catch(error){console.warn("[School memories] Legacy gallery unavailable:",error);}
- }
- items.sort((a,b)=>new Date(b.publishedAt||b.updatedAt||b.createdAt||0)-new Date(a.publishedAt||a.updatedAt||a.createdAt||0));
+ // Legacy gallery disabled: never import photos from the previous website.
+  items.sort((a,b)=>new Date(b.publishedAt||b.updatedAt||b.createdAt||0)-new Date(a.publishedAt||a.updatedAt||a.createdAt||0));
  grid.replaceChildren();
  if(!items.length)grid.append(adminNode("div","memories-gallery-empty","لا توجد صور منشورة حالياً. ستظهر هنا الصور التي تعتمدها إدارة المدرسة."));
  items.forEach(item=>grid.append(createMemoryCard(item)));
@@ -246,8 +229,8 @@ async function renderPublishedCollection(id){
  let items=adminRead(id).filter(x=>x.status==="published").sort((x,y)=>y.updatedAt-x.updatedAt);
  const db=window.schoolBackend&&window.schoolBackend.database;
  if(db&&id==="resources"){try{const snap=await db.ref("digitalLibrary").orderByChild("published").equalTo(true).limitToLast(100).once("value");snap.forEach(child=>{const x=child.val()||{};if(x.published===true)items.push({id:child.key,title:x.title||"مورد دراسي",body:[x.stage,x.subject].filter(Boolean).join(" · "),url:x.url||"",updatedAt:x.createdAt||0});});}catch(error){console.info("[School collections] Legacy digitalLibrary unavailable:",error);}}
- if(db&&id==="teachers"){try{const snap=await db.ref("schoolBranding/teacherAdvertisements").orderByChild("published").equalTo(true).limitToLast(50).once("value");snap.forEach(child=>{const x=child.val()||{};if(x.published===true&&typeof x.url==="string"&&/^https:\/\//i.test(x.url))items.push({id:child.key,title:"إعلان الكادر التدريسي",url:x.url,updatedAt:x.updatedAt||0});});}catch(error){console.info("[School collections] Legacy teacher advertisements unavailable:",error);}}
- if(!items.length)shell.append(adminNode("div","memories-gallery-empty",c[1]));
+ // Legacy teacher advertisements disabled: do not import old-site photos.
+  if(!items.length)shell.append(adminNode("div","memories-gallery-empty",c[1]));
  items.forEach(x=>{const card=adminNode("article","published-item");card.append(adminNode("b","",x.title||"عنصر منشور"));if(x.body)card.append(adminNode("p","",x.body));const attachedImage=x.image||x.imageUrl||x.media_url||x.attachmentUrl||((id==="teachers")?x.url:"");if(typeof attachedImage==="string"&&attachedImage){const img=adminNode("img","memory-card-image");img.src=attachedImage;img.alt=x.title||"صورة مرفقة";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{img.remove();card.append(adminNode("small","admin-file-info","تعذر تحميل الصورة المرفقة."))},{once:true});card.append(img)}else if(x.url&&/^https?:\/\//i.test(x.url)){const link=adminNode("a","published-resource-link","فتح المرفق ↗");link.href=x.url;link.target="_blank";link.rel="noopener noreferrer";card.append(link)}if(x.file&&!attachedImage)card.append(adminNode("small","admin-file-info","اسم الملف: "+x.file));if(x.updatedAt)card.append(adminNode("time","",new Date(x.updatedAt).toLocaleDateString("ar-IQ")));shell.append(card)});
  content.append(shell);
 }
