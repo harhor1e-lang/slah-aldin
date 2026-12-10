@@ -595,3 +595,15 @@ body{background:#fff!important;color:#17283d!important}
 .student-register-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:16px;background:linear-gradient(110deg,#801827,#b18a3d);color:#fff;font:inherit;font-size:15px;font-weight:800;box-shadow:0 10px 26px #8c18252c;cursor:pointer}
 .student-identity-form{padding:16px;border:1px solid #e4e0d6;border-radius:18px;background:#fff}
 .student-identity-form .admin-action-primary{width:100%;min-height:50px;font-size:14px}
+
+/* Student identity screen: explicit, high-visibility form controls */
+.student-identity-shell{display:grid;gap:16px;width:100%;color:#182438}
+.student-identity-intro{padding:4px 2px 8px}
+.student-identity-kicker{color:#98752c;font-size:12px;font-weight:800}
+.student-identity-intro h3{font-size:25px;margin:8px 0;color:#182438}
+.student-identity-intro p{color:#647184;line-height:1.9;margin:0;font-size:13px}
+.student-register-cta{display:block;text-align:center;padding:14px 12px;border-radius:15px;background:linear-gradient(110deg,#801827,#b18a3d);color:#fff;font-size:15px;font-weight:800;box-shadow:0 10px 26px #8c18252c}
+.student-identity-form{display:grid;gap:13px;padding:17px;border:1px solid #e4e0d6;border-radius:18px;background:#fff}
+.student-identity-form input,.student-identity-form select{display:block;width:100%;min-height:48px;padding:11px 13px;border:1px solid #d9dce0;border-radius:12px;background:#fff;color:#17283d;font:inherit;font-size:14px}
+.student-identity-form .admin-action-primary{width:100%;min-height:50px;font-size:14px}
+.student-identity-actions{display:flex;gap:10px;flex-wrap:wrap}
