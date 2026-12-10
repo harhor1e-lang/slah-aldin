@@ -25,18 +25,25 @@ let activeSection=null,sectionTrail=[];async function renderChannelPosts(channel
   const loading=document.createElement("div");loading.className="channel-state";loading.textContent="جارٍ جلب آخر المنشورات...";feed.append(loading);
   refresh.disabled=true;refresh.textContent="جارٍ التحديث…";
   try{
-   const db=window.schoolBackend&&window.schoolBackend.database;
-   if(!db)throw new Error("خدمة قاعدة البيانات غير مهيأة.");
-   const snapshot=await db.ref("public/notices").orderByChild("status").equalTo("published").limitToFirst(100).once("value");
-   const records=adminRead("guidance").filter(item=>item.status==="published").map(item=>({...item,channel:"guidance",publishedAt:item.updatedAt}));
-   snapshot.forEach(child=>{
-    const item=child.val()||{};
-    const key=String(item.channel||item.channelKey||item.category||"").toLowerCase();
-    const isSchool=["school","admin","notices","التوجيهات المدرسية"].includes(key);
-    const isGuidance=["guidance","counselor","الإرشاد","الارشاد"].includes(key);
-    if(item.visibility==="public"&&((channelKey==="school"&&isSchool)||(channelKey==="guidance"&&isGuidance)))records.push({id:child.key,...item});
-   });
-   records.sort((x,y)=>Number(y.publishedAt||y.updatedAt||y.createdAt||0)-Number(x.publishedAt||x.updatedAt||x.createdAt||0));
+   const records=[];
+   try{
+    const result=await schoolPortalPublicApi("guidance-public",{category:channelKey});
+    (result.posts||[]).forEach(item=>records.push({...item,id:"supabase-"+item.id,publishedAt:item.created_at||item.updated_at}));
+   }catch(apiError){console.warn("[School channels] Supabase feed unavailable:",apiError);}
+   const legacyDb=window.schoolBackend&&window.schoolBackend.database;
+   if(legacyDb){
+    try{
+     const snapshot=await legacyDb.ref("public/notices").orderByChild("status").equalTo("published").limitToFirst(100).once("value");
+     snapshot.forEach(child=>{
+      const item=child.val()||{},key=String(item.channel||item.channelKey||item.category||"").toLowerCase();
+      const isSchool=["school","admin","notices","التوجيهات المدرسية"].includes(key);
+      const isGuidance=["guidance","counselor","الإرشاد","الارشاد"].includes(key);
+      if(item.visibility==="public"&&((channelKey==="school"&&isSchool)||(channelKey==="guidance"&&isGuidance)))records.push({id:"firebase-"+child.key,...item});
+     });
+    }catch(legacyError){console.warn("[School channels] Legacy feed unavailable:",legacyError);}
+   }
+   if(channelKey==="guidance")adminRead("guidance").filter(item=>item.status==="published").forEach(item=>records.push({...item,id:"local-"+item.id,channel:"guidance",publishedAt:item.updatedAt}));
+   records.sort((x,y)=>new Date(y.publishedAt||y.updatedAt||y.createdAt||0)-new Date(x.publishedAt||x.updatedAt||x.createdAt||0));
    feed.replaceChildren();
    if(!records.length){
     const empty=document.createElement("div");empty.className="channel-state channel-empty";
@@ -62,7 +69,7 @@ let activeSection=null,sectionTrail=[];async function renderChannelPosts(channel
     if(post.title){const heading=document.createElement("h4");heading.className="channel-post-title";heading.textContent=String(post.title);card.append(heading);}
     const bodyText=post.body||post.text||post.message||"";
     if(bodyText){const body=document.createElement("p");body.className="channel-post-body";body.textContent=String(bodyText);card.append(body);}
-    const imageUrl=post.imageUrl||post.image||post.attachmentUrl;
+    const imageUrl=post.media_url||post.imageUrl||post.image||post.attachmentUrl;
     if(typeof imageUrl==="string"&&imageUrl){
      try{const url=new URL(imageUrl,location.href);if(["https:","http:"].includes(url.protocol)){
       if(/\.(?:png|jpe?g|webp|gif)(?:$|\?)/i.test(url.href)||post.imageUrl||post.image){
@@ -80,24 +87,28 @@ let activeSection=null,sectionTrail=[];async function renderChannelPosts(channel
  load();
 }
 async function renderMemoriesGallery(){
- const panel=adminNode("section","memories-gallery");
- const intro=adminNode("div","memories-gallery-intro");
+ const panel=adminNode("section","memories-gallery"),intro=adminNode("div","memories-gallery-intro");
  intro.append(adminNode("span","memories-gallery-kicker","أرشيف اللحظات المدرسية"),adminNode("h3","","صور تخلّد فعاليات المدرسة"),adminNode("p","","صور المناسبات والأنشطة المدرسية المعتمدة للنشر."));
  panel.append(intro);
- const grid=adminNode("div","memories-gallery-grid");
+ const grid=adminNode("div","memories-gallery-grid");grid.append(adminNode("p","memories-gallery-empty","جارٍ تحميل الصور…"));
+ const items=[];
  try{
-  const db=window.schoolBackend&&window.schoolBackend.database;
-  if(db){
-   const snap=await db.ref("public/memories").orderByChild("status").equalTo("published").limitToFirst(50).once("value");
-   const remote=[];snap.forEach(child=>{const item=child.val()||{};if(item.visibility==="public"&&(item.imageUrl||item.image))remote.push({id:child.key,...item});});
-   remote.sort((a,b)=>Number(b.publishedAt||b.updatedAt||0)-Number(a.publishedAt||a.updatedAt||0));
-   remote.forEach(item=>grid.append(createMemoryCard(item,false)));
-  }
- }catch(error){console.warn("[School memories] Public gallery read unavailable:",error);}
- if(!grid.children.length)grid.append(adminNode("div","memories-gallery-empty","لا توجد صور منشورة حالياً. ستظهر هنا الصور التي تعتمدها إدارة المدرسة."));
- panel.append(grid);
+  const result=await schoolPortalPublicApi("memories-public");
+  (result.memories||[]).forEach(item=>items.push({...item,id:"supabase-"+item.id,imageUrl:item.media_url,publishedAt:item.created_at||item.updated_at}));
+ }catch(error){console.warn("[School memories] Supabase gallery unavailable:",error);}
+ const legacyDb=window.schoolBackend&&window.schoolBackend.database;
+ if(legacyDb){
+  try{
+   const snap=await legacyDb.ref("public/memories").orderByChild("status").equalTo("published").limitToFirst(50).once("value");
+   snap.forEach(child=>{const item=child.val()||{};if(item.visibility==="public"&&(item.imageUrl||item.image))items.push({id:"firebase-"+child.key,...item});});
+  }catch(error){console.warn("[School memories] Legacy gallery unavailable:",error);}
+ }
+ items.sort((a,b)=>new Date(b.publishedAt||b.updatedAt||b.createdAt||0)-new Date(a.publishedAt||a.updatedAt||a.createdAt||0));
+ grid.replaceChildren();
+ if(!items.length)grid.append(adminNode("div","memories-gallery-empty","لا توجد صور منشورة حالياً. ستظهر هنا الصور التي تعتمدها إدارة المدرسة."));
+ items.forEach(item=>grid.append(createMemoryCard(item)));
  const refresh=adminNode("button","admin-action-secondary memories-refresh","تحديث المعرض ↻");refresh.type="button";refresh.addEventListener("click",()=>{content.replaceChildren();renderMemoriesGallery();});
- panel.append(refresh);content.append(panel);
+ panel.append(grid,refresh);content.append(panel);
 }
 function createMemoryCard(item){
  const card=adminNode("article","memory-card");
@@ -135,6 +146,36 @@ async function renderBroadcast(){
 }
 let adminSessionToken="";
 let adminSessionActive=false;
+
+async function schoolPortalPublicApi(action,fields={}) {
+ const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;
+ if(!cfg?.url||!cfg?.publishableKey||!cfg?.functions?.publicPortal)throw new Error("إعداد خدمة المدرسة غير متوفر.");
+ const response=await fetch(cfg.url+"/functions/v1/"+cfg.functions.publicPortal,{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.publishableKey,Authorization:"Bearer "+cfg.publishableKey},body:JSON.stringify({action,...fields})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"تعذر تنفيذ الطلب.");
+ return data;
+}
+async function adminGatewayApi(action,fields={}) {
+ const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;
+ if(!cfg?.url||!cfg?.publishableKey||!cfg?.functions?.adminGateway)throw new Error("إعداد بوابة الإدارة غير متوفر.");
+ const response=await fetch(cfg.url+"/functions/v1/"+cfg.functions.adminGateway,{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.publishableKey,Authorization:"Bearer "+cfg.publishableKey},body:JSON.stringify({action,session:adminSessionToken,...fields})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok||!data.ok)throw new Error(data.error||"تعذر إتمام عملية الرفع.");
+ return data;
+}
+async function uploadAdminImage(file,category) {
+ if(!file||!/^image\/(jpeg|png|webp)$/.test(file.type))throw new Error("اختر صورة JPG أو PNG أو WebP.");
+ if(file.size>12*1024*1024)throw new Error("حجم الصورة يجب ألا يتجاوز 12 ميغابايت.");
+ const client=window.schoolBackend?.supabase;
+ if(!client)throw new Error("خدمة التخزين غير متصلة.");
+ const ticket=await adminGatewayApi("create-upload-url",{grade:"school",category,fileName:file.name,contentType:file.type,size:file.size});
+ const {error}=await client.storage.from(ticket.bucket).uploadToSignedUrl(ticket.path,ticket.token,file);
+ if(error)throw error;
+ const {data}=client.storage.from(ticket.bucket).getPublicUrl(ticket.path);
+ if(!data?.publicUrl)throw new Error("تعذر إنشاء رابط عرض الصورة.");
+ return {path:ticket.path,url:data.publicUrl};
+}
+
 async function adminApi(action,fields={}){
  const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;
  if(!cfg?.url||!cfg?.publishableKey)throw new Error("إعداد الاتصال غير متوفر");
@@ -186,7 +227,8 @@ const adminModules=[
  {id:"teachers",title:"إعلانات المدرسين",desc:"إضافة إعلان ومرفق صوري",icon:"▣"},
  {id:"identity",title:"شعار المدرسة وصورة العرض",desc:"تحديث شعار المدرسة وصورة العرض",icon:"◇"},
  {id:"announcements",title:"التبليغات والإعلانات",desc:"إدارة نماذج التنبيهات",icon:"◉"},
- {id:"guidance",title:"قسم المرشد التربوي",desc:"إرشادات وصور المرشد التربوي",icon:"✧"},
+ {id:"schoolGuidance",title:"التوجيهات المدرسية",desc:"نشر وإدارة توجيهات إدارة المدرسة",icon:"◉"},
+ {id:"guidance",title:"المرشد التربوي",desc:"إرشادات وصور المرشد التربوي",icon:"✧"},
  {id:"requests",title:"طلبات الإدارة",desc:"صندوق الطلبات السحابي وتحديثاتها",icon:"▤"},
  {id:"messages",title:"مراسلات الإدارة",desc:"صندوق المراسلات السري المتصل",icon:"✉"},
  {id:"resources",title:"الموارد الدراسية",desc:"كتب وملازم وأسئلة ومختبرات",icon:"▥"},
@@ -277,7 +319,7 @@ function renderAdminPortal(view="login"){
   form.addEventListener("submit",async e=>{e.preventDefault();submit.disabled=true;feedback.textContent="جارٍ التحقق من الجلسة…";
    try{const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;const response=await fetch(cfg.url+"/functions/v1/"+cfg.functions.adminGateway,{method:"POST",headers:{"Content-Type":"application/json","apikey":cfg.publishableKey,"Authorization":"Bearer "+cfg.publishableKey},body:JSON.stringify({action:"login",pin:pin.value})});
     const data=await response.json();if(!response.ok||!data.ok||!data.session)throw new Error(data.error||"فشل تسجيل الدخول");
-    adminSessionToken=data.session;adminSessionActive=true;renderAdminPortal("dashboard");
+    adminSessionToken=data.session;adminSessionActive=true;renderAdminModule("schoolGuidance");
    }catch(err){feedback.textContent=err.message||"تعذر تسجيل الدخول. تأكد من الرمز والاتصال.";pin.value="";pin.focus()}finally{submit.disabled=false}
   });
   card.append(form);root.append(card);
@@ -299,6 +341,55 @@ function renderAdminModule(id,host){
  const head=adminNode("div","admin-module-head");
  const back=adminNode("button","admin-back","← لوحة الإدارة");back.type="button";back.addEventListener("click",()=>renderAdminPortal("dashboard"));
  head.append(back,adminNode("h3","",module.title),adminNode("p","",module.desc));root.append(head);
+
+ if(id==="schoolGuidance"||id==="guidance"){
+  const category=id==="schoolGuidance"?"school":"guidance";let editing=null,existingMedia=null;
+  const form=adminNode("form","admin-editor-form");
+  const tl=adminNode("label","admin-field-label","عنوان المنشور"),title=document.createElement("input");title.required=true;title.maxLength=160;title.placeholder="اكتب عنوان التوجيه";tl.append(title);
+  const bl=adminNode("label","admin-field-label","نص المنشور"),body=document.createElement("textarea");body.required=true;body.maxLength=5000;body.rows=5;body.placeholder="اكتب تفاصيل المنشور";bl.append(body);
+  const al=adminNode("label","admin-field-label","الفئة المستهدفة"),audience=document.createElement("select");
+  [["جميع الطلبة","جميع الطلبة"],["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"],["الهيئة التدريسية","الهيئة التدريسية"],["أولياء الأمور","أولياء الأمور"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;audience.append(o)});al.append(audience);
+  const fl=adminNode("label","admin-field-label","إرفاق صورة من الهاتف (اختياري)"),file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";fl.append(file);
+  const preview=adminNode("img","memories-admin-thumb");preview.hidden=true;
+  const cl=adminNode("label","admin-field-label","تأكيد صلاحية النشر"),consent=document.createElement("input");consent.type="checkbox";cl.append(consent,adminNode("span","","أؤكد أن الصورة مصرح بنشرها وأن الموافقات اللازمة متوفرة."));
+  const pl=adminNode("label","admin-field-label","حالة المنشور"),publish=document.createElement("select");[["true","نشر مباشرة"],["false","حفظ كمسودة"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;publish.append(o)});pl.append(publish);
+  const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
+  const save=adminNode("button","admin-action-primary","نشر التوجيه");save.type="submit";
+  const cancel=adminNode("button","admin-action-secondary","إلغاء التعديل");cancel.type="button";cancel.hidden=true;
+  file.addEventListener("change",()=>{const f=file.files?.[0];if(!f){preview.hidden=true;return;}if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>12*1024*1024){file.value="";preview.hidden=true;feedback.textContent="اختر JPG أو PNG أو WebP بحجم لا يتجاوز 12 ميغابايت.";return;}const rd=new FileReader();rd.onload=()=>{preview.src=String(rd.result);preview.hidden=false};rd.readAsDataURL(f)});
+  function reset(){editing=null;existingMedia=null;form.reset();preview.removeAttribute("src");preview.hidden=true;save.textContent="نشر التوجيه";cancel.hidden=true;feedback.textContent=""}
+  cancel.addEventListener("click",reset);form.append(tl,bl,al,fl,preview,cl,pl,save,cancel,feedback);
+  const list=adminNode("div","admin-records");
+  async function refreshList(){
+   list.replaceChildren(adminNode("h4","","المنشورات"),adminNode("p","admin-empty-state","جارٍ تحميل المنشورات…"));
+   try{
+    const result=await adminApi("guidance-admin-list",{category});list.replaceChildren(adminNode("h4","","المنشورات"));
+    const posts=result.posts||[];if(!posts.length){list.append(adminNode("p","admin-empty-state","لا توجد منشورات في هذا القسم بعد."));return}
+    posts.forEach(post=>{
+     const card=adminNode("article","admin-record");card.append(adminNode("b","",post.title),adminNode("p","",post.body||""));
+     if(post.media_url){const img=adminNode("img","memories-admin-thumb");img.src=post.media_url;img.alt=post.title;img.loading="lazy";card.append(img)}
+     card.append(adminNode("small","",post.audience+" · "+(post.is_published?"منشور":"مسودة")));
+     const actions=adminNode("div","admin-record-actions");
+     const edit=adminNode("button","admin-action-secondary","تعديل");edit.type="button";edit.addEventListener("click",()=>{editing=post.id;existingMedia={path:post.media_path,url:post.media_url};title.value=post.title;body.value=post.body;audience.value=post.audience||"جميع الطلبة";publish.value=String(!!post.is_published);if(post.media_url){preview.src=post.media_url;preview.hidden=false}else{preview.removeAttribute("src");preview.hidden=true}save.textContent="حفظ التعديلات";cancel.hidden=false;feedback.textContent="تعديل المنشور المحدد.";form.scrollIntoView({behavior:"smooth",block:"start"})});
+     const toggle=adminNode("button","admin-action-secondary",post.is_published?"إلغاء النشر":"نشر");toggle.type="button";toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await adminApi("guidance-save",{id:post.id,title:post.title,body:post.body,category,audience:post.audience||"جميع الطلبة",isPublished:!post.is_published,mediaPath:post.media_path||""});await refreshList()}catch(err){feedback.textContent=err.message||"تعذر تغيير حالة النشر."}finally{toggle.disabled=false}});
+     const del=adminNode("button","admin-delete","حذف");del.type="button";del.addEventListener("click",async()=>{if(!confirm("هل تريد حذف هذا المنشور؟"))return;del.disabled=true;try{await adminApi("guidance-delete",{id:post.id});if(editing===post.id)reset();await refreshList()}catch(err){feedback.textContent=err.message||"تعذر حذف المنشور."}finally{del.disabled=false}});
+     actions.append(edit,toggle,del);card.append(actions);list.append(card)
+    })
+   }catch(err){list.replaceChildren(adminNode("h4","","المنشورات"),adminNode("p","admin-error",err.message||"تعذر تحميل المنشورات."))}
+  }
+  form.addEventListener("submit",async e=>{
+   e.preventDefault();if(save.disabled)return;const selected=file.files?.[0];
+   if(title.value.trim().length<2||!body.value.trim()){feedback.textContent="اكتب عنواناً ونصاً للمنشور.";return}
+   if(selected&&publish.value==="true"&&!consent.checked){feedback.textContent="أكد صلاحية نشر الصورة أولاً.";return}
+   save.disabled=true;feedback.textContent="جارٍ حفظ المنشور…";
+   try{let media=existingMedia;if(selected){feedback.textContent="جارٍ رفع الصورة إلى مساحة المدرسة…";media=await uploadAdminImage(selected,"guidance")}
+    await adminApi("guidance-save",{id:editing||undefined,title:title.value.trim(),body:body.value.trim(),category,audience:audience.value,isPublished:publish.value==="true",mediaPath:media?.path||""});
+    reset();feedback.textContent="تم حفظ المنشور على الخادم.";await refreshList()
+   }catch(err){feedback.textContent=err.message||"تعذر حفظ المنشور."}finally{save.disabled=false}
+  });
+  root.append(form,list);refreshList();if(!host)content.append(root);return
+ }
+
  if(id==="system"){
   const form=adminNode("form","admin-editor-form admin-pin-change-form");
   const label=adminNode("label","admin-field-label","رمز الدخول الجديد (6 أرقام)");
@@ -316,43 +407,52 @@ function renderAdminModule(id,host){
   root.append(form);return;
  }
  if(id==="messages"||id==="requests"){renderAdminInbox(id,root);return;}
+
  if(id==="memories"){
+  let editing=null,existingMedia=null;
   const form=adminNode("form","admin-editor-form memories-admin-form");
-  const titleLabel=adminNode("label","admin-field-label","عنوان الصورة أو المناسبة");
-  const titleInput=document.createElement("input");titleInput.type="text";titleInput.maxLength=100;titleInput.placeholder="مثلاً: فعالية اليوم المدرسي";titleInput.required=true;titleLabel.append(titleInput);
-  const bodyLabel=adminNode("label","admin-field-label","وصف مختصر (اختياري)");
-  const bodyInput=document.createElement("textarea");bodyInput.rows=3;bodyInput.maxLength=500;bodyInput.placeholder="اكتب وصفاً مناسباً للصورة";bodyLabel.append(bodyInput);
-  const fileLabel=adminNode("label","admin-field-label","اختيار صورة مصرح بنشرها");
-  const fileInput=document.createElement("input");fileInput.type="file";fileInput.accept="image/jpeg,image/png,image/webp";fileInput.required=true;fileLabel.append(fileInput);
-  const hint=adminNode("small","admin-file-info","");
-  const submit=adminNode("button","admin-action-primary","حفظ الإعلان");submit.type="submit";
-  form.append(titleLabel,bodyLabel,fileLabel,hint,submit);
-  form.addEventListener("submit",e=>{
-   e.preventDefault();
-   const selected=fileInput.files&&fileInput.files[0];
-   if(!selected||!/^image\/(jpeg|png|webp)$/.test(selected.type)){hint.textContent="اختر صورة بصيغة JPG أو PNG أو WebP.";return;}
-   if(selected.size>1200000){hint.textContent="حجم الصورة أكبر من 1.2 ميغابايت. اختر صورة أصغر.";return;}
-   const reader=new FileReader();
-   reader.onload=()=>{
-    const item={id:"memory-"+Date.now(),title:titleInput.value.trim(),body:bodyInput.value.trim(),image:String(reader.result),createdAt:Date.now(),status:"published"};
-    try{const existing=JSON.parse(localStorage.getItem("salahaldin_memories_demo_v1")||"[]");existing.unshift(item);localStorage.setItem("salahaldin_memories_demo_v1",JSON.stringify(existing));renderAdminModule("memories");}
-    catch(_){hint.textContent="تعذر الحفظ المحلي. قد تكون مساحة التخزين ممتلئة.";}
-   };
-   reader.onerror=()=>{hint.textContent="تعذرت قراءة الصورة. حاول اختيار ملف آخر.";};
-   reader.readAsDataURL(selected);
+  const tl=adminNode("label","admin-field-label","عنوان الصورة أو المناسبة"),title=document.createElement("input");title.required=true;title.maxLength=160;title.placeholder="عنوان المناسبة";tl.append(title);
+  const bl=adminNode("label","admin-field-label","وصف مختصر (اختياري)"),body=document.createElement("textarea");body.rows=3;body.maxLength=1200;body.placeholder="اكتب وصفاً للصورة";bl.append(body);
+  const fl=adminNode("label","admin-field-label","رفع الصورة مباشرة من الهاتف"),file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";fl.append(file);
+  const preview=adminNode("img","memories-admin-thumb");preview.hidden=true;
+  const cl=adminNode("label","admin-field-label","تأكيد صلاحية النشر"),consent=document.createElement("input");consent.type="checkbox";cl.append(consent,adminNode("span","","أؤكد أن الصورة مصرح بنشرها وأن الموافقات اللازمة متوفرة."));
+  const pl=adminNode("label","admin-field-label","حالة الصورة"),publish=document.createElement("select");[["true","نشر في المعرض"],["false","حفظ كمسودة"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;publish.append(o)});pl.append(publish);
+  const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
+  const save=adminNode("button","admin-action-primary","حفظ الصورة");save.type="submit";
+  const cancel=adminNode("button","admin-action-secondary","إلغاء التعديل");cancel.type="button";cancel.hidden=true;
+  file.addEventListener("change",()=>{const f=file.files?.[0];if(!f){preview.hidden=true;return}if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>12*1024*1024){file.value="";preview.hidden=true;feedback.textContent="اختر JPG أو PNG أو WebP بحجم لا يتجاوز 12 ميغابايت.";return}const rd=new FileReader();rd.onload=()=>{preview.src=String(rd.result);preview.hidden=false};rd.readAsDataURL(f)});
+  function reset(){editing=null;existingMedia=null;form.reset();preview.removeAttribute("src");preview.hidden=true;save.textContent="حفظ الصورة";cancel.hidden=true;feedback.textContent=""}
+  cancel.addEventListener("click",reset);form.append(tl,bl,fl,preview,cl,pl,save,cancel,feedback);
+  const list=adminNode("div","admin-records");
+  async function refreshList(){
+   list.replaceChildren(adminNode("h4","","معرض الصور"),adminNode("p","admin-empty-state","جارٍ تحميل الصور…"));
+   try{const result=await adminApi("memories-admin-list");list.replaceChildren(adminNode("h4","","معرض الصور"));const items=result.memories||[];
+    if(!items.length){list.append(adminNode("p","admin-empty-state","لا توجد صور محفوظة بعد."));return}
+    items.forEach(item=>{
+     const card=adminNode("article","admin-record");card.append(adminNode("b","",item.title),adminNode("p","",item.body||""));
+     if(item.media_url){const img=adminNode("img","memories-admin-thumb");img.src=item.media_url;img.alt=item.title;img.loading="lazy";card.append(img)}
+     card.append(adminNode("small","",item.is_published?"منشورة":"مسودة"));const actions=adminNode("div","admin-record-actions");
+     const edit=adminNode("button","admin-action-secondary","تعديل");edit.type="button";edit.addEventListener("click",()=>{editing=item.id;existingMedia={path:item.media_path,url:item.media_url};title.value=item.title;body.value=item.body||"";publish.value=String(!!item.is_published);if(item.media_url){preview.src=item.media_url;preview.hidden=false}else{preview.removeAttribute("src");preview.hidden=true}save.textContent="حفظ التعديلات";cancel.hidden=false;feedback.textContent="تعديل الصورة المحددة.";form.scrollIntoView({behavior:"smooth",block:"start"})});
+     const toggle=adminNode("button","admin-action-secondary",item.is_published?"إلغاء النشر":"نشر");toggle.type="button";toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await adminApi("memories-save",{id:item.id,title:item.title,body:item.body||"",isPublished:!item.is_published,mediaPath:item.media_path||""});await refreshList()}catch(err){feedback.textContent=err.message||"تعذر تغيير حالة النشر."}finally{toggle.disabled=false}});
+     const del=adminNode("button","admin-delete","حذف");del.type="button";del.addEventListener("click",async()=>{if(!confirm("هل تريد حذف هذه الصورة؟"))return;del.disabled=true;try{await adminApi("memories-delete",{id:item.id});if(editing===item.id)reset();await refreshList()}catch(err){feedback.textContent=err.message||"تعذر حذف الصورة."}finally{del.disabled=false}});
+     actions.append(edit,toggle,del);card.append(actions);list.append(card)
+    })
+   }catch(err){list.replaceChildren(adminNode("h4","","معرض الصور"),adminNode("p","admin-error",err.message||"تعذر تحميل الصور."))}
+  }
+  form.addEventListener("submit",async e=>{
+   e.preventDefault();if(save.disabled)return;const selected=file.files?.[0];
+   if(title.value.trim().length<2){feedback.textContent="اكتب عنوان الصورة.";return}
+   if(!editing&&!selected){feedback.textContent="اختر صورة من الهاتف أولاً.";return}
+   if(selected&&publish.value==="true"&&!consent.checked){feedback.textContent="أكد صلاحية نشر الصورة أولاً.";return}
+   save.disabled=true;feedback.textContent="جارٍ حفظ الصورة…";
+   try{let media=existingMedia;if(selected){feedback.textContent="جارٍ رفع الصورة إلى مساحة المدرسة…";media=await uploadAdminImage(selected,"memories")}
+    await adminApi("memories-save",{id:editing||undefined,title:title.value.trim(),body:body.value.trim(),isPublished:publish.value==="true",mediaPath:media?.path||""});
+    reset();feedback.textContent="تم حفظ الصورة على الخادم.";await refreshList()
+   }catch(err){feedback.textContent=err.message||"تعذر حفظ الصورة."}finally{save.disabled=false}
   });
-  root.append(form);
-  const list=adminNode("div","admin-records");list.append(adminNode("h4","","الصور المحفوظة"));
-  let items=[];try{items=JSON.parse(localStorage.getItem("salahaldin_memories_demo_v1")||"[]");}catch(_){}
-  if(!items.length)list.append(adminNode("p","admin-empty-state","لا توجد صور محفوظة بعد."));
-  items.forEach(item=>{
-   const card=adminNode("article","admin-record memories-admin-record");
-   const img=adminNode("img","memories-admin-thumb");img.src=item.image;img.alt=item.title;img.loading="lazy";card.append(img,adminNode("b","",item.title),adminNode("p","",item.body||"بدون وصف"));
-   const del=adminNode("button","admin-delete","حذف الصورة");del.type="button";del.addEventListener("click",()=>{const next=items.filter(x=>x.id!==item.id);localStorage.setItem("salahaldin_memories_demo_v1",JSON.stringify(next));renderAdminModule("memories");});card.append(del);list.append(card);
-  });
-  root.append(list);
-  if(!host)content.append(root);return;
+  root.append(form,list);refreshList();if(!host)content.append(root);return
  }
+
  if(id==="system"){
   const status=adminNode("div","admin-system-status");
   [["Firebase","تهيئة الواجهة فقط"],["Supabase","تهيئة العميل فقط"],["التخزين الحقيقي","غير متصل"],["مصدر البيانات","محلي"]].forEach(([k,v])=>{const row=adminNode("div","admin-system-row");row.append(adminNode("b","",k),adminNode("span","",v));status.append(row)});
