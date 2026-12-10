@@ -541,3 +541,12 @@ body{background:#fff!important;color:#17283d!important}
 .school-location-hint{font-size:10px;color:#667085;text-align:center}
 @media(max-width:480px){.school-location-link{gap:6px!important}.school-location-pin svg{width:18px;height:18px}.school-location-text{font-size:10px}.school-location-hint{font-size:8px}}
 @media(prefers-reduced-motion:reduce){.school-location-link{transition:none!important}}
+
+/* Native app installation action */
+.install-app-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 15px;border:1px solid #d8b45a88;border-radius:999px;background:linear-gradient(135deg,#d8b45a,#f0d58b);color:#17263a;font-size:12px;font-weight:800;box-shadow:0 5px 18px #d8b45a22;transition:transform .2s,box-shadow .2s}
+.install-app-btn span:first-child{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#17263a;color:#f5dfa1;font-size:17px;line-height:1}
+.install-app-btn:active{transform:scale(.96)}
+.install-app-btn:focus-visible{outline:3px solid #66b9b5;outline-offset:3px}
+.topbar{gap:10px}
+@media(max-width:480px){.topbar{gap:7px}.install-app-btn{min-height:38px;padding:6px 10px;gap:5px;font-size:10px}.install-app-btn span:first-child{width:19px;height:19px;font-size:15px}.profile-btn{padding:6px 9px;gap:5px;font-size:11px}.profile-icon{width:22px;height:22px}}
+@media(display-mode:standalone){.install-app-btn{display:none}}
