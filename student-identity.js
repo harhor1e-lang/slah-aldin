@@ -91,24 +91,24 @@
  }
 
  function refreshHomeIdentityCard(){
-  const host=document.querySelector("#student-home-identity");if(!host)return;
+  const host=document.querySelector("#student-home-identity");
   let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(_){}
-  host.replaceChildren();
-  const copy=node("div","student-home-copy");
-  copy.append(node("span","student-identity-kicker","مساحتك الخاصة داخل التطبيق"));
-  const actions=node("div","student-home-actions");
-  if(saved?.name&&saved?.grade&&saved?.section){
-   const mini=node("div","student-home-profile");
-   mini.append(node("span","student-home-avatar",initials(saved.name)),node("span","student-home-profile-text"));
-   mini.querySelector(".student-home-profile-text").append(node("b","",saved.name),node("small","",saved.grade+" · الشعبة "+saved.section));
-   copy.append(node("h2","","هويتك الطلابية جاهزة"),node("p","","بطاقتك الشخصية محفوظة على هذا الجهاز."));
-   const open=node("button","student-home-open","عرض هويتي");open.type="button";open.addEventListener("click",openIdentity);
-   actions.append(open);host.append(mini,copy,actions);
-  }else{
-   copy.append(node("h2","","ابدأ بهويتك الطلابية"),node("p","","اكتب اسمك وصفك وشعبتك، ونصمم لك بطاقة ترحيبية خاصة تظهر في بداية التطبيق."));
-   const create=node("button","student-home-open","إنشاء هويتي الآن ←");create.type="button";create.addEventListener("click",openIdentity);
-   actions.append(create);host.append(copy,actions);
+  const account=document.querySelector('.topbar [data-open="account"]');
+  if(account){
+   const icon=account.querySelector(".profile-icon");
+   const label=account.querySelector("span:last-child");
+   if(icon){icon.textContent=saved?.name?initials(saved.name):"◇";icon.classList.toggle("has-student-initials",!!saved?.name)}
+   if(label)label.textContent=saved?.name||"هويتي";
+   account.setAttribute("aria-label",saved?.name?("هوية الطالب "+saved.name):"إنشاء الهوية الطلابية");
   }
+  if(!host)return;
+  host.replaceChildren();
+  const button=node("button","student-home-identity-button");
+  button.type="button";button.setAttribute("aria-label",saved?.name?("فتح هوية "+saved.name):"إنشاء الهوية الطلابية");
+  const emblem=node("span","student-home-avatar",saved?.name?initials(saved.name):"◇");
+  const name=node("span","student-home-name",saved?.name||"إنشاء هويتي");
+  const arrow=node("span","student-home-arrow","↙");
+  button.append(emblem,name,arrow);button.addEventListener("click",openIdentity);host.append(button);
  }
  function mountHomeIdentityCard(){
   const main=document.querySelector("#app");if(!main||document.querySelector("#student-home-identity"))return;
