@@ -526,3 +526,8 @@ body{background:#fff!important;color:#17283d!important}
 .profile-icon{position:relative;color:transparent;font-size:0}
 .profile-icon:before{content:"";position:absolute;top:5px;width:7px;height:7px;border:1.5px solid #08172d;border-radius:50%}
 .profile-icon:after{content:"";position:absolute;bottom:4px;width:13px;height:7px;border:1.5px solid #08172d;border-radius:9px 9px 5px 5px}
+
+/* Published school images keep their complete original frame. */
+.channel-post img,.memory-card-image,.memories-admin-thumb{display:block;width:100%;height:auto!important;max-height:560px;object-fit:contain!important;object-position:center!important;aspect-ratio:auto!important;background:rgba(10,20,35,.035);}
+.admin-record-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+.admin-field-label input[type="checkbox"]{width:20px;height:20px;vertical-align:middle;margin-inline-end:8px;accent-color:#7a243b;}
