@@ -1,4 +1,4 @@
-const sections={teachersFeed:{title:"إعلانات المدرسين",kicker:"إعلانات الكادر",description:"الإعلانات التي تعتمدها الإدارة للطلبة.",collection:"teachers"},announcements:{title:"التبليغات والإعلانات",kicker:"مركز الإعلانات",description:"الإعلانات والتنبيهات المعتمدة من إدارة المدرسة.",collection:"announcements"},correspondence:{title:"مراسلات الإدارة",kicker:"تواصل بسرية",description:"أرسل مراسلة للإدارة واحتفظ بكود المتابعة.",correspondence:true},requestPortal:{title:"طلبات الإدارة",kicker:"تقديم ومتابعة الطلبات",description:"أرسل طلبك وتابع حالته باستخدام الكود المرجعي.",requests:true},archive:{title:"أرشيف المدرسة",kicker:"المحتوى المؤرشف المنشور",description:"مواد مدرسية اختارت الإدارة إتاحتها في الأرشيف.",collection:"archive"},branding:{title:"هوية المدرسة",kicker:"الهوية الرسمية",description:"الشعار وصورة العرض المعتمدان من الإدارة.",branding:true},library:{title:"المكتبة الدراسية",kicker:"المصادر والمواد",description:"المكتبة مرتبة حسب المرحلة والصف والمادة. ستظهر الملفات المنشورة بعد ربط قاعدة المحتوى المدرسية.",message:"لا توجد مواد مرتبطة حالياً. عند ربط مكتبة المدرسة ستظهر الكتب والملازم والملخصات.",collection:"resources"},schedule:{title:"جدول الدروس",kicker:"الوقت والتنظيم",description:"جدول أسبوعي واضح حسب الصف والشعبة.",message:"سيظهر الجدول الرسمي عند ربط بيانات المدرسة المعتمدة.",collection:"schedules"},notices:{title:"التوجيهات المدرسية",kicker:"القناة الأولى · توجيهات الإدارة",description:"القناة الرسمية لتوجيهات وتعليمات إدارة المدرسة.",channel:"school"},broadcast:{title:"البث المباشر",kicker:"رسائل إدارة المدرسة",description:"مساحة مخصصة للرسائل العاجلة التي تبثها إدارة المدرسة للطلبة.",broadcast:true},memories:{title:"الصور التذكارية",kicker:"ذاكرة المدرسة",description:"معرض صور المناسبات والأنشطة واللحظات المدرسية المعتمدة.",memories:true},guidance:{title:"المرشد التربوي (أ. أحمد زبون الساعدي)",kicker:"القناة الثانية · الإرشاد التربوي",description:"مساحة مستقلة للإرشادات والتوجيهات التربوية المنشورة للطلبة.",channel:"guidance"},staff:{title:"الكادر التدريسي",kicker:"إدارة ومدرسون",description:"الأسماء والمواد حسب المرحلة، مع اعتماد البيانات قبل نشرها.",staff:true},calendar:{title:"التقويم والفعاليات",kicker:"مواعيد المدرسة",description:"مواعيد الامتحانات والأنشطة والإعلانات الزمنية.",message:"التقويم بانتظار ربط المواعيد المعتمدة من إدارة المدرسة."},assistant:{id:"schoolAI",title:"المساعد الذكي المدرسي",kicker:"اسأل وتعلّم",description:"مساعد عربي للأسئلة العامة والتقنية والتعلم، مع مراعاة خصوصية الطلبة.",message:""},admin:{title:"بوابة الإدارة",kicker:"إدارة المدرسة",description:"لوحة إدارة المدرسة.",admin:true},account:{title:"حساب الطالب",kicker:"تسجيل الطالب",description:"أرسل طلب تسجيلك إلى إدارة المدرسة وانتظر مراجعة المدير.",message:""},about:{title:"عن التطبيق",kicker:"إعدادية صلاح الدين للبنين",description:"معلومات عن التطبيق المدرسي.",message:"تطبيق إعدادية صلاح الدين للبنين."},apps:{title:"قائمة التطبيقات",kicker:"مركز التشغيل المدرسي",description:"اختر مساحة مستقلة؛ لا تُعرض الخدمات كلها على الشاشة الرئيسية.",apps:true},contact:{title:"تواصل مع المدرسة",kicker:"قنوات المدرسة",description:"اختر قناة التواصل المناسبة. قنوات التبليغات والمراحل تفتح مباشرة، أما طلبات الإدارة فتُرسل كتابةً عبر واتساب فقط.",contact:true}};
+const sections={teachersFeed:{title:"إعلانات المدرسين",kicker:"إعلانات الكادر",description:"الإعلانات التي تعتمدها الإدارة للطلبة.",collection:"teachers"},announcements:{title:"التبليغات والإعلانات",kicker:"مركز الإعلانات",description:"الإعلانات والتنبيهات المعتمدة من إدارة المدرسة.",collection:"announcements"},correspondence:{title:"مراسلات الإدارة",kicker:"تواصل بسرية",description:"أرسل مراسلة للإدارة واحتفظ بكود المتابعة.",correspondence:true},requestPortal:{title:"طلبات الإدارة",kicker:"تقديم ومتابعة الطلبات",description:"أرسل طلبك وتابع حالته باستخدام الكود المرجعي.",requests:true},archive:{title:"أرشيف المدرسة",kicker:"المحتوى المؤرشف المنشور",description:"مواد مدرسية اختارت الإدارة إتاحتها في الأرشيف.",collection:"archive"},branding:{title:"هوية المدرسة",kicker:"الهوية الرسمية",description:"الشعار وصورة العرض المعتمدان من الإدارة.",branding:true},library:{title:"المكتبة الدراسية",kicker:"المصادر والمواد",description:"المكتبة مرتبة حسب المرحلة والصف والمادة. ستظهر الملفات المنشورة بعد ربط قاعدة المحتوى المدرسية.",message:"لا توجد مواد مرتبطة حالياً. عند ربط مكتبة المدرسة ستظهر الكتب والملازم والملخصات.",collection:"resources"},schedule:{title:"جدول الدروس",kicker:"الوقت والتنظيم",description:"جدول أسبوعي واضح حسب الصف والشعبة.",message:"سيظهر الجدول الرسمي عند ربط بيانات المدرسة المعتمدة.",collection:"schedules"},notices:{title:"التوجيهات المدرسية",kicker:"القناة الأولى · توجيهات الإدارة",description:"القناة الرسمية لتوجيهات وتعليمات إدارة المدرسة.",channel:"school"},broadcast:{title:"البث المباشر",kicker:"رسائل إدارة المدرسة",description:"مساحة مخصصة للرسائل العاجلة التي تبثها إدارة المدرسة للطلبة.",broadcast:true},memories:{title:"الصور التذكارية",kicker:"ذاكرة المدرسة",description:"معرض صور المناسبات والأنشطة واللحظات المدرسية المعتمدة.",memories:true},guidance:{title:"المرشد التربوي (أ. أحمد زبون الساعدي)",kicker:"القناة الثانية · الإرشاد التربوي",description:"مساحة مستقلة للإرشادات والتوجيهات التربوية المنشورة للطلبة.",channel:"guidance"},staff:{title:"الكادر التدريسي",kicker:"إدارة ومدرسون",description:"الأسماء والمواد حسب المرحلة، مع اعتماد البيانات قبل نشرها.",staff:true},calendar:{title:"التقويم والفعاليات",kicker:"مواعيد المدرسة",description:"مواعيد الامتحانات والأنشطة والإعلانات الزمنية.",message:"التقويم بانتظار ربط المواعيد المعتمدة من إدارة المدرسة."},assistant:{id:"schoolAI",title:"المساعد الذكي المدرسي",kicker:"اسأل وتعلّم",description:"مساعد عربي للأسئلة العامة والتقنية والتعلم، مع مراعاة خصوصية الطلبة.",message:""},admin:{title:"بوابة الإدارة",kicker:"إدارة المدرسة",description:"لوحة إدارة المدرسة.",admin:true},account:{title:"هويتك المدرسية",kicker:"مساحتك الشخصية",description:"أنشئ بطاقة تعريف جميلة داخل التطبيق أو تابع كزائر.",message:""},about:{title:"عن التطبيق",kicker:"إعدادية صلاح الدين للبنين",description:"معلومات عن التطبيق المدرسي.",message:"تطبيق إعدادية صلاح الدين للبنين."},apps:{title:"قائمة التطبيقات",kicker:"مركز التشغيل المدرسي",description:"اختر مساحة مستقلة؛ لا تُعرض الخدمات كلها على الشاشة الرئيسية.",apps:true},contact:{title:"تواصل مع المدرسة",kicker:"قنوات المدرسة",description:"اختر قناة التواصل المناسبة. قنوات التبليغات والمراحل تفتح مباشرة، أما طلبات الإدارة فتُرسل كتابةً عبر واتساب فقط.",contact:true}};
 const backdrop=document.querySelector("#backdrop"),title=document.querySelector("#sheet-title"),kicker=document.querySelector("#sheet-kicker"),description=document.querySelector("#sheet-description"),content=document.querySelector("#sheet-content");let lastFocus=null;
 let activeSection=null,sectionTrail=[];async function renderChannelPosts(channelKey){
  const config=channelKey==="guidance"?{name:"المرشد التربوي",subtitle:"أ. أحمد زبون الساعدي",description:"الإرشادات التربوية والدعم المدرسي والإعلانات الخاصة بالطلبة.",avatar:"م",kind:"guidance"}:{name:"التوجيهات المدرسية",subtitle:"إدارة إعدادية صلاح الدين للبنين",description:"الإعلانات والتعليمات والتوجيهات الرسمية المعتمدة من إدارة المدرسة.",avatar:"ص",kind:"school"};
@@ -170,27 +170,57 @@ async function adminApi(action,fields={}){
  if(!response.ok)throw new Error(data.error||"تعذر تنفيذ العملية");
  return data;
 }
-async function renderStudentRegistration(){
- const form=adminNode("form","admin-editor-form student-registration-form");
- const nameLabel=adminNode("label","admin-field-label","اسم الطالب الثلاثي"),name=document.createElement("input");
- name.required=true;name.maxLength=120;name.autocomplete="name";name.placeholder="اكتب الاسم كما هو في سجلات المدرسة";nameLabel.append(name);
- const gradeLabel=adminNode("label","admin-field-label","الصف"),grade=document.createElement("select");
- [["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});gradeLabel.append(grade);
- const sectionLabel=adminNode("label","admin-field-label","الشعبة"),section=document.createElement("input");
- section.required=true;section.maxLength=20;section.placeholder="مثال: أ";sectionLabel.append(section);
- const note=adminNode("p","admin-note","يرسل هذا النموذج طلب تسجيل إلى إدارة المدرسة. لا تُفتح الخدمات الداخلية قبل مراجعة المدير واعتماد الطلب.");
- const submit=adminNode("button","admin-action-primary","إرسال طلب التسجيل");submit.type="submit";
- const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
- form.append(nameLabel,gradeLabel,sectionLabel,note,submit,feedback);
- form.addEventListener("submit",async e=>{e.preventDefault();submit.disabled=true;feedback.textContent="جارٍ إرسال الطلب إلى الإدارة…";
-  try{const result=await schoolPortalPublicApi("create-student-registration",{studentName:name.value,grade:grade.value,section:section.value});
-   feedback.textContent=result.message||"وصل طلبك إلى الإدارة وهو بانتظار المراجعة.";form.reset();
-  }catch(error){feedback.textContent=error.message||"تعذر إرسال طلب التسجيل. حاول لاحقاً."}
-  finally{submit.disabled=false}
- });
- const wrap=adminNode("section","student-registration-shell");
- wrap.append(adminNode("h3","","تسجيل طالب جديد"),form);
- content.append(wrap);
+function renderStudentRegistration(){
+ const KEY="salahaldin_student_identity_v1";
+ const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(_){return null}};
+ const shell=adminNode("section","student-identity-shell");
+ const initials=name=>(String(name||"").trim().split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("")||"ط");
+ function showCard(profile){
+  shell.replaceChildren();
+  const card=adminNode("article","student-id-card");
+  const top=adminNode("div","student-id-top");
+  const emblem=adminNode("div","student-id-emblem","ص");emblem.setAttribute("aria-hidden","true");
+  const school=adminNode("div","student-id-school");
+  school.append(adminNode("b","","إعدادية صلاح الدين للبنين"),adminNode("small","","بطاقة الهوية الطلابية الرقمية"));
+  top.append(emblem,school,adminNode("span","student-id-star","✦"));
+  const body=adminNode("div","student-id-body");
+  const avatar=adminNode("div","student-id-avatar",initials(profile.name));
+  const details=adminNode("div","student-id-details");
+  details.append(adminNode("span","student-id-label","أهلاً بك في مجتمع المدرسة"),adminNode("h3","",profile.name),adminNode("p","","طالب · "+profile.grade+" · الشعبة "+profile.section));
+  body.append(avatar,details);
+  const foot=adminNode("div","student-id-footer");
+  foot.append(adminNode("span","","هويتك داخل التطبيق"),adminNode("span","","عضوية شخصية"));
+  card.append(top,body,foot);
+  const note=adminNode("p","student-id-note","هذه بطاقة تعريف داخل التطبيق، وليست وثيقة مدرسية رسمية أو إثباتاً معتمداً.");
+  const actions=adminNode("div","student-identity-actions");
+  const edit=adminNode("button","admin-action-primary","تعديل الهوية");edit.type="button";edit.addEventListener("click",()=>showForm(profile));
+  const guest=adminNode("button","admin-action-secondary","متابعة إلى التطبيق");guest.type="button";guest.addEventListener("click",()=>document.querySelector("#close-sheet")?.click());
+  actions.append(edit,guest);shell.append(card,note,actions);
+ }
+ function showForm(existing=null){
+  shell.replaceChildren();
+  const intro=adminNode("div","student-identity-intro");
+  intro.append(adminNode("span","student-identity-kicker","مساحتك المدرسية"),adminNode("h3","","اصنع هويتك داخل المدرسة"),adminNode("p","","بطاقة أنيقة تحمل اسمك وصفك وشعبتك، وترافقك داخل التطبيق."));
+  const form=adminNode("form","admin-editor-form student-identity-form");
+  const nameLabel=adminNode("label","admin-field-label","الاسم الذي يظهر على هويتك");
+  const name=document.createElement("input");name.required=true;name.maxLength=100;name.autocomplete="name";name.placeholder="اكتب اسمك";name.value=existing?.name||"";nameLabel.append(name);
+  const gradeLabel=adminNode("label","admin-field-label","الصف");
+  const grade=document.createElement("select");
+  [["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});
+  if(existing?.grade)grade.value=existing.grade;gradeLabel.append(grade);
+  const sectionLabel=adminNode("label","admin-field-label","الشعبة");
+  const section=document.createElement("input");section.required=true;section.maxLength=20;section.placeholder="مثال: أ";section.value=existing?.section||"";sectionLabel.append(section);
+  const save=adminNode("button","admin-action-primary","إنشاء هويتي");save.type="submit";
+  const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
+  form.append(nameLabel,gradeLabel,sectionLabel,save,feedback);
+  form.addEventListener("submit",e=>{e.preventDefault();const profile={name:name.value.trim(),grade:grade.value,section:section.value.trim(),createdAt:existing?.createdAt||new Date().toISOString()};if(profile.name.length<2||!profile.section){feedback.textContent="أكمل الاسم والشعبة حتى نصمم هويتك.";return}try{localStorage.setItem(KEY,JSON.stringify(profile));showCard(profile)}catch(_){feedback.textContent="تعذر حفظ الهوية على هذا الجهاز."}});
+  const actions=adminNode("div","student-identity-actions");
+  const skip=adminNode("button","admin-action-secondary","تخطي ومتابعة كزائر");skip.type="button";skip.addEventListener("click",()=>document.querySelector("#close-sheet")?.click());
+  actions.append(skip);
+  shell.append(intro,form,actions);
+ }
+ const saved=read();if(saved?.name&&saved?.grade&&saved?.section)showCard(saved);else showForm();
+ content.append(shell);
 }
 
 async function renderAdminInbox(kind,root){
@@ -229,35 +259,7 @@ async function renderAdminInbox(kind,root){
  }catch(err){rowsNode.replaceChildren(adminNode("p","admin-error",err.message||"تعذر تحميل صندوق الوارد. سجل دخول المدير من جديد."))}
 }
 
-async function renderStudentRegistrations(root){
- const list=adminNode("div","admin-cloud-list","جارٍ تحميل طلبات التسجيل…");root.append(list);
- try{
-  const data=await adminApi("admin-list-student-registrations"),rows=data.registrations||[];
-  list.replaceChildren();
-  if(!rows.length){list.append(adminNode("p","admin-empty","لا توجد طلبات تسجيل طلاب حالياً."));return}
-  rows.forEach(item=>{
-   const card=adminNode("article","admin-cloud-item student-registration-card");
-   const statusText={pending:"بانتظار الموافقة",approved:"مقبول",rejected:"مرفوض"}[item.status]||item.status;
-   card.append(adminNode("h4","",item.student_name),adminNode("small","",item.grade+" · الشعبة "+item.section));
-   card.append(adminNode("p","", "تاريخ الطلب: "+new Date(item.created_at).toLocaleString("ar-IQ")));
-   card.append(adminNode("span","admin-registration-status",statusText));
-   const noteLabel=adminNode("label","admin-field-label","ملاحظة إدارية (اختيارية)"),note=document.createElement("textarea");note.rows=2;note.maxLength=1000;note.value=item.admin_note||"";noteLabel.append(note);card.append(noteLabel);
-   const actions=adminNode("div","admin-registration-actions");
-   const approve=adminNode("button","admin-action-primary","موافقة");approve.type="button";approve.disabled=item.status==="approved";
-   const reject=adminNode("button","admin-action-secondary","رفض");reject.type="button";reject.disabled=item.status==="rejected";
-   const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
-   async function review(status,button){approve.disabled=true;reject.disabled=true;feedback.textContent="جارٍ حفظ القرار…";
-    try{await adminApi("admin-review-student-registration",{id:item.id,status,adminNote:note.value});feedback.textContent=status==="approved"?"تم اعتماد طلب التسجيل.":"تم رفض طلب التسجيل.";card.querySelector(".admin-registration-status").textContent=status==="approved"?"مقبول":"مرفوض";approve.disabled=status==="approved";reject.disabled=status==="rejected";}
-    catch(error){feedback.textContent=error.message||"تعذر حفظ القرار.";approve.disabled=item.status==="approved";reject.disabled=item.status==="rejected";}
-   }
-   approve.addEventListener("click",()=>review("approved",approve));reject.addEventListener("click",()=>review("rejected",reject));
-   actions.append(approve,reject);card.append(actions,feedback);list.append(card);
-  });
- }catch(error){list.replaceChildren(adminNode("p","admin-error",error.message||"تعذر تحميل طلبات تسجيل الطلاب."))}
-}
-
 const adminModules=[
- {id:"studentRegistrations",title:"سجلات تسجيل الطلاب",desc:"مراجعة طلبات الطلاب والموافقة أو الرفض",icon:"♙"},
  {id:"teachers",title:"إعلانات المدرسين",desc:"إضافة إعلان ومرفق صوري",icon:"▣"},
  {id:"identity",title:"شعار المدرسة وصورة العرض",desc:"تحديث شعار المدرسة وصورة العرض",icon:"◇"},
  {id:"announcements",title:"التبليغات والإعلانات",desc:"إدارة نماذج التنبيهات",icon:"◉"},
@@ -440,7 +442,6 @@ function renderAdminModule(id,host){
   });
   root.append(form);return;
  }
- if(id==="studentRegistrations"){renderStudentRegistrations(root);return;}
  if(id==="messages"||id==="requests"){renderAdminInbox(id,root);return;}
 
  if(id==="memories"){
