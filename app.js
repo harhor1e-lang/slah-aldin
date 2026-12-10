@@ -174,7 +174,7 @@ function renderStudentRegistration(){
  const KEY="salahaldin_student_identity_v1";
  const read=()=>{try{return JSON.parse(localStorage.getItem(KEY)||"null")}catch(_){return null}};
  const shell=adminNode("section","student-identity-shell");
- const initials=name=>(String(name||"").trim().split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("")||"ط");
+ const initials=name=>(String(name||"").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("")||"ط");
  function showCard(profile){
   shell.replaceChildren();
   const card=adminNode("article","student-id-card");
