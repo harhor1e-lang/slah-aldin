@@ -554,3 +554,11 @@ body{background:#fff!important;color:#17283d!important}
 
 /* Install button shares the exact account-button component styling. */
 @media(display-mode:standalone){.install-app-btn{display:none!important}}
+
+/* Student registration and private review queue */
+.student-registration-shell{display:grid;gap:14px}
+.student-registration-shell h3{margin:0;color:var(--ink,#182438)}
+.student-registration-form{display:grid;gap:12px}
+.admin-registration-status{display:inline-flex;align-items:center;width:max-content;padding:6px 12px;border-radius:999px;background:#f2f4f7;color:#344054;font-size:13px}
+.admin-registration-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.student-registration-card{display:grid;gap:10px}
