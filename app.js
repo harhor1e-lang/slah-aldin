@@ -201,7 +201,10 @@ function renderStudentRegistration(){
   shell.replaceChildren();
   const intro=adminNode("div","student-identity-intro");
   intro.append(adminNode("span","student-identity-kicker","مساحتك المدرسية"),adminNode("h3","","اصنع هويتك داخل المدرسة"),adminNode("p","","بطاقة أنيقة تحمل اسمك وصفك وشعبتك، وترافقك داخل التطبيق."));
+  const start=adminNode("button","student-register-cta","سجّل الآن وأنشئ هويتك الطلابية");
+  start.type="button";
   const form=adminNode("form","admin-editor-form student-identity-form");
+
   const nameLabel=adminNode("label","admin-field-label","الاسم الذي يظهر على هويتك");
   const name=document.createElement("input");name.required=true;name.maxLength=100;name.autocomplete="name";name.placeholder="اكتب اسمك";name.value=existing?.name||"";nameLabel.append(name);
   const gradeLabel=adminNode("label","admin-field-label","الصف");
@@ -210,14 +213,16 @@ function renderStudentRegistration(){
   if(existing?.grade)grade.value=existing.grade;gradeLabel.append(grade);
   const sectionLabel=adminNode("label","admin-field-label","الشعبة");
   const section=document.createElement("input");section.required=true;section.maxLength=20;section.placeholder="مثال: أ";section.value=existing?.section||"";sectionLabel.append(section);
-  const save=adminNode("button","admin-action-primary","إنشاء هويتي");save.type="submit";
+  const save=adminNode("button","admin-action-primary","تأكيد التسجيل وإنشاء هويتي");save.type="submit";
   const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
   form.append(nameLabel,gradeLabel,sectionLabel,save,feedback);
+  start.addEventListener("click",()=>{name.focus();form.scrollIntoView({behavior:"smooth",block:"center"})});
+
   form.addEventListener("submit",e=>{e.preventDefault();const profile={name:name.value.trim(),grade:grade.value,section:section.value.trim(),createdAt:existing?.createdAt||new Date().toISOString()};if(profile.name.length<2||!profile.section){feedback.textContent="أكمل الاسم والشعبة حتى نصمم هويتك.";return}try{localStorage.setItem(KEY,JSON.stringify(profile));showCard(profile)}catch(_){feedback.textContent="تعذر حفظ الهوية على هذا الجهاز."}});
   const actions=adminNode("div","student-identity-actions");
   const skip=adminNode("button","admin-action-secondary","تخطي ومتابعة كزائر");skip.type="button";skip.addEventListener("click",()=>document.querySelector("#close-sheet")?.click());
   actions.append(skip);
-  shell.append(intro,form,actions);
+  shell.append(intro,start,form,actions);
  }
  const saved=read();if(saved?.name&&saved?.grade&&saved?.section)showCard(saved);else showForm();
  content.append(shell);
