@@ -11,6 +11,7 @@ const CORE_FILES = [
   "./install-app.js",
   "./assets/christmas/santa-sleigh-mobile.json",
   "./app.js",
+  "./student-identity.js",
   "./weather.js",
   "./manifest.webmanifest",
   "./public/images/identity/school-logo-optimized.webp"
