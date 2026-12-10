@@ -50,11 +50,7 @@ body.christmas-season{
 .christmas-lights i:nth-child(3n){background:#247b59;color:#247b59;animation-delay:1s}
 .christmas-snow{position:absolute;inset:0;overflow:hidden}
 .snowflake{position:absolute;top:-24px;left:var(--x);font-size:var(--size);color:#9bbbc8;opacity:.62;text-shadow:0 1px 4px #fff;animation:christmasSnow var(--duration) linear var(--delay) infinite}
-.santa-flight{position:absolute;top:clamp(76px,13vh,140px);left:0;width:min(500px,68vw);opacity:.94;filter:drop-shadow(0 14px 14px #1c3a3020);animation:santaJourney 34s linear infinite}
-.santa-scene{display:block;width:100%;height:auto;overflow:visible}
-.reindeer-front{animation:reindeerBob 1.4s ease-in-out infinite alternate;transform-origin:230px 140px}
-.reindeer-back{animation:reindeerBob 1.4s ease-in-out .25s infinite alternate;transform-origin:105px 140px}
-.sleigh{animation:sleighBob 2.8s ease-in-out infinite}
+.santa-flight{position:absolute;top:clamp(66px,10vh,118px);left:0;width:min(330px,72vw);height:min(390px,52vh);opacity:.96;filter:drop-shadow(0 14px 18px #1c3a3020);animation:santaJourney 34s linear infinite;display:flex;align-items:center;justify-content:center}.santa-lottie{width:100%;height:100%;display:block}.santa-lottie svg{width:100%;height:100%;overflow:visible}.santa-unavailable{display:none}
 .christmas-season-label{position:absolute;bottom:12px;right:50%;transform:translateX(50%);padding:7px 15px;border:1px solid #d6aa4d55;border-radius:30px;background:#ffffffd9;color:#17634b;font-size:10px;letter-spacing:.02em;box-shadow:0 6px 20px #173e2a10;white-space:nowrap;backdrop-filter:blur(8px)}
 .christmas-season-label span{color:#bd8e31;margin:0 5px}
 @keyframes christmasTwinkle{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
@@ -62,8 +58,8 @@ body.christmas-season{
 @keyframes santaJourney{0%{transform:translateX(-115%) translateY(0) scale(.82)}8%{transform:translateX(-80%) translateY(-10px) scale(.88)}48%{transform:translateX(52vw) translateY(12px) scale(1)}90%{transform:translateX(112vw) translateY(-8px) scale(.92)}100%{transform:translateX(125vw) translateY(0) scale(.88)}}
 @keyframes reindeerBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
 @keyframes sleighBob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-5px) rotate(.5deg)}}
-@media(max-width:800px){.christmas-atmosphere{z-index:4}.santa-flight{top:84px;width:min(340px,76vw);opacity:.86}.christmas-season-label{bottom:8px;font-size:9px;padding:6px 12px}}
-@media(max-width:480px){.christmas-lights{height:22px}.christmas-lights i{width:6px;height:9px}.santa-flight{top:78px;width:270px}.christmas-season-label{bottom:7px}}
+@media(max-width:800px){.christmas-atmosphere{z-index:4}.santa-flight{top:72px;width:min(290px,72vw);height:min(340px,48vh);opacity:.9}.christmas-season-label{bottom:8px;font-size:9px;padding:6px 12px}}
+@media(max-width:480px){.christmas-lights{height:22px}.christmas-lights i{width:6px;height:9px}.santa-flight{top:68px;width:250px;height:300px}.christmas-season-label{bottom:7px}}
 @media(prefers-reduced-motion:reduce){
  .christmas-lights i,.snowflake,.santa-flight,.reindeer-front,.reindeer-back,.sleigh{animation:none!important}
  .christmas-season .section-tile,.christmas-season .app-launch .launcher-button{transition:none!important}
