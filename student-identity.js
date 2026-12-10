@@ -6,6 +6,24 @@
  const KEY="salahaldin_student_identity_v1";
  const $=s=>document.querySelector(s);
  const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
+
+ function makeVisitKey(){
+  try{return "visit_"+Array.from(crypto.getRandomValues(new Uint8Array(24))).map(x=>x.toString(16).padStart(2,"0")).join("")}
+  catch(_){return "visit_"+Date.now().toString(36)+"_"+Math.random().toString(36).slice(2,24)}
+ }
+ function recordStudentVisit(profile){
+  if(!profile?.studentId||!profile?.name||!profile?.grade||!profile?.section)return;
+  const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;
+  if(!cfg?.url||!cfg?.publishableKey||!cfg?.functions?.publicPortal)return;
+  const marker="salahaldin_visit_sent_"+profile.studentId;
+  if(sessionStorage.getItem(marker))return;
+  let visitKey=sessionStorage.getItem("salahaldin_visit_key_v1");
+  if(!visitKey){visitKey=makeVisitKey();sessionStorage.setItem("salahaldin_visit_key_v1",visitKey)}
+  fetch(cfg.url+"/functions/v1/"+cfg.functions.publicPortal,{
+   method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.publishableKey,Authorization:"Bearer "+cfg.publishableKey},
+   body:JSON.stringify({action:"student-visit",visitKey,studentName:profile.name,grade:profile.grade,section:profile.section})
+  }).then(response=>{if(response.ok)sessionStorage.setItem(marker,"1")}).catch(()=>{});
+ }
  function initials(name){return String(name||"").trim().split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("")||"ط"}
  function openIdentity(){
   const backdrop=$("#backdrop"),content=$("#sheet-content");
@@ -50,15 +68,15 @@
    form.append(label("الاسم الذي يظهر على هويتك",name),label("الصف الدراسي",grade),label("الشعبة",section),save,feedback);
    form.addEventListener("submit",e=>{
     e.preventDefault();
-    const p={name:name.value.trim(),grade:grade.value,section:section.value.trim(),createdAt:existing?.createdAt||new Date().toISOString()};
+    const p={name:name.value.trim(),grade:grade.value,section:section.value.trim(),studentId:existing?.studentId||makeVisitKey(),createdAt:existing?.createdAt||new Date().toISOString()};
     if(p.name.length<2||!p.section){feedback.textContent="أكمل الاسم والشعبة حتى نصمم هويتك.";return}
-    try{localStorage.setItem(KEY,JSON.stringify(p));showCard(p)}catch(_){feedback.textContent="تعذر حفظ الهوية على هذا الجهاز."}
+    try{localStorage.setItem(KEY,JSON.stringify(p));recordStudentVisit(p);showCard(p);refreshHomeIdentityCard()}catch(_){feedback.textContent="تعذر حفظ الهوية على هذا الجهاز."}
    });
    const actions=node("div","student-identity-actions"),skip=node("button","admin-action-secondary","تخطي ومتابعة كزائر");
    skip.type="button";skip.addEventListener("click",closeIdentity);actions.append(skip);
    root.append(intro,cta,form,actions);
   }
-  if(saved?.name&&saved?.grade&&saved?.section)showCard(saved);else showForm(null);
+  if(saved?.name&&saved?.grade&&saved?.section){recordStudentVisit(saved);showCard(saved)}else showForm(null);
   content.append(root);
   backdrop.hidden=false;
   $("#app").inert=true;
@@ -71,6 +89,39 @@
   backdrop.hidden=true;$("#app").inert=false;document.body.style.overflow="";
   if(location.hash==="#section-account")history.back();
  }
+
+ function refreshHomeIdentityCard(){
+  const host=document.querySelector("#student-home-identity");if(!host)return;
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(_){}
+  host.replaceChildren();
+  const copy=node("div","student-home-copy");
+  copy.append(node("span","student-identity-kicker","مساحتك الخاصة داخل التطبيق"));
+  const actions=node("div","student-home-actions");
+  if(saved?.name&&saved?.grade&&saved?.section){
+   const mini=node("div","student-home-profile");
+   mini.append(node("span","student-home-avatar",initials(saved.name)),node("span","student-home-profile-text"));
+   mini.querySelector(".student-home-profile-text").append(node("b","",saved.name),node("small","",saved.grade+" · الشعبة "+saved.section));
+   copy.append(node("h2","","هويتك الطلابية جاهزة"),node("p","","بطاقتك الشخصية محفوظة على هذا الجهاز."));
+   const open=node("button","student-home-open","عرض هويتي");open.type="button";open.addEventListener("click",openIdentity);
+   actions.append(open);host.append(mini,copy,actions);
+  }else{
+   copy.append(node("h2","","ابدأ بهويتك الطلابية"),node("p","","اكتب اسمك وصفك وشعبتك، ونصمم لك بطاقة ترحيبية خاصة تظهر في بداية التطبيق."));
+   const create=node("button","student-home-open","إنشاء هويتي الآن ←");create.type="button";create.addEventListener("click",openIdentity);
+   actions.append(create);host.append(copy,actions);
+  }
+ }
+ function mountHomeIdentityCard(){
+  const main=document.querySelector("#app");if(!main||document.querySelector("#student-home-identity"))return;
+  const section=node("section","student-home-identity");section.id="student-home-identity";
+  const launcher=main.querySelector(".app-launch");if(launcher)main.insertBefore(section,launcher);else main.append(section);
+  refreshHomeIdentityCard();
+  let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(_){}
+  if(saved?.name)recordStudentVisit(saved);
+ }
+ window.openStudentIdentity=openIdentity;
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mountHomeIdentityCard,{once:true});
+ else mountHomeIdentityCard();
+
  document.addEventListener("click",function(e){
   const trigger=e.target.closest&&e.target.closest('[data-open="account"]');
   if(!trigger)return;
