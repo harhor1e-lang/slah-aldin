@@ -42,7 +42,7 @@ body.christmas-season{
 .christmas-season .admin-home-shortcut{border-color:#d6aa4d99;background:linear-gradient(110deg,#fff,#f2faf5);box-shadow:0 12px 32px #174b3210}
 .christmas-season .admin-home-copy b{color:var(--christmas-green)}
 .christmas-season .admin-home-arrow{background:#a51e3214;color:var(--christmas-red)}
-.christmas-atmosphere{position:fixed;inset:0;z-index:4;pointer-events:none;overflow:hidden}
+.christmas-atmosphere{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}
 .christmas-lights{position:absolute;top:0;left:0;right:0;height:28px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 4%;border-top:2px solid #17634b}
 .christmas-lights:before{content:"";position:absolute;top:0;left:0;right:0;height:22px;border-bottom:2px solid #17634b;border-radius:0 0 50% 50%;opacity:.55}
 .christmas-lights i{position:relative;width:8px;height:12px;margin-top:12px;border-radius:50% 50% 45% 45%;background:#c72c3e;box-shadow:0 0 12px currentColor;color:#c72c3e;animation:christmasTwinkle 1.8s ease-in-out infinite alternate}
@@ -50,8 +50,8 @@ body.christmas-season{
 .christmas-lights i:nth-child(3n){background:#247b59;color:#247b59;animation-delay:1s}
 .christmas-snow{position:absolute;inset:0;overflow:hidden}
 .snowflake{position:absolute;top:-24px;left:var(--x);font-size:var(--size);color:#9bbbc8;opacity:.62;text-shadow:0 1px 4px #fff;animation:christmasSnow var(--duration) linear var(--delay) infinite}
-.santa-flight{position:absolute;top:clamp(66px,10vh,118px);left:0;width:min(330px,72vw);height:min(390px,52vh);opacity:.96;filter:drop-shadow(0 14px 18px #1c3a3020);animation:santaJourney 34s linear infinite;display:flex;align-items:center;justify-content:center}.santa-lottie{width:100%;height:100%;display:block}.santa-lottie svg{width:100%;height:100%;overflow:visible}.santa-unavailable{display:none}
-.christmas-season-label{position:absolute;bottom:12px;right:50%;transform:translateX(50%);padding:7px 15px;border:1px solid #d6aa4d55;border-radius:30px;background:#ffffffd9;color:#17634b;font-size:10px;letter-spacing:.02em;box-shadow:0 6px 20px #173e2a10;white-space:nowrap;backdrop-filter:blur(8px)}
+.santa-flight{position:absolute;top:clamp(66px,10vh,118px);left:0;width:min(330px,72vw);height:min(390px,52vh);opacity:.96;filter:drop-shadow(0 14px 18px #1c3a3020);animation:santaJourney 34s linear -17s infinite;display:flex;align-items:center;justify-content:center}.santa-lottie{width:100%;height:100%;display:block}.santa-lottie svg{width:100%;height:100%;overflow:visible}.santa-unavailable{display:none}
+.christmas-season-label{position:absolute;bottom:12px;right:50%;transform:translateX(50%);padding:8px 16px;border:1px solid #d6aa4d88;border-radius:30px;background:#ffffffef;color:#17634b;font-size:11px;box-shadow:0 8px 24px #173e2a20;white-space:nowrap;backdrop-filter:blur(8px);z-index:1000}
 .christmas-season-label span{color:#bd8e31;margin:0 5px}
 @keyframes christmasTwinkle{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
 @keyframes christmasSnow{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:.65}100%{transform:translate3d(35px,110vh,0) rotate(250deg);opacity:.08}}
