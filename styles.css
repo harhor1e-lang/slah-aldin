@@ -589,3 +589,9 @@ body{background:#fff!important;color:#17283d!important}
 .student-id-note{font-size:11px;line-height:1.8;color:#647184;margin:0}
 .student-identity-actions{display:flex;gap:10px;flex-wrap:wrap}
 @media(max-width:480px){.student-id-card{padding:16px;border-radius:20px}.student-id-body{gap:12px}.student-id-avatar{width:64px;height:64px;flex-basis:64px;border-radius:20px}.student-id-details h3{font-size:18px}.student-id-school b{font-size:12px}}
+
+/* Clear student registration action */
+
+.student-register-cta{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:16px;background:linear-gradient(110deg,#801827,#b18a3d);color:#fff;font:inherit;font-size:15px;font-weight:800;box-shadow:0 10px 26px #8c18252c;cursor:pointer}
+.student-identity-form{padding:16px;border:1px solid #e4e0d6;border-radius:18px;background:#fff}
+.student-identity-form .admin-action-primary{width:100%;min-height:50px;font-size:14px}
