@@ -108,24 +108,23 @@ async function renderBroadcast(){
  const live=document.createElement("span");live.className="broadcast-live";live.textContent="رسائل الإدارة";
  const symbol=document.createElement("span");symbol.className="broadcast-symbol";symbol.textContent="◉";symbol.setAttribute("aria-hidden","true");
  const heading=document.createElement("h3");heading.textContent="البث المباشر";
- const sub=document.createElement("p");sub.textContent="الرسالة الرسمية التي تبثها إدارة المدرسة لجميع الزوار تظهر هنا.";
+ const sub=document.createElement("p");sub.textContent="الرسالة الرسمية التي تنشرها إدارة المدرسة تظهر هنا مباشرة.";
  banner.append(live,symbol,heading,sub);
  const feed=adminNode("div","broadcast-feed");feed.append(adminNode("p","broadcast-waiting","جارٍ تحميل رسالة الإدارة…"));
- panel.append(banner,feed);content.append(panel);
- try{
-  const db=window.schoolBackend&&window.schoolBackend.database;if(!db)throw new Error("Firebase غير مهيأ");
-  const snap=await db.ref("liveBroadcast").once("value"),item=snap.val()||{};
-  feed.replaceChildren();
-  const message=typeof item.message==="string"?item.message.trim().slice(0,500):"";
-  if(item.active!==true||!message){feed.append(adminNode("div","broadcast-message broadcast-waiting","لا توجد رسالة مباشرة منشورة حالياً."));return;}
-  const card=adminNode("article","broadcast-message");
-  card.append(adminNode("div","broadcast-message-meta","رسالة مباشرة من إدارة المدرسة"),adminNode("h4","","تنبيه الإدارة"),adminNode("p","",message));
-  if(item.updatedAt){const time=Number(item.updatedAt);if(Number.isFinite(time)&&time>0)card.append(adminNode("time","",new Date(time).toLocaleString("ar-IQ")));}
-  feed.append(card);
- }catch(error){
-  feed.replaceChildren(adminNode("p","broadcast-waiting","تعذر تحميل رسالة البث حالياً. تحقق من اتصال القراءة وصلاحيات Firebase."));
-  console.warn("[School broadcast]",error);
+ const refresh=adminNode("button","admin-action-secondary broadcast-refresh","تحديث ↻");refresh.type="button";
+ panel.append(banner,refresh,feed);content.append(panel);
+ async function load(){refresh.disabled=true;feed.replaceChildren(adminNode("p","broadcast-waiting","جارٍ تحميل رسالة الإدارة…"));
+  try{const result=await schoolLiveApi("broadcast-public"),item=result.broadcast;feed.replaceChildren();
+   const message=typeof item?.message==="string"?item.message.trim():"";
+   if(!item||!message){feed.append(adminNode("div","broadcast-message broadcast-waiting","لا توجد رسالة مباشرة منشورة حالياً."));return}
+   const card=adminNode("article","broadcast-message");
+   card.append(adminNode("div","broadcast-message-meta","رسالة مباشرة من إدارة المدرسة"),adminNode("h4","",item.title||"تنبيه الإدارة"),adminNode("p","",message));
+   if(item.updated_at){const d=new Date(item.updated_at);if(!Number.isNaN(d.getTime()))card.append(adminNode("time","",new Intl.DateTimeFormat("ar-IQ",{dateStyle:"medium",timeStyle:"short"}).format(d)))}
+   feed.append(card);
+  }catch(error){feed.replaceChildren(adminNode("p","broadcast-waiting",error.message||"تعذر تحميل رسالة البث حالياً."));}
+  finally{refresh.disabled=false}
  }
+ refresh.addEventListener("click",load);load();
 }
 let adminSessionToken="";
 let adminSessionActive=false;
@@ -138,6 +137,16 @@ async function schoolPortalPublicApi(action,fields={}) {
  if(!response.ok)throw new Error(data.error||"تعذر تنفيذ الطلب.");
  return data;
 }
+
+async function schoolLiveApi(action,fields={}){
+ const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;
+ if(!cfg?.url||!cfg?.publishableKey||!cfg?.functions?.liveService)throw new Error("خدمة البث والجداول غير مهيأة.");
+ const response=await fetch(cfg.url+"/functions/v1/"+cfg.functions.liveService,{method:"POST",headers:{"Content-Type":"application/json",apikey:cfg.publishableKey,Authorization:"Bearer "+cfg.publishableKey},body:JSON.stringify({action,session:adminSessionToken,...fields})});
+ const data=await response.json().catch(()=>({}));
+ if(!response.ok)throw new Error(data.error||"تعذر تنفيذ العملية.");
+ return data;
+}
+
 async function adminGatewayApi(action,fields={}) {
  const cfg=window.SCHOOL_BACKEND_CONFIG?.supabase;
  if(!cfg?.url||!cfg?.publishableKey||!cfg?.functions?.adminGateway)throw new Error("إعداد بوابة الإدارة غير متوفر.");
@@ -274,7 +283,7 @@ const adminModules=[
  {id:"requests",title:"طلبات الإدارة",desc:"صندوق الطلبات السحابي وتحديثاتها",icon:"▤"},
  {id:"messages",title:"مراسلات الإدارة",desc:"صندوق المراسلات السري المتصل",icon:"✉"},
  {id:"resources",title:"الموارد الدراسية",desc:"كتب وملازم وأسئلة ومختبرات",icon:"▥"},
- {id:"schedules",title:"جدول الحصص",desc:"إدارة جدول الحصص حسب الصف والشعبة",icon:"▦"},
+ {id:"schedules",title:"جدول الحصص",desc:"إدارة الحصص النصية حسب الصف والشعبة",icon:"▦"},\n {id:"scheduleImages",title:"صور الجداول الصفية",desc:"رفع صور الجداول من الهاتف ونشرها حسب الصف والشعبة",icon:"▧"},\n {id:"liveBroadcast",title:"البث المباشر",desc:"نشر رسالة عاجلة وإيقافها أو حذفها",icon:"◉"},
  {id:"calendar",title:"التقويم والفعاليات",desc:"إضافة مواعيد الامتحانات والعطل والفعاليات",icon:"◷"},
  {id:"archive",title:"الأرشيف",desc:"إدارة عناصر الأرشيف",icon:"▧"},
  {id:"studentVisits",title:"سجل دخول الطلاب",desc:"متابعة زيارات الهويات الطلابية المسجلة",icon:"◷"},
@@ -304,7 +313,8 @@ async function renderSchoolSchedule(){
  [["","اختر الصف"],["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});
  [["","كل الشعب"],["أ","أ"],["ب","ب"],["ج","ج"],["د","د"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;section.append(o)});
  controls.append(grade,section);const list=adminNode("div","admin-records");list.append(adminNode("p","admin-empty-state","جارٍ تحميل الجدول…"));shell.append(controls,list);content.append(shell);
- let rows=[];try{const result=await schoolPortalPublicApi("class-schedule-public");rows=result.schedules||[]}catch(err){list.replaceChildren(adminNode("p","admin-error",err.message||"تعذر تحميل الجدول."));return}
+ let rows=[],scheduleImages=[];try{const result=await schoolPortalPublicApi("class-schedule-public");rows=result.schedules||[]}catch(err){list.replaceChildren(adminNode("p","admin-error",err.message||"تعذر تحميل الجدول."));return}
+ try{const media=await schoolLiveApi("schedule-images-public");scheduleImages=media.images||[]}catch(err){console.warn("[Schedule images]",err);}
  function draw(){list.replaceChildren();const filtered=rows.filter(x=>(!grade.value||x.grade===grade.value)&&(!section.value||x.section===section.value));
   if(!filtered.length){list.append(adminNode("p","memories-gallery-empty","لا توجد حصص منشورة لهذا الاختيار بعد."));return}
   const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
@@ -753,6 +763,51 @@ function renderAdminModule(id,host){
  }
  if(id==="messages"||id==="requests"){renderAdminInbox(id,root);return;}
  if(id==="resources"||id==="archive"||id==="schedules"||id==="calendar"){renderCloudAdminCollection(id,root);return;}
+
+
+ if(id==="liveBroadcast"){
+  const form=adminNode("form","admin-editor-form live-broadcast-admin");
+  const titleLabel=adminNode("label","admin-field-label","عنوان الرسالة"),title=document.createElement("input");title.maxLength=120;title.value="تنبيه الإدارة";titleLabel.append(title);
+  const bodyLabel=adminNode("label","admin-field-label","نص البث المباشر"),message=document.createElement("textarea");message.rows=5;message.maxLength=1000;message.placeholder="اكتب الرسالة التي ستظهر للطلاب…";bodyLabel.append(message);
+  const activeLabel=adminNode("label","admin-field-label live-broadcast-toggle","حالة البث"),active=document.createElement("input");active.type="checkbox";activeLabel.append(active,adminNode("span","","تفعيل ظهور الرسالة للطلاب"));
+  const save=adminNode("button","admin-action-primary","حفظ ونشر");save.type="submit";
+  const clear=adminNode("button","admin-delete","إيقاف البث ومسح الرسالة");clear.type="button";
+  const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
+  form.append(titleLabel,bodyLabel,activeLabel,save,clear,feedback);root.append(form);
+  async function load(){try{const result=await schoolLiveApi("broadcast-admin-get");const item=result.broadcast||{};title.value=item.title||"تنبيه الإدارة";message.value=item.message||"";active.checked=!!item.is_active;feedback.textContent=active.checked?"البث مفعّل حالياً.":"البث متوقف حالياً."}catch(e){feedback.textContent=e.message||"تعذر تحميل إعداد البث."}}
+  form.addEventListener("submit",async e=>{e.preventDefault();save.disabled=true;feedback.textContent="جارٍ حفظ البث…";try{await schoolLiveApi("broadcast-save",{title:title.value.trim(),message:message.value.trim(),isActive:active.checked});feedback.textContent=active.checked?"تم نشر رسالة البث.":"تم حفظ الرسالة دون إظهارها للطلاب."}catch(e){feedback.textContent=e.message||"تعذر حفظ البث."}finally{save.disabled=false}});
+  clear.addEventListener("click",async()=>{if(!confirm("سيتم إيقاف البث ومسح الرسالة الحالية. هل تريد المتابعة؟"))return;clear.disabled=true;try{await schoolLiveApi("broadcast-delete");message.value="";active.checked=false;feedback.textContent="تم إيقاف البث ومسح الرسالة."}catch(e){feedback.textContent=e.message||"تعذر إيقاف البث."}finally{clear.disabled=false}});
+  load();if(!host)content.append(root);return;
+ }
+ if(id==="scheduleImages"){
+  const form=adminNode("form","admin-editor-form schedule-image-admin");
+  const fields={};
+  function field(key,label,type="text"){const wrap=adminNode("label","admin-field-label",label),el=document.createElement(type==="file"?"input":"input");el.type=type;wrap.append(el);form.append(wrap);fields[key]=el;return el}
+  const gradeWrap=adminNode("label","admin-field-label","الصف"),grade=document.createElement("select");[["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});gradeWrap.append(grade);form.append(gradeWrap);
+  const secWrap=adminNode("label","admin-field-label","الشعبة"),section=document.createElement("select");["أ","ب","ج","د"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;section.append(o)});secWrap.append(section);form.append(secWrap);
+  const title=field("title","عنوان الصورة");title.placeholder="جدول الحصص";
+  const fileLabel=adminNode("label","admin-field-label","رفع صورة الجدول من الهاتف"),file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";fileLabel.append(file);form.append(fileLabel);
+  const preview=adminNode("img","schedule-image-preview");preview.hidden=true;form.append(preview);
+  const publishWrap=adminNode("label","admin-field-label","حالة النشر"),publish=document.createElement("select");[["true","نشر للطلاب"],["false","حفظ كمسودة"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;publish.append(o)});publishWrap.append(publish);form.append(publishWrap);
+  const save=adminNode("button","admin-action-primary","رفع وحفظ صورة الجدول");save.type="submit";
+  const cancel=adminNode("button","admin-action-secondary","إلغاء التعديل");cancel.type="button";cancel.hidden=true;
+  const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");form.append(save,cancel,feedback);
+  let editing=null,existingPath="";
+  file.addEventListener("change",()=>{const f=file.files?.[0];if(!f){preview.hidden=true;return}if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>12*1024*1024){file.value="";preview.hidden=true;feedback.textContent="اختر JPG أو PNG أو WebP بحجم لا يتجاوز 12 ميغابايت.";return}const rd=new FileReader();rd.onload=()=>{preview.src=String(rd.result);preview.hidden=false};rd.readAsDataURL(f)});
+  function reset(){editing=null;existingPath="";form.reset();preview.removeAttribute("src");preview.hidden=true;save.textContent="رفع وحفظ صورة الجدول";cancel.hidden=true;feedback.textContent=""}
+  cancel.addEventListener("click",reset);
+  const list=adminNode("div","admin-records");
+  async function refresh(){list.replaceChildren(adminNode("p","admin-empty-state","جارٍ تحميل صور الجداول…"));try{const result=await schoolLiveApi("schedule-images-admin-list");const items=result.images||[];list.replaceChildren(adminNode("h4","","صور الجداول المحفوظة ("+items.length+")"));if(!items.length)list.append(adminNode("p","admin-empty-state","لم تُرفع صور جداول بعد."));
+   items.forEach(item=>{const card=adminNode("article","admin-record");card.append(adminNode("b","",item.grade+" · الشعبة "+item.section),adminNode("small","",item.is_published?"منشورة للطلاب":"مسودة"));const img=adminNode("img","schedule-image-admin-thumb");img.src=item.media_url;img.alt=item.title||"جدول الحصص";card.append(img);const actions=adminNode("div","admin-record-actions");
+    const edit=adminNode("button","admin-action-secondary","تعديل");edit.type="button";edit.addEventListener("click",()=>{editing=item.id;existingPath=item.media_path;grade.value=item.grade;section.value=item.section;title.value=item.title||"";publish.value=String(!!item.is_published);preview.src=item.media_url;preview.hidden=false;save.textContent="حفظ التعديلات";cancel.hidden=false;form.scrollIntoView({behavior:"smooth",block:"start"})});
+    const toggle=adminNode("button","admin-action-secondary",item.is_published?"إخفاء":"نشر");toggle.type="button";toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await schoolLiveApi("schedule-image-save",{id:item.id,grade:item.grade,section:item.section,title:item.title,mediaPath:item.media_path,isPublished:!item.is_published});await refresh()}catch(e){feedback.textContent=e.message||"تعذر تغيير النشر."}finally{toggle.disabled=false}});
+    const del=adminNode("button","admin-delete","حذف");del.type="button";del.addEventListener("click",async()=>{if(!confirm("هل تريد حذف صورة الجدول نهائياً؟"))return;del.disabled=true;try{await schoolLiveApi("schedule-image-delete",{id:item.id});await refresh()}catch(e){feedback.textContent=e.message||"تعذر الحذف."}finally{del.disabled=false}});
+    actions.append(edit,toggle,del);card.append(actions);list.append(card);
+   });
+  }catch(e){list.replaceChildren(adminNode("p","admin-error",e.message||"تعذر تحميل صور الجداول."))}}
+  form.addEventListener("submit",async e=>{e.preventDefault();const f=file.files?.[0];if(!f&&!existingPath){feedback.textContent="اختر صورة الجدول أولاً.";return}save.disabled=true;feedback.textContent="جارٍ رفع الصورة…";try{let mediaPath=existingPath;if(f){const uploaded=await uploadAdminImage(f,"schedule-images");mediaPath=uploaded.path}await schoolLiveApi("schedule-image-save",{id:editing||undefined,grade:grade.value,section:section.value,title:title.value.trim()||"جدول الحصص",mediaPath,isPublished:publish.value==="true"});reset();feedback.textContent="تم حفظ صورة الجدول.";await refresh()}catch(e){feedback.textContent=e.message||"تعذر رفع صورة الجدول."}finally{save.disabled=false}});
+  root.append(form,list);refresh();if(!host)content.append(root);return;
+ }
 
  if(id==="memories"){
   let editing=null,existingMedia=null;
