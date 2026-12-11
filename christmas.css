@@ -1,72 +1,75 @@
-/* Temporary Christmas season skin — automatically active only through 1 Jan 2027 (Baghdad time). */
-html.christmas-season{scroll-behavior:smooth}
-body.christmas-season{
-  --christmas-red:#a51e32;--christmas-green:#17634b;--christmas-gold:#d6aa4d;
-  background:
-    radial-gradient(ellipse at 12% 8%,#e8f4ed90 0,transparent 32%),
-    radial-gradient(ellipse at 90% 18%,#fbe9e990 0,transparent 30%),
-    linear-gradient(180deg,#fff 0%,#fbfdfb 58%,#f8fbf8 100%);
-  color:#24364a;
+/* Santa Infinity — seasonal winter experience, Baghdad time, through 1 Jan 2027. */
+html.santa-infinity{scroll-behavior:smooth}
+body.santa-infinity{
+ --si-ice:#e9f8ff;--si-blue:#155b83;--si-deep:#10334f;--si-red:#b4233b;--si-gold:#d9ad55;--si-mint:#6bbeb3;
+ background:
+  radial-gradient(ellipse at 8% 9%,#dff5ffb8 0,transparent 34%),
+  radial-gradient(ellipse at 92% 16%,#fce8eab0 0,transparent 30%),
+  linear-gradient(180deg,#fff 0%,#f7fcff 46%,#fff 100%);
+ color:#26364d;
 }
-.christmas-season .topbar{border-bottom-color:#e8d9c9;box-shadow:0 5px 25px #173e2a0b}
-.christmas-season .brand b{color:var(--christmas-green)}
-.christmas-season .brand small{color:#9a4b4e}
-.christmas-season .profile-btn{border-color:#d8e7dd;background:#f4faf6}
-.christmas-season .profile-icon{background:var(--christmas-red)}
-.christmas-season .eyebrow,.christmas-season .section-kicker{color:var(--christmas-green)}
-.christmas-season .eyebrow i{background:var(--christmas-red);box-shadow:0 0 14px #a51e3270}
-.christmas-season .hero-copy h1 em{color:var(--christmas-red)}
-.christmas-season .hero-copy p{color:#667587}
-.christmas-season .map-affiliation{border-color:#d6aa4d88;background:linear-gradient(120deg,#15523feF,#103c31eF)}
-.christmas-season .location-model{border-color:#d6aa4d88;background:radial-gradient(ellipse at 50% 25%,#347c60 0,#18563f 55%,#103b30 100%)}
-.christmas-season .school-location-pin{color:var(--christmas-red)}
-.christmas-season .school-location-link{border-color:#d6aa4d88;background:linear-gradient(145deg,#fff,#f5fbf6)}
-.christmas-season .launcher-button,.christmas-season .broadcast-shortcut{
-  border-color:#d6aa4d77;background:linear-gradient(120deg,#fff 0%,#f5faf6 60%,#fff8f2 100%);
-  box-shadow:0 14px 35px #164b3210;
+.santa-infinity .topbar{border-bottom-color:#dceaf1;box-shadow:0 6px 26px #174c6810}
+.santa-infinity .brand b{color:#174d70}
+.santa-infinity .brand small{color:#9b4252}
+.santa-infinity .profile-btn{border-color:#d9eaf2;background:#f6fbff}
+.santa-infinity .profile-icon{background:var(--si-red)}
+.santa-infinity .eyebrow,.santa-infinity .section-kicker{color:#17658a}
+.santa-infinity .eyebrow i{background:#b4233b;box-shadow:0 0 14px #b4233b70}
+.santa-infinity .hero-copy h1 em{color:#b4233b}
+.santa-infinity .hero-copy p{color:#5f7182}
+.santa-infinity .map-affiliation{border-color:#d9b65f;background:linear-gradient(120deg,#fff,#edf8ff)}
+.santa-infinity .map-affiliation b{color:#174d70}
+.santa-infinity .map-affiliation small{color:#637b8e}
+.santa-infinity .location-model{border-color:#c6e1ec;background:linear-gradient(150deg,#fff,#e9f7fc)}
+.santa-infinity .school-location-link{border-color:#d9eaf2;background:linear-gradient(145deg,#fff,#f3faff)}
+.santa-infinity .launcher-button,.santa-infinity .broadcast-shortcut{
+ border-color:#cfe5ef;background:linear-gradient(120deg,#fff 0%,#f2faff 58%,#fff7f4 100%);
+ box-shadow:0 14px 38px #155b8310;
 }
-.christmas-season .launcher-button b,.christmas-season .broadcast-shortcut b{color:var(--christmas-green)}
-.christmas-season .launcher-glyph{background:linear-gradient(145deg,#a51e32,#17634b)}
-.christmas-season .closing{border-top-color:#dce9df}
-.christmas-season .closing img{background:#f4e7ce;box-shadow:0 0 0 5px #17634b0d}
-.christmas-season .sheet-backdrop{background:#102c24b8}
-.christmas-season .sheet{border:1px solid #d6aa4d80;box-shadow:0 35px 120px #102c2460}
-.christmas-season .sheet .section-kicker{color:var(--christmas-green)}
-.christmas-season .sheet-return,.christmas-season .primary{background:var(--christmas-green);color:#fff}
-.christmas-season .section-tile,.christmas-season .app-launch .launcher-button{
-  transition:transform .55s cubic-bezier(.2,.8,.2,1),box-shadow .55s,border-color .4s,background .4s;
+.santa-infinity .launcher-button b,.santa-infinity .broadcast-shortcut b{color:#155b83}
+.santa-infinity .launcher-glyph{background:linear-gradient(145deg,#b4233b,#155b83)}
+.santa-infinity .closing{border-top-color:#dceaf1}
+.santa-infinity .sheet-backdrop{background:#102c43a8}
+.santa-infinity .sheet{border:1px solid #d9b65f80;box-shadow:0 35px 120px #10334f45}
+.santa-infinity .sheet .section-kicker{color:#17658a}
+.santa-infinity .sheet-return,.santa-infinity .primary{background:#155b83;color:#fff}
+.santa-infinity .section-tile,.santa-infinity .app-launch .launcher-button{
+ transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .35s,background .35s;
 }
-.christmas-season .section-tile:hover,.christmas-season .section-tile:focus-visible{
-  transform:translateY(-7px) rotateX(1deg);border-color:#d6aa4d99;box-shadow:0 18px 42px #174b3218;
+.santa-infinity .section-tile:hover,.santa-infinity .section-tile:focus-visible{
+ transform:translateY(-6px);border-color:#d9b65f;box-shadow:0 18px 42px #155b8318;
 }
-.christmas-season .admin-home-shortcut{border-color:#d6aa4d99;background:linear-gradient(110deg,#fff,#f2faf5);box-shadow:0 12px 32px #174b3210}
-.christmas-season .admin-home-copy b{color:var(--christmas-green)}
-.christmas-season .admin-home-arrow{background:#a51e3214;color:var(--christmas-red)}
-.christmas-atmosphere{position:fixed;inset:0;z-index:999;pointer-events:none;overflow:hidden}
-.christmas-lights{position:absolute;top:0;left:0;right:0;height:28px;display:flex;justify-content:space-around;align-items:flex-start;padding:0 4%;border-top:2px solid #17634b}
-.christmas-lights:before{content:"";position:absolute;top:0;left:0;right:0;height:22px;border-bottom:2px solid #17634b;border-radius:0 0 50% 50%;opacity:.55}
-.christmas-lights i{position:relative;width:8px;height:12px;margin-top:12px;border-radius:50% 50% 45% 45%;background:#c72c3e;box-shadow:0 0 12px currentColor;color:#c72c3e;animation:christmasTwinkle 1.8s ease-in-out infinite alternate}
-.christmas-lights i:nth-child(2n){background:#d7ad48;color:#d7ad48;animation-delay:.5s}
-.christmas-lights i:nth-child(3n){background:#247b59;color:#247b59;animation-delay:1s}
-.christmas-snow{position:absolute;inset:0;overflow:hidden}
-.snowflake{position:absolute;top:-24px;left:var(--x);font-size:var(--size);color:#9bbbc8;opacity:.62;text-shadow:0 1px 4px #fff;animation:christmasSnow var(--duration) linear var(--delay) infinite}
-.winter-book-scene{position:absolute;top:clamp(142px,19vh,205px);left:clamp(18px,5vw,76px);right:auto;transform:none;width:min(190px,22vw);height:158px;display:flex;align-items:center;justify-content:center;animation:winterBookFloat 6s ease-in-out infinite;filter:drop-shadow(0 12px 18px #163c301c);z-index:6}.winter-book-glow{position:absolute;width:74%;height:66%;border-radius:50%;background:radial-gradient(ellipse,#f6d98b66 0,#e9d59c24 48%,transparent 76%);filter:blur(9px);animation:winterBookGlow 4s ease-in-out infinite alternate}.winter-book-art{position:relative;width:100%;height:100%;overflow:visible;perspective:700px}.winter-book-art .book-page-left{transform-box:fill-box;transform-origin:100% 50%;animation:bookPageLeft 3.8s ease-in-out infinite}.winter-book-art .book-page-right{transform-box:fill-box;transform-origin:0% 50%;animation:bookPageRight 3.8s ease-in-out infinite}.winter-book-art .book-page-lines{opacity:.72;animation:bookInkShimmer 3.8s ease-in-out infinite}.winter-book-caption{position:absolute;bottom:-2px;right:50%;transform:translateX(50%);font-size:9px;font-weight:800;color:#795a27;background:#fffdf0ed;border:1px solid #dfc27b;border-radius:30px;padding:4px 10px;white-space:nowrap;box-shadow:0 5px 14px #6d55201c}
-.christmas-season-label{position:absolute;bottom:12px;right:50%;transform:translateX(50%);padding:8px 16px;border:1px solid #d6aa4d88;border-radius:30px;background:#ffffffef;color:#17634b;font-size:11px;box-shadow:0 8px 24px #173e2a20;white-space:nowrap;backdrop-filter:blur(8px);z-index:1000}
-.christmas-season-label span{color:#bd8e31;margin:0 5px}
-@keyframes christmasTwinkle{from{opacity:.55;transform:scale(.85)}to{opacity:1;transform:scale(1.12)}}
-@keyframes christmasSnow{0%{transform:translate3d(0,-5vh,0) rotate(0);opacity:0}12%{opacity:.65}100%{transform:translate3d(35px,110vh,0) rotate(250deg);opacity:.08}}
-@keyframes winterBookFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}@keyframes winterBookGlow{from{opacity:.45;transform:scale(.92)}to{opacity:.9;transform:scale(1.06)}}@keyframes bookPageLeft{0%,100%{transform:rotateY(0deg)}50%{transform:rotateY(-13deg)}}@keyframes bookPageRight{0%,100%{transform:rotateY(0deg)}50%{transform:rotateY(13deg)}}@keyframes bookInkShimmer{0%,100%{opacity:.6}50%{opacity:.95}}
-@keyframes reindeerBob{from{transform:translateY(0)}to{transform:translateY(-5px)}}
-@keyframes sleighBob{0%,100%{transform:translateY(0) rotate(-.5deg)}50%{transform:translateY(-5px) rotate(.5deg)}}
-@media(max-width:800px){.christmas-atmosphere{z-index:4}.winter-book-scene{top:clamp(150px,21vh,190px);left:10px;right:auto;width:142px;height:122px}.christmas-season-label{bottom:8px;font-size:9px;padding:6px 12px}}
-@media(max-width:480px){.christmas-lights{height:22px}.christmas-lights i{width:6px;height:9px}.winter-book-scene{top:156px;left:7px;width:124px;height:108px}.christmas-season-label{bottom:7px}}
-@media(prefers-reduced-motion:reduce){
- .christmas-lights i,.snowflake,.winter-book-scene,.reindeer-front,.reindeer-back,.sleigh,.book-page-left,.book-page-right,.book-page-lines{animation:none!important}
- .christmas-season .section-tile,.christmas-season .app-launch .launcher-button{transition:none!important}
-}
+.santa-infinity .admin-home-shortcut{border-color:#d9b65f;background:linear-gradient(110deg,#fff,#f1faff);box-shadow:0 12px 32px #155b8310}
+.santa-infinity .admin-home-copy b{color:#155b83}
+.santa-infinity .admin-home-arrow{background:#b4233b12;color:#b4233b}
 
-/* Keep the Christmas book inside the opening hero only; it scrolls away with the intro. */
+/* Atmospheric layer never intercepts taps or scroll. */
+.santa-infinity-atmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
+.santa-infinity-atmosphere:before{
+ content:"";position:absolute;inset:-20% -10% auto;height:48vh;min-height:260px;
+ background:radial-gradient(ellipse at 20% 55%,#8bd8ef25,transparent 42%),radial-gradient(ellipse at 78% 35%,#e7c8df2b,transparent 45%);
+ filter:blur(24px);animation:siAurora 16s ease-in-out infinite alternate;
+}
+.si-snow{position:absolute;inset:0;overflow:hidden}
+.si-flake{position:absolute;top:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,#fff 0 28%,#c8e8f5 72%,#8bbfd5 100%);
+ opacity:var(--o);box-shadow:0 0 8px #b9e6f680;animation:siFall var(--d) linear var(--delay) infinite;
+}
+.si-spark{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#d8b35d;box-shadow:0 0 9px #d8b35d;animation:siTwinkle 2.8s ease-in-out var(--delay) infinite alternate}
+.si-santa-scene{position:absolute;left:clamp(8px,4vw,58px);top:clamp(116px,17vh,180px);width:min(220px,25vw);height:175px;z-index:3;filter:drop-shadow(0 16px 20px #164c681c);animation:siFloat 6s ease-in-out infinite}
+.si-santa-scene svg{width:100%;height:100%;overflow:visible}
+.si-scene-glow{position:absolute;inset:20% 8%;border-radius:50%;background:#bcecff70;filter:blur(25px);z-index:-1}
+.si-season-label{position:absolute;right:50%;bottom:12px;transform:translateX(50%);padding:8px 17px;border:1px solid #d9b65f99;border-radius:30px;background:#ffffffed;color:#155b83;font-size:11px;font-weight:800;white-space:nowrap;box-shadow:0 8px 25px #155b8318;backdrop-filter:blur(10px);z-index:4}
+.si-season-label span{color:#b4233b;margin:0 5px}
 .map-stage{position:relative}
-.map-stage>.winter-book-scene{position:absolute;top:auto;left:1%;right:auto;bottom:-20px;width:112px;height:96px;z-index:3;pointer-events:none}
-@media(max-width:800px){.map-stage>.winter-book-scene{left:0;bottom:-14px;width:104px;height:90px}}
-@media(max-width:480px){.map-stage>.winter-book-scene{left:0;bottom:-10px;width:92px;height:80px}}
+.map-stage>.si-santa-scene{position:absolute;left:0;right:auto;top:auto;bottom:-12px;width:128px;height:105px;z-index:4;pointer-events:none}
+@keyframes siFall{0%{transform:translate3d(0,-5vh,0);opacity:0}12%{opacity:var(--o)}100%{transform:translate3d(var(--drift),110vh,0);opacity:.12}}
+@keyframes siAurora{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(3%,8px,0) scale(1.08)}}
+@keyframes siTwinkle{from{opacity:.2;transform:scale(.65)}to{opacity:.95;transform:scale(1.35)}}
+@keyframes siFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-8px) rotate(1deg)}}
+@media(max-width:800px){.si-santa-scene{top:128px;left:4px;width:154px;height:132px}.si-season-label{bottom:8px;font-size:9px;padding:6px 12px}.map-stage>.si-santa-scene{left:0;bottom:-8px;width:112px;height:94px}}
+@media(max-width:480px){.si-santa-scene{top:128px;left:0;width:132px;height:114px}.si-season-label{bottom:7px}.map-stage>.si-santa-scene{width:96px;height:82px}}
+@media(prefers-reduced-motion:reduce){
+ .si-flake,.si-spark,.si-santa-scene,.santa-infinity-atmosphere:before{animation:none!important}
+ .santa-infinity .section-tile,.santa-infinity .app-launch .launcher-button{transition:none!important}
+}
