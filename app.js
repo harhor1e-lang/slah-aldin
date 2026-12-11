@@ -856,36 +856,54 @@ function renderSchoolAI(){
 
 async function renderStaffDirectory(){
  const shell=adminNode("section","staff-directory");
+ const leadership=adminNode("section","staff-directory-group");
+ leadership.append(adminNode("h3","","الإدارة المدرسية والمعاونون"));
+ const leaders=[
+  {name:"الأستاذ م.م محمد أكرم الربيعي",role:"مدير المدرسة",kind:"principal"},
+  {name:"الأستاذ حيدر عبد الزهرة",role:"معاون المدير",kind:"deputy"},
+  {name:"الدكتور عبد الرحيم عبد الكريم",role:"معاون المدير",kind:"deputy"},
+  {name:"الأستاذ مصطفى عبد الحسين",role:"معاون المدير",kind:"deputy"}
+ ];
+ leaders.forEach(person=>{
+  const card=adminNode("article","staff-directory-card");
+  card.append(adminNode("b","",person.name),adminNode("small","",person.role));
+  leadership.append(card);
+ });
+ shell.append(leadership);
  const filters=adminNode("div","staff-directory-filters");
  const grade=document.createElement("select");
  [["","كل الصفوف"],["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});
  filters.append(grade);
  const list=adminNode("div","staff-directory-list");
- list.append(adminNode("p","admin-empty-state","جارٍ تحميل دليل الكادر…"));
+ list.append(adminNode("p","admin-empty-state","جارٍ تحميل أسماء الهيئة التدريسية…"));
  shell.append(filters,list);content.append(shell);
+ const labels={teacher:"مدرس",counselor:"مرشد تربوي"};
+ let staff=[];
+ function draw(){
+  list.replaceChildren();
+  const rows=staff.filter(x=>(x.staff_role==="teacher"||x.staff_role==="counselor")&&(!grade.value||x.grade===grade.value));
+  if(!rows.length){list.append(adminNode("div","memories-gallery-empty","لا توجد أسماء تدريسية منشورة لهذا الاختيار حالياً. تُعرض هنا الأسماء التي تعتمدها الإدارة وتنشرها."));return;}
+  const groups=[["counselor","الإرشاد التربوي"],["teacher","الهيئة التدريسية"]];
+  groups.forEach(([role,label])=>{
+   const items=rows.filter(x=>x.staff_role===role);if(!items.length)return;
+   const group=adminNode("section","staff-directory-group");group.append(adminNode("h3","",label));
+   items.forEach(item=>{
+    const card=adminNode("article","staff-directory-card");
+    card.append(adminNode("b","",item.full_name));
+    card.append(adminNode("small","",[labels[item.staff_role]||"كادر",item.grade,item.subject].filter(Boolean).join(" · ")));
+    group.append(card);
+   });
+   list.append(group);
+  });
+ }
+ grade.addEventListener("change",draw);
  try{
   const result=await schoolPortalPublicApi("staff-directory-public");
-  const staff=result.staff||[];
-  const labels={principal:"إدارة المدرسة",deputy:"معاون الإدارة",teacher:"مدرس",counselor:"مرشد تربوي"};
-  function draw(){
-   list.replaceChildren();
-   const rows=staff.filter(x=>!grade.value||x.grade===grade.value);
-   if(!rows.length){list.append(adminNode("div","memories-gallery-empty","لا توجد أسماء منشورة لهذا الاختيار حالياً. تعتمد القائمة فقط الأسماء التي تضيفها الإدارة وتنشرها."));return;}
-   const groups=[["principal","إدارة المدرسة"],["deputy","معاونو الإدارة"],["counselor","الإرشاد التربوي"],["teacher","الهيئة التدريسية"]];
-   groups.forEach(([role,label])=>{
-    const items=rows.filter(x=>x.staff_role===role);if(!items.length)return;
-    const group=adminNode("section","staff-directory-group");group.append(adminNode("h3","",label));
-    items.forEach(item=>{
-     const card=adminNode("article","staff-directory-card");
-     card.append(adminNode("b","",item.full_name));
-     const meta=[labels[item.staff_role]||"كادر",item.grade,item.subject].filter(Boolean).join(" · ");
-     card.append(adminNode("small","",meta));group.append(card);
-    });
-    list.append(group);
-   });
-  }
-  grade.addEventListener("change",draw);draw();
- }catch(error){list.replaceChildren(adminNode("p","admin-error",error.message||"تعذر تحميل دليل الكادر حالياً."));}
+  staff=result.staff||[];
+  draw();
+ }catch(error){
+  list.replaceChildren(adminNode("p","admin-error","تعذر تحميل أسماء الهيئة التدريسية حالياً. يمكنك الاطلاع على الإدارة والمعاونين أعلاه."));
+ }
 }
 function openSection(id,fromHistory=false){const s=sections[id]||sections.about;if(!fromHistory&&activeSection&&activeSection!==id)sectionTrail.push(activeSection);activeSection=id;lastFocus=document.activeElement;title.textContent=s.title;kicker.textContent=s.kicker;description.textContent=s.description;content.replaceChildren();if(s.apps){const categories=[{name:"الدراسة",items:[["المكتبة الدراسية","library","كتب ومواد ومراجعات"],["جدول الدروس","schedule","الجدول حسب الصف والشعبة"],["الكادر التدريسي","staff","الإدارة والمدرسون"]]},{name:"المدرسة",items:[["التوجيهات المدرسية","notices","قناة توجيهات الإدارة"],["المرشد التربوي (أ. أحمد زبون الساعدي)","guidance","قناة الإرشادات التربوية"],["التقويم والفعاليات","calendar","المواعيد والأنشطة"],["إعلانات المدرسين","teachersFeed","إعلانات الكادر"],["التبليغات والإعلانات","announcements","مركز الإعلانات"],["مراسلات الإدارة","correspondence","إرسال ومتابعة مراسلة بكود"],["طلبات الإدارة","requestPortal","تقديم ومتابعة طلب"],["أرشيف المدرسة","archive","المواد المؤرشفة المنشورة"],["الصور التذكارية","memories","معرض صور المدرسة والفعاليات"],["هوية المدرسة","branding","الشعار وصورة العرض"],["تواصل مع المدرسة","contact","القنوات المدرسية"]]},{name:"المساحات الخاصة",items:[["المساعد المدرسي","assistant","دليل وخدمات التطبيق"],["عن التطبيق","about","معلومات المنصة"]]}];categories.forEach((group,index)=>{const heading=document.createElement("h3");heading.className="app-category-title";heading.textContent=group.name;content.append(heading);const grid=document.createElement("div");grid.className="app-menu-grid";group.items.forEach(([name,id,detail],n)=>{const button=document.createElement("button");button.className="app-menu-item";button.type="button";button.dataset.open=id;button.style.setProperty("--launch-delay",(index*4+n)*35+"ms");const title=document.createElement("b");title.textContent=name;const desc=document.createElement("small");desc.textContent=detail;if(id!=="admin"){const icon=document.createElement("span");icon.className="app-menu-icon";icon.setAttribute("aria-hidden","true");icon.textContent=["➤","▤","◷","⌘","▧","▦","◎","✳","◉","◇","ⓘ"][index*4+n]||"◈";button.append(icon)}button.append(title,desc);button.addEventListener("click",()=>openSection(id));grid.append(button)});content.append(grid)});}else if(s.schedule){renderSchoolSchedule();}else if(s.calendar){renderSchoolCalendar();}else if(s.contact){const groups=[{heading:"قنوات التبليغات",items:[["قناة التبليغات العامة","https://t.me/SD_Alerts"],["تبليغات السادس العلمي","https://t.me/SD_6th"],["تبليغات الخامس العلمي","https://t.me/SD_5th"],["تبليغات الرابع العلمي","https://t.me/SD_4th"],["قناة التبليغات على واتساب","https://whatsapp.com/channel/0029Vb9JY3I8aKvAQoabMd0j"]]},{heading:"مجموعات المدرسة",items:[["مجموعة متطوعي المدرسة – الصيانة","https://chat.whatsapp.com/CL37DRkH6hy1UBdApFeyus?s=cl&p=a&iam=2"]]}];groups.forEach(group=>{const heading=document.createElement("h3");heading.className="contact-heading";heading.textContent=group.heading;content.append(heading);const list=document.createElement("div");list.className="contact-links";group.items.forEach(([label,url])=>{const a=document.createElement("a");a.className="contact-link";a.href=url;a.target="_blank";a.rel="noopener noreferrer";a.textContent=label;const arrow=document.createElement("span");arrow.textContent="↗";a.append(arrow);list.append(a)});content.append(list)});const admin=document.createElement("section");admin.className="admin-contact";const heading=document.createElement("h3");heading.textContent="رسالة إلى إدارة المدرسة";const intro=document.createElement("p");intro.textContent="للطلب المهم أو الشكوى أو المقترح أو طلب المساعدة: التواصل كتابياً عبر واتساب حصراً، وعدم الاتصال هاتفياً.";const number=document.createElement("p");number.className="admin-number";number.textContent="07763798303";const user=document.createElement("p");user.textContent="اليوزر: @mo_ak89";const steps=document.createElement("p");steps.textContent="يرجى كتابة الاسم الثلاثي، والصف والشعبة، ثم شرح الطلب أو المشكلة بوضوح.";const wa=document.createElement("a");wa.className="contact-primary";wa.href="https://wa.me/9647763798303";wa.target="_blank";wa.rel="noopener noreferrer";wa.textContent="فتح واتساب لإرسال رسالة";admin.append(heading,intro,number,user,steps,wa);content.append(admin);const sign=document.createElement("p");sign.className="contact-signature";sign.textContent="إدارة إعدادية صلاح الدين للبنين · المدير: م.م محمد أكرم الربيعي";content.append(sign)}else if(s.id==="account"){renderStudentRegistration();}else if(s.admin){renderAdminPortal("login");}else if(s.id==="schoolAI"){renderSchoolAI();}else if(s.channel){renderChannelPosts(s.channel);}else if(s.broadcast){renderBroadcast();}else if(s.memories){renderMemoriesGallery();}else if(s.collection){renderPublishedCollection(s.collection);}else if(s.correspondence){renderPrivateSubmission("messages");}else if(s.requests){renderPrivateSubmission("requests");}else if(s.branding){const d=JSON.parse(localStorage.getItem("salahaldin_branding_demo_v1")||"null"),box=adminNode("section","published-collection");box.append(adminNode("h3","","هوية المدرسة"));let shown=false;if(d&&(d.image||d.logoUrl)){const im=adminNode("img","memory-card-image");im.src=d.image||d.logoUrl;im.alt="هوية المدرسة";box.append(im);shown=true}const db=window.schoolBackend&&window.schoolBackend.database;if(db){db.ref("schoolBranding/headerImage").once("value").then(snap=>{const record=snap.val(),url=record&&(record.url||record.imageUrl);if(url&&/^https:\/\//i.test(url)){const im=adminNode("img","memory-card-image");im.src=url;im.alt="صورة الهوية المدرسية المعتمدة";box.append(im);shown=true}else if(!shown)box.append(adminNode("p","memories-gallery-empty","لا توجد صورة هوية منشورة حالياً."));}).catch(error=>{console.info("[School branding] Legacy header image unavailable:",error);if(!shown)box.append(adminNode("p","memories-gallery-empty","تعذر تحميل صورة الهوية حالياً."));});}else if(!shown)box.append(adminNode("p","memories-gallery-empty","لا توجد صورة هوية منشورة حالياً."));content.append(box)}else if(s.staff){renderStaffDirectory()}else{const box=document.createElement("div");box.className="empty-state";box.textContent=s.message;content.append(box)}backdrop.hidden=false;document.querySelector("#app").inert=true;document.body.style.overflow="hidden";if(!fromHistory)history.pushState({schoolSheet:id},"","#section-"+id);document.querySelector("#close-sheet").focus()}
 function closeSection(fromPop=false){if(backdrop.hidden)return;backdrop.hidden=true;activeSection=null;sectionTrail=[];document.querySelector("#app").inert=false;document.body.style.overflow="";if(!fromPop&&history.state&&history.state.schoolSheet)history.back();if(lastFocus&&lastFocus.focus)lastFocus.focus()}
