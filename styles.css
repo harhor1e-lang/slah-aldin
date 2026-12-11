@@ -644,3 +644,15 @@ body{background:#fff!important;color:#17283d!important}
 .student-id-avatar{background:#f5f1e8!important;padding:2px}
 .student-id-emblem{background:#f5f1e8!important;padding:3px}
 .student-home-avatar:has(svg),.profile-icon:has(svg){background:#f5f1e8!important;color:transparent!important}
+
+/* Cloud-managed staff directory */
+.staff-directory{display:grid;gap:18px}
+.staff-directory-filters{display:flex;justify-content:flex-start;margin-bottom:14px}
+.staff-directory-filters select{min-width:180px;max-width:100%;padding:11px 14px;border:1px solid #ded9d0;border-radius:12px;background:#fff;color:var(--ink,#202b3a);font:inherit}
+.staff-directory-list{display:grid;gap:16px}
+.staff-directory-group{display:grid;gap:10px}
+.staff-directory-group h3{margin:0;color:var(--burgundy,#702c3a);font-size:16px}
+.staff-directory-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 17px;border:1px solid #e9e3da;border-radius:15px;background:linear-gradient(135deg,#fff,#faf8f4);box-shadow:0 7px 20px #2432470a}
+.staff-directory-card b{font-size:14px;color:var(--ink,#202b3a)}
+.staff-directory-card small{font-size:12px;color:#687487;text-align:left}
+@media(max-width:520px){.staff-directory-card{align-items:flex-start;flex-direction:column;gap:5px}.staff-directory-filters select{width:100%}}
