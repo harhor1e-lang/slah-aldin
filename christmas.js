@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 const zone="Asia/Baghdad";
-const dateKey=()=>new Intl.DateTimeFormat("en-CA",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+const dateKey=()=>{const p=new Intl.DateTimeFormat("en-US",{timeZone:zone,year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());const v=Object.fromEntries(p.map(x=>[x.type,x.value]));return `${v.year}-${v.month}-${v.day}`;};
 const active=()=>dateKey()>="2026-12-11"&&dateKey()<="2027-01-01";
 if(!active())return;
 document.documentElement.classList.add("santa-infinity");
