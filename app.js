@@ -267,7 +267,7 @@ async function renderAdminInbox(kind,root){
 const adminModules=[
  {id:"teachers",title:"إعلانات المدرسين",desc:"إضافة إعلان ومرفق صوري",icon:"▣"},
  {id:"staffDirectory",title:"دليل الكادر التدريسي",desc:"إضافة أسماء الإدارة والمدرسين والمواد واعتمادها",icon:"♙"},
- {id:"identity",title:"شعار المدرسة وصورة العرض",desc:"تحديث شعار المدرسة وصورة العرض",icon:"◇"},
+ {id:"identity",title:"هوية المدرسة المعتمدة",desc:"عرض الشعار والهوية الرسمية للمدرسة",icon:"◇"},
  {id:"announcements",title:"التبليغات والإعلانات",desc:"إدارة نماذج التنبيهات",icon:"◉"},
  {id:"schoolGuidance",title:"التوجيهات المدرسية",desc:"نشر وإدارة توجيهات إدارة المدرسة",icon:"◉"},
  {id:"guidance",title:"المرشد التربوي",desc:"إرشادات وصور المرشد التربوي",icon:"✧"},
@@ -807,8 +807,53 @@ function renderAdminModule(id,host){
  records.forEach((x,n)=>{const card=adminNode("article","admin-record");card.append(adminNode("b","",x.type+" · "+x.code),adminNode("p","",x.body),adminNode("small","",x.name||"بدون اسم"));const status=document.createElement("select");["received","in_review","answered","closed"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=({received:"وارد",in_review:"قيد المعالجة",answered:"تم الرد",closed:"مغلق"})[v];status.append(o)});status.value=x.status;status.addEventListener("change",()=>{records[n].status=status.value;localStorage.setItem(store,JSON.stringify(records))});const reply=document.createElement("textarea");reply.rows=2;reply.placeholder="اكتب الرد";reply.value=x.reply||"";const save=adminNode("button","admin-action-secondary","حفظ الرد");save.type="button";save.addEventListener("click",()=>{records[n].reply=reply.value;records[n].status="answered";localStorage.setItem(store,JSON.stringify(records));status.value="answered";save.textContent="تم الحفظ"});card.append(status,reply,save);root.append(card)});
  if(!host)content.append(root);return;
  }
- if(id==="reports"){const box=adminNode("div","admin-system-status");adminModules.forEach(m=>{const row=adminNode("div","admin-system-row");row.append(adminNode("b","",m.title),adminNode("span","",adminRead(m.id).length+" عنصر"));box.append(row)});root.append(box,adminNode("p","admin-note","إحصاءات النشاط المسجل."));if(!host)content.append(root);return}
- if(id==="identity"){const form=adminNode("form","admin-editor-form"),label=adminNode("label","admin-field-label","رفع شعار المدرسة أو صورة العرض مباشرة من جهازك"),file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";file.required=true;label.append(file);const preview=adminNode("img","memories-admin-thumb");preview.hidden=true;const hint=adminNode("p","admin-note","");file.addEventListener("change",()=>{const f=file.files&&file.files[0];if(!f)return;if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>1800000){file.value="";preview.hidden=true;hint.textContent="اختر JPG أو PNG أو WebP بحجم أقل من 1.8 ميغابايت.";return}const rd=new FileReader();rd.onload=()=>{preview.src=String(rd.result);preview.hidden=false};rd.readAsDataURL(f)});const save=adminNode("button","admin-action-primary","حفظ الصورة");save.type="submit";form.append(label,preview,save,hint);form.addEventListener("submit",e=>{e.preventDefault();const f=file.files&&file.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{try{localStorage.setItem("salahaldin_branding_demo_v1",JSON.stringify({image:String(rd.result),updatedAt:Date.now()}));hint.textContent="تم حفظ الصورة."}catch(_){hint.textContent="تعذر الحفظ؛ الصورة كبيرة على مساحة المتصفح."}};rd.readAsDataURL(f)});root.append(form);if(!host)content.append(root);return}
+ if(id==="reports"){
+  const box=adminNode("div","admin-system-status");
+  const refresh=adminNode("button","admin-action-secondary","تحديث التقارير ↻");refresh.type="button";
+  const feedback=adminNode("p","admin-note","هذه الأرقام تُجلب مباشرة من قاعدة بيانات المدرسة.");
+  const metrics=[
+   {label:"الكادر المدرسي",action:"staff-directory-admin-list",key:"staff"},
+   {label:"زيارات الطلاب",action:"student-visits-admin-list",key:"visits"},
+   {label:"طلبات الإدارة",action:"admin-list-requests",key:"requests"},
+   {label:"المراسلات السرية",action:"admin-list-correspondence",key:"correspondence"},
+   {label:"التوجيهات المدرسية",action:"guidance-admin-list",key:"posts",fields:{category:"school"}},
+   {label:"منشورات المرشد التربوي",action:"guidance-admin-list",key:"posts",fields:{category:"guidance"}},
+   {label:"إعلانات المدرسين",action:"teacher-announcements-admin-list",key:"announcements"},
+   {label:"التبليغات",action:"announcements-admin-list",key:"announcements"},
+   {label:"الصور التذكارية",action:"memories-admin-list",key:"memories"},
+   {label:"التقويم والفعاليات",action:"calendar-admin-list",key:"events"},
+   {label:"الموارد الدراسية",action:"library-admin-list",key:"items"},
+   {label:"أرشيف المدرسة",action:"archive-admin-list",key:"documents"},
+   {label:"جداول الحصص",action:"class-schedule-admin-list",key:"schedules"}
+  ];
+  async function load(){
+   refresh.disabled=true;box.replaceChildren(adminNode("p","admin-empty-state","جارٍ جلب إحصاءات قاعدة البيانات…"));
+   const results=await Promise.allSettled(metrics.map(async metric=>{
+    const data=await adminApi(metric.action,metric.fields||{});
+    return {label:metric.label,count:Array.isArray(data[metric.key])?data[metric.key].length:null};
+   }));
+   box.replaceChildren();let total=0,available=0;
+   results.forEach((result,index)=>{
+    const row=adminNode("div","admin-system-row");
+    row.append(adminNode("b","",metrics[index].label));
+    if(result.status==="fulfilled"&&result.value.count!==null){total+=result.value.count;available++;row.append(adminNode("span","",result.value.count+" سجل"))}
+    else row.append(adminNode("span","", "تعذر الجلب"));
+    box.append(row);
+   });
+   const summary=adminNode("div","admin-system-row");
+   summary.append(adminNode("b","","إجمالي السجلات الظاهرة في التقرير"),adminNode("span","",available+" / "+metrics.length+" أقسام · "+total+" سجل"));
+   box.prepend(summary);
+   feedback.textContent=available===metrics.length?"اكتمل تحديث جميع الإحصاءات من قاعدة البيانات.":"بعض الأقسام لم تستجب؛ يمكنك إعادة المحاولة.";
+   refresh.disabled=false;
+  }
+  refresh.addEventListener("click",load);root.append(refresh,feedback,box);load();if(!host)content.append(root);return;
+ }
+ if(id==="identity"){
+  const panel=adminNode("section","school-identity-panel");
+  const logo=adminNode("img","memories-admin-thumb");logo.src="./public/images/identity/school-logo-optimized.webp";logo.alt="شعار إعدادية صلاح الدين للبنين";
+  panel.append(logo,adminNode("h4","","إعدادية صلاح الدين للبنين"),adminNode("p","admin-note","هذا هو الشعار الرسمي المعتمد لهوية التطبيق. تبقى ألوان الواجهة وعناصر الهوية مرتبطة بهذا الشعار."));
+  root.append(panel);if(!host)content.append(root);return;
+ }
  const form=adminNode("form","admin-editor-form"),label=adminNode("label","admin-field-label","عنوان العنصر"),input=document.createElement("input");input.maxLength=100;input.required=true;label.append(input);
  const bl=adminNode("label","admin-field-label","التفاصيل"),body=document.createElement("textarea");body.rows=4;body.maxLength=1200;bl.append(body);
  const fl=adminNode("label","admin-field-label","مرفق اختياري (يسجل الاسم فقط)"),file=document.createElement("input");file.type="file";file.accept="image/*,.pdf";fl.append(file);
