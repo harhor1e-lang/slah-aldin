@@ -715,3 +715,51 @@ body{background:#fff!important;color:#17283d!important}
 .school-ai-prompt{border:1px solid #e3e7ed;background:#f7f8fa;color:#34445a;border-radius:999px;padding:9px 12px;font-size:11px;text-align:right}
 .school-ai-prompt:hover,.school-ai-prompt:focus-visible{border-color:#d8b45a;outline:2px solid #d8b45a35}
 .school-ai-chat-actions{display:flex;justify-content:flex-end;margin-bottom:8px}.school-ai-clear{font-size:11px;padding:8px 13px}
+
+/* Telegram-inspired, responsive school channel interface */
+.channel-telegram-shell{margin-top:12px;border-radius:20px;background:#f7f8fa;overflow:hidden}
+.channel-telegram-shell .channel-cover{height:112px;display:flex;align-items:flex-start;justify-content:flex-end;padding:16px 18px}
+.channel-cover-label{font-size:11px;font-weight:700;letter-spacing:.2px;color:#fff;background:#ffffff20;border:1px solid #ffffff45;border-radius:30px;padding:7px 12px;backdrop-filter:blur(8px)}
+.channel-telegram-shell .channel-identity{padding:0 18px;margin-top:-34px;align-items:flex-end}
+.channel-telegram-shell .channel-avatar{width:70px;height:70px;flex-basis:70px;font-size:27px}
+.channel-telegram-shell .channel-identity-text{padding:0 0 5px}
+.channel-telegram-shell .channel-identity-text h3{font-size:18px;line-height:1.5}
+.channel-telegram-shell .channel-about{margin:12px 18px!important;background:#fff;border:1px solid #edf0f3}
+.channel-stats{display:flex;align-items:center;gap:6px;margin:0 18px 14px;color:#8290a0;font-size:11px}
+.channel-stats b{font-size:13px;color:#34465c}.channel-readonly{color:#7c8796}
+.channel-telegram-toolbar{margin:0 18px;padding:12px 0;gap:9px}
+.channel-search{min-width:0;flex:1;height:40px;border:1px solid #e1e6eb;border-radius:12px;background:#fff;padding:0 13px;color:#26364a;font:inherit;font-size:12px;outline:none}
+.channel-search:focus{border-color:#b69a5c;box-shadow:0 0 0 3px #b69a5c20}
+.channel-telegram-toolbar .channel-refresh{height:40px;white-space:nowrap}
+.channel-pinned{margin:0 18px 12px;padding:10px 12px;border-right:3px solid #c29b48;border-radius:10px;background:#fff8e9;display:flex;align-items:center;gap:10px;min-width:0}
+.channel-pinned[hidden]{display:none}.channel-pinned-label{flex:0 0 auto;color:#997326;font-size:10px;font-weight:800}
+.channel-pinned b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#5e4a25;font-size:11px}
+.channel-telegram-feed{padding:0 14px 16px;gap:12px}
+.channel-telegram-post{padding:16px;border:1px solid #e6eaf0;border-radius:16px;background:#fff;box-shadow:0 4px 15px #172b4208}
+.channel-telegram-post.is-pinned{border-color:#e5d3a8}
+.channel-telegram-post .channel-post-author-mark{width:32px;height:32px;flex:0 0 32px}
+.channel-telegram-post .channel-post-author b{font-size:11px}
+.channel-telegram-post .channel-post-date{font-size:10px}
+.channel-post-category{display:inline-flex;margin-top:12px;padding:4px 9px;border-radius:20px;background:#f2f4f7;color:#69788b;font-size:10px;font-weight:700}
+.channel-post-pin{display:block;margin-top:9px;color:#98742c;font-size:10px}
+.channel-telegram-post .channel-post-title{margin:9px 0 7px;font-size:16px;line-height:1.8}
+.channel-telegram-post .channel-post-body{margin:0;color:#435267;font-size:13px;line-height:2;white-space:pre-wrap;overflow-wrap:anywhere}
+.channel-post-meta{display:block;margin-top:10px;color:#8792a0;font-size:10px}
+.channel-telegram-post .channel-post-media{display:block;width:100%;max-height:440px;object-fit:contain;margin-top:13px;border-radius:12px;background:#f2f4f6}
+.channel-post-media.media-load-error{display:none}
+.channel-telegram-post .channel-attachment{display:inline-flex;margin-top:12px;padding:9px 12px;border-radius:10px;background:#f1f5f8;color:#365a78;text-decoration:none;font-size:11px}
+.channel-post-footer{margin-top:13px;padding-top:9px;border-top:1px solid #f0f2f4;color:#a0a9b4;font-size:9px}
+.channel-load-note{display:block;padding:8px 12px;color:#8b7956;text-align:center;font-size:10px}
+@media(max-width:520px){
+ .channel-telegram-shell{margin:8px -2px 0;border-radius:16px}
+ .channel-telegram-shell .channel-cover{height:94px;padding:12px}
+ .channel-telegram-shell .channel-identity{padding:0 13px;gap:11px}
+ .channel-telegram-shell .channel-avatar{width:62px;height:62px;flex-basis:62px}
+ .channel-telegram-shell .channel-identity-text h3{font-size:16px}
+ .channel-telegram-shell .channel-about{margin:10px 13px 12px!important;padding:10px 12px}
+ .channel-stats{margin:0 13px 10px}
+ .channel-telegram-toolbar{margin:0 13px}
+ .channel-pinned{margin:0 13px 10px}
+ .channel-telegram-feed{padding:0 10px 12px}
+ .channel-telegram-post{padding:13px}
+}
