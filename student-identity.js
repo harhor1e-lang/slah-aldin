@@ -24,7 +24,7 @@
    body:JSON.stringify({action:"student-visit",visitKey,studentName:profile.name,grade:profile.grade,section:profile.section})
   }).then(response=>{if(response.ok)sessionStorage.setItem(marker,"1")}).catch(()=>{});
  }
- function initials(name){return String(name||"").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("")||"ط"}
+ function paintStudentFigure(el){el.innerHTML="<svg viewBox=\"0 0 100 100\" xmlns=\"http://www.w3.org/2000/svg\" focusable=\"false\"><circle cx=\"50\" cy=\"50\" r=\"49\" fill=\"#f5f1e8\"/><path d=\"M22 91c2-17 12-27 28-27s26 10 28 27\" fill=\"#fff\" stroke=\"#d7dce2\" stroke-width=\"2\"/><path d=\"M39 62l11 11 11-11 8 5-10 24H41L31 67z\" fill=\"#fff\" stroke=\"#d7dce2\" stroke-width=\"1.7\" stroke-linejoin=\"round\"/><path d=\"M45 65l5 8 5-8-2-5h-6z\" fill=\"#8c1825\"/><path d=\"M50 72l-5 6 5 13 5-13z\" fill=\"#8c1825\"/><path d=\"M40 24c0-11 7-17 16-16 10 1 15 9 14 20l-2 13c-2 11-9 17-18 15-8-2-13-10-12-20z\" fill=\"#bd805b\"/><path d=\"M38 28c-1-14 7-23 19-22 10 1 16 9 15 20-5-2-9-6-12-11-4 7-12 11-22 13z\" fill=\"#26364a\"/><path d=\"M43 45c4 4 10 5 15 1\" fill=\"none\" stroke=\"#75472f\" stroke-width=\"1.7\" stroke-linecap=\"round\"/></svg>";el.setAttribute("aria-hidden","true")}
  function openIdentity(){
   const backdrop=$("#backdrop"),content=$("#sheet-content");
   if(!backdrop||!content)return;
@@ -37,10 +37,10 @@
   function showCard(p){
    root.replaceChildren();
    const card=node("article","student-id-card");
-   const top=node("div","student-id-top"),emblem=node("div","student-id-emblem","ص"),school=node("div","student-id-school");
+   const top=node("div","student-id-top"),emblem=node("div","student-id-emblem"),school=node("div","student-id-school");paintStudentFigure(emblem);
    school.append(node("b","","إعدادية صلاح الدين للبنين"),node("small","","بطاقة الهوية الطلابية الرقمية"));
    top.append(emblem,school,node("span","student-id-star","✦"));
-   const body=node("div","student-id-body"),avatar=node("div","student-id-avatar",initials(p.name)),details=node("div","student-id-details");
+   const body=node("div","student-id-body"),avatar=node("div","student-id-avatar"),details=node("div","student-id-details");paintStudentFigure(avatar);
    details.append(node("span","student-id-label","أهلاً بك في مجتمع المدرسة"),node("h3","",p.name),node("p","","طالب · "+p.grade+" · الشعبة "+p.section));
    body.append(avatar,details);
    const foot=node("div","student-id-footer");foot.append(node("span","","هويتك داخل التطبيق"),node("span","","عضوية شخصية"));
@@ -97,7 +97,7 @@
   if(account){
    const icon=account.querySelector(".profile-icon");
    const label=account.querySelector("span:last-child");
-   if(icon){icon.textContent=saved?.name?initials(saved.name):"◇";icon.classList.toggle("has-student-initials",!!saved?.name)}
+   if(icon){if(saved?.name)paintStudentFigure(icon);else icon.textContent="◇";icon.classList.toggle("has-student-initials",!!saved?.name)}
    if(label)label.textContent=saved?.name||"هويتي";
    account.setAttribute("aria-label",saved?.name?("هوية الطالب "+saved.name):"إنشاء الهوية الطلابية");
   }
@@ -105,7 +105,7 @@
   host.replaceChildren();
   const button=node("button","student-home-identity-button");
   button.type="button";button.setAttribute("aria-label",saved?.name?("فتح هوية "+saved.name):"إنشاء الهوية الطلابية");
-  const emblem=node("span","student-home-avatar",saved?.name?initials(saved.name):"◇");
+  const emblem=node("span","student-home-avatar",saved?.name?"":"◇");if(saved?.name)paintStudentFigure(emblem);
   const name=node("span","student-home-name",saved?.name||"إنشاء هويتي");
   const arrow=node("span","student-home-arrow","↙");
   button.append(emblem,name,arrow);button.addEventListener("click",openIdentity);host.append(button);
