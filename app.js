@@ -854,7 +854,7 @@ function renderSchoolAI(){
  });
 }
 
-async async function renderStaffDirectory(){
+async function renderStaffDirectory(){
  const shell=adminNode("section","staff-directory");
  const filters=adminNode("div","staff-directory-filters");
  const grade=document.createElement("select");
