@@ -365,6 +365,15 @@ async function renderPublishedCollection(id){
  const cfg={teachers:["إعلانات المدرسين","لا توجد إعلانات منشورة حالياً."],announcements:["التبليغات والإعلانات","لا توجد إعلانات منشورة حالياً."],resources:["الموارد الدراسية","لا توجد موارد منشورة حالياً."],schedules:["الجداول والموارد الصفية","لا توجد جداول منشورة حالياً."],archive:["أرشيف المدرسة","لا توجد مواد مؤرشفة منشورة حالياً."]},c=cfg[id]||["منشورات المدرسة","لا توجد منشورات حالياً."];
  const shell=adminNode("section","published-collection");shell.append(adminNode("h3","",c[0]));
  let items=adminRead(id).filter(x=>x.status==="published");
+ if(id==="teachers"){
+  try{
+   const result=await schoolPortalPublicApi("teacher-announcements-public");
+   items=(result.announcements||[]).map(x=>({...x,updatedAt:x.updated_at||x.created_at,body:x.body}));
+  }catch(error){
+   console.warn("[Teacher announcements] Cloud feed unavailable:",error);
+   shell.append(adminNode("p","admin-error","تعذر تحميل إعلانات المدرسين حالياً."));content.append(shell);return;
+  }
+ }
  if(id==="announcements"){
   try{const result=await schoolPortalPublicApi("announcements-public");const cloud=(result.announcements||[]).map(x=>({...x,updatedAt:x.updated_at||x.created_at,body:x.body}));items=[...cloud,...items];}
   catch(error){console.warn("[School announcements] Supabase feed unavailable:",error);}
@@ -380,6 +389,7 @@ async function renderPublishedCollection(id){
  if(!items.length)shell.append(adminNode("div","memories-gallery-empty",c[1]));
  items.forEach(x=>{const card=adminNode("article","published-item");card.append(adminNode("b","",x.title||"عنصر منشور"));if(x.body||x.description||x.notes)card.append(adminNode("p","",x.body||x.description||x.notes));
   if(id==="archive"){const meta=[x.document_type,x.reference_number,x.document_date].filter(Boolean).join(" · ");if(meta)card.append(adminNode("small","",meta))}
+  if(id==="teachers"){const meta=[x.teacher_name,x.grade,x.subject].filter(Boolean).join(" · ");if(meta)card.append(adminNode("small","",meta))}
   if(id==="resources"){const meta=[x.stage,x.subject].filter(Boolean).join(" · ");if(meta)card.append(adminNode("small","",meta));const href=x.external_url||x.file_url;if(href&&/^https:\/\//i.test(href)){const link=adminNode("a","published-resource-link","فتح المورد ↗");link.href=href;link.target="_blank";link.rel="noopener noreferrer";card.append(link)}}const attachedImage=x.image||x.imageUrl||x.media_url||x.attachmentUrl||((id==="teachers")?x.url:"");if(typeof attachedImage==="string"&&attachedImage){const img=adminNode("img","memory-card-image");img.src=attachedImage;img.alt=x.title||"صورة مرفقة";img.loading="lazy";img.decoding="async";img.addEventListener("error",()=>{img.remove();card.append(adminNode("small","admin-file-info","تعذر تحميل الصورة المرفقة."))},{once:true});card.append(img)}else if(x.url&&/^https?:\/\//i.test(x.url)){const link=adminNode("a","published-resource-link","فتح المرفق ↗");link.href=x.url;link.target="_blank";link.rel="noopener noreferrer";card.append(link)}if(x.file&&!attachedImage)card.append(adminNode("small","admin-file-info","اسم الملف: "+x.file));if(x.updatedAt)card.append(adminNode("time","",new Date(x.updatedAt).toLocaleDateString("ar-IQ")));shell.append(card)});
  content.append(shell);
 }
@@ -547,6 +557,65 @@ function renderAdminModule(id,host){
    }catch(err){feedback.textContent=err.message||"تعذر حفظ المنشور."}finally{save.disabled=false}
   });
   root.append(form,list);refreshList();if(!host)content.append(root);return
+ }
+
+
+ if(id==="teachers"){
+  let editing=null,existingMedia=null;
+  const form=adminNode("form","admin-editor-form teacher-announcements-form");
+  const titleLabel=adminNode("label","admin-field-label","عنوان إعلان المدرس"),title=document.createElement("input");title.required=true;title.maxLength=160;title.placeholder="اكتب عنوان الإعلان";titleLabel.append(title);
+  const bodyLabel=adminNode("label","admin-field-label","نص الإعلان"),body=document.createElement("textarea");body.required=true;body.rows=5;body.maxLength=5000;body.placeholder="اكتب تفاصيل الإعلان";bodyLabel.append(body);
+  const teacherLabel=adminNode("label","admin-field-label","اسم المدرس (اختياري)"),teacher=document.createElement("input");teacher.maxLength=120;teacher.placeholder="اسم المدرس";teacherLabel.append(teacher);
+  const gradeLabel=adminNode("label","admin-field-label","الصف المستهدف"),grade=document.createElement("select");
+  [["","جميع الصفوف"],["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});gradeLabel.append(grade);
+  const subjectLabel=adminNode("label","admin-field-label","المادة (اختياري)"),subject=document.createElement("input");subject.maxLength=80;subject.placeholder="اسم المادة";subjectLabel.append(subject);
+  const fileLabel=adminNode("label","admin-field-label","إرفاق صورة من الهاتف (اختياري)"),file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";fileLabel.append(file);
+  const preview=adminNode("img","memories-admin-thumb");preview.hidden=true;
+  const consentLabel=adminNode("label","admin-field-label","صلاحية المرفق"),consent=document.createElement("input");consent.type="checkbox";consentLabel.append(consent,adminNode("span","","أؤكد أن المرفق مناسب للنشر ولا يتضمن بيانات شخصية أو صور طلاب دون تصريح."));
+  const publishLabel=adminNode("label","admin-field-label","حالة الإعلان"),publish=document.createElement("select");
+  [["true","نشر للطلاب"],["false","حفظ كمسودة"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;publish.append(o)});publishLabel.append(publish);
+  const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
+  const save=adminNode("button","admin-action-primary","حفظ إعلان المدرس");save.type="submit";
+  const cancel=adminNode("button","admin-action-secondary","إلغاء التعديل");cancel.type="button";cancel.hidden=true;
+  const list=adminNode("div","admin-records");
+  file.addEventListener("change",()=>{const f=file.files?.[0];if(!f){preview.hidden=true;return}if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size>12*1024*1024){file.value="";preview.hidden=true;feedback.textContent="اختر JPG أو PNG أو WebP بحجم لا يتجاوز 12 ميغابايت.";return}const rd=new FileReader();rd.onload=()=>{preview.src=String(rd.result);preview.hidden=false};rd.readAsDataURL(f)});
+  function reset(){editing=null;existingMedia=null;form.reset();preview.removeAttribute("src");preview.hidden=true;save.textContent="حفظ إعلان المدرس";cancel.hidden=true;feedback.textContent=""}
+  cancel.addEventListener("click",reset);
+  async function refreshList(){
+   list.replaceChildren(adminNode("h4","","إعلانات المدرسين"),adminNode("p","admin-empty-state","جارٍ تحميل الإعلانات…"));
+   try{
+    const result=await adminApi("teacher-announcements-admin-list"),items=result.announcements||[];
+    list.replaceChildren(adminNode("h4","","إعلانات المدرسين"));
+    if(!items.length){list.append(adminNode("p","admin-empty-state","لا توجد إعلانات محفوظة بعد."));return}
+    items.forEach(item=>{
+     const card=adminNode("article","admin-record");
+     card.append(adminNode("b","",item.title),adminNode("p","",item.body||""));
+     const meta=[item.teacher_name,item.grade,item.subject].filter(Boolean).join(" · ");if(meta)card.append(adminNode("small","",meta));
+     if(item.media_url){const img=adminNode("img","memories-admin-thumb");img.src=item.media_url;img.alt=item.title;img.loading="lazy";card.append(img)}
+     card.append(adminNode("small","",item.is_published?"منشور للطلاب":"مسودة"));
+     const actions=adminNode("div","admin-record-actions");
+     const edit=adminNode("button","admin-action-secondary","تعديل");edit.type="button";edit.addEventListener("click",()=>{editing=item.id;existingMedia={path:item.media_path||"",url:item.media_url||""};title.value=item.title||"";body.value=item.body||"";teacher.value=item.teacher_name||"";grade.value=item.grade||"";subject.value=item.subject||"";publish.value=String(!!item.is_published);if(item.media_url){preview.src=item.media_url;preview.hidden=false}else{preview.removeAttribute("src");preview.hidden=true}save.textContent="حفظ التعديلات";cancel.hidden=false;feedback.textContent="تعديل الإعلان المحدد.";form.scrollIntoView({behavior:"smooth",block:"start"})});
+     const toggle=adminNode("button","admin-action-secondary",item.is_published?"إلغاء النشر":"نشر");toggle.type="button";toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await adminApi("teacher-announcements-save",{id:item.id,title:item.title,body:item.body,teacherName:item.teacher_name||"",grade:item.grade||"",subject:item.subject||"",mediaPath:item.media_path||"",isPublished:!item.is_published});await refreshList()}catch(err){feedback.textContent=err.message||"تعذر تغيير حالة النشر."}finally{toggle.disabled=false}});
+     const del=adminNode("button","admin-delete","حذف");del.type="button";del.addEventListener("click",async()=>{if(!confirm("هل تريد حذف إعلان المدرس نهائياً؟"))return;del.disabled=true;try{await adminApi("teacher-announcements-delete",{id:item.id});if(editing===item.id)reset();await refreshList()}catch(err){feedback.textContent=err.message||"تعذر حذف الإعلان."}finally{del.disabled=false}});
+     actions.append(edit,toggle,del);card.append(actions);list.append(card);
+    });
+   }catch(err){list.replaceChildren(adminNode("h4","","إعلانات المدرسين"),adminNode("p","admin-error",err.message||"تعذر تحميل الإعلانات."))}
+  }
+  form.addEventListener("submit",async e=>{
+   e.preventDefault();if(save.disabled)return;
+   if(title.value.trim().length<2||!body.value.trim()){feedback.textContent="اكتب عنوان الإعلان ونصه.";return}
+   const selected=file.files?.[0];if(selected&&publish.value==="true"&&!consent.checked){feedback.textContent="أكد صلاحية المرفق قبل النشر.";return}
+   save.disabled=true;feedback.textContent="جارٍ حفظ إعلان المدرس…";
+   try{
+    let media=existingMedia;
+    if(selected){feedback.textContent="جارٍ رفع الصورة إلى مساحة المدرسة…";media=await uploadAdminImage(selected,"teacher-announcements")}
+    await adminApi("teacher-announcements-save",{id:editing||undefined,title:title.value.trim(),body:body.value.trim(),teacherName:teacher.value.trim(),grade:grade.value,subject:subject.value.trim(),mediaPath:media?.path||"",isPublished:publish.value==="true"});
+    reset();feedback.textContent="تم حفظ إعلان المدرس على قاعدة البيانات.";await refreshList();
+   }catch(err){feedback.textContent=err.message||"تعذر حفظ الإعلان."}
+   finally{save.disabled=false}
+  });
+  form.append(titleLabel,bodyLabel,teacherLabel,gradeLabel,subjectLabel,fileLabel,preview,consentLabel,publishLabel,save,cancel,feedback);
+  root.append(form,list);refreshList();if(!host)content.append(root);return;
  }
 
  if(id==="announcements"){
