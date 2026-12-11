@@ -10,7 +10,7 @@
     functions: {
       adminGateway: "school-admin-gateway",
       publicPortal: "school-public-portal",
-      assistant: "bright-api"
+      assistant: "bright-api",\n      liveService: "school-live-service"
     }
   };
   window.SCHOOL_BACKEND_CONFIG = Object.freeze({ firebase: Object.freeze(firebaseConfig), supabase: Object.freeze(supabase) });
