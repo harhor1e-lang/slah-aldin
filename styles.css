@@ -668,3 +668,14 @@ body{background:#fff!important;color:#17283d!important}
 .credential-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
 .credential-actions button{min-width:0;white-space:normal;line-height:1.5}
 @media(max-width:390px){.credential-actions{grid-template-columns:1fr}}
+
+/* Published timetable images and live broadcast administration */
+.schedule-images-heading{margin:28px 0 12px;color:#19334e;font-size:20px}
+.schedule-image-public-card{margin:14px 0;padding:14px;background:#fff;border:1px solid #e3e6ea;border-radius:18px;box-shadow:0 8px 24px #13243a0b}
+.schedule-image-public-card>b{display:block;margin-bottom:10px;color:#8b1725}
+.schedule-image-public{display:block;width:100%;height:auto;max-height:78vh;object-fit:contain;background:#f7f7f5;border-radius:12px}
+.schedule-image-preview,.schedule-image-admin-thumb{display:block;width:100%;height:auto;max-height:65vh;object-fit:contain;background:#f5f5f2;border:1px solid #dfe3e8;border-radius:12px;margin:10px 0}
+.schedule-image-admin-thumb{max-height:280px}
+.live-broadcast-toggle{display:flex;align-items:center;gap:12px}
+.live-broadcast-toggle input{width:20px;height:20px;accent-color:#176b50}
+.broadcast-refresh{margin:12px 0}
