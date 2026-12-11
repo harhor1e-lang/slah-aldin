@@ -701,3 +701,19 @@ body{background:#fff!important;color:#17283d!important}
 
 @import url("https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;500&display=swap");
 .school-history-card{position:relative;overflow:hidden;padding:26px clamp(18px,4vw,42px);border:1px solid #d8b45a80;border-radius:22px;background:linear-gradient(145deg,#fffdf5 0%,#f8f2e4 52%,#fffaf0 100%);box-shadow:0 16px 42px #1a334414;color:#40372d}.school-history-ornament{text-align:center;color:#a27a35;font-size:38px;margin:0 auto 12px}.school-history-copy{font-family:"Aref Ruqaa Ink","Amiri",serif;font-size:clamp(19px,2.8vw,25px);font-weight:400;line-height:2.05;letter-spacing:.01em}.school-history-copy p{margin:0;padding:7px 0;border-bottom:1px solid #9b7d4b18}.school-history-copy p:last-child{border-bottom:0}
+
+/* Ten interactive school surprises */
+.surprise-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.surprise-card{position:relative;overflow:hidden;min-width:0;padding:20px;border:1px solid #d8b45a38;border-radius:20px;background:linear-gradient(145deg,#112a45,#0b1c31 75%);box-shadow:0 14px 34px #0002;animation:surpriseEnter .65s both;animation-delay:calc(var(--surprise-index)*55ms)}
+.surprise-card:after{content:"";position:absolute;inset:auto -25% -65% 30%;height:120px;background:radial-gradient(ellipse,#d8b45a20,transparent 68%);pointer-events:none}
+.surprise-number{position:absolute;top:13px;left:16px;color:#d8b45a75;font-size:12px;letter-spacing:.12em}
+.surprise-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#d8b45a18;border:1px solid #d8b45a45;color:#e9cf8c;font-size:25px;margin-bottom:14px}
+.surprise-card h3{margin:0 0 7px;color:#f5e6bc;font-size:17px}
+.surprise-card>p{margin:0 0 14px;color:#c0cbd8;font-size:13px;line-height:1.9}
+.surprise-reveal{position:relative;z-index:1;border:1px solid #d8b45a70;background:#d8b45a12;color:#f2d991;border-radius:30px;padding:8px 14px;font-size:12px}
+.surprise-detail{position:relative;z-index:1;margin:14px 0 0!important;padding:12px;border-radius:12px;background:#ffffff0b;border-right:2px solid #d8b45a;color:#fff!important;animation:surpriseEnter .35s both}
+.surprise-card.is-open{border-color:#d8b45a;box-shadow:0 16px 42px #d8b45a20}
+.surprise-card.gold-seal .surprise-icon{background:#d8b45a;color:#10233b;box-shadow:0 0 30px #d8b45a65}
+@keyframes surpriseEnter{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:560px){.surprise-grid{grid-template-columns:1fr;gap:11px}.surprise-card{padding:17px}.surprise-card h3{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.surprise-card,.surprise-detail{animation:none}}
