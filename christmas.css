@@ -56,5 +56,5 @@ body.santa-infinity{
 @keyframes siTwinkle{from{opacity:.2;transform:scale(.65)}to{opacity:1;transform:scale(1.5)}}
 50%{filter:brightness(1.18);transform:translateX(-50%) translateY(-7px)}}
 @keyframes siBulbs{from{filter:drop-shadow(0 0 4px #fff2a5);opacity:.68}to{filter:drop-shadow(0 0 13px #fff2a5);opacity:1}}
-@media(max-width:600px){.si-welcome{top:145px;font-size:clamp(25px,8vw,42px)}.si-lights{height:30px}}
+@media(max-width:600px){.si-lights{height:30px}}
 @media(prefers-reduced-motion:reduce){.si-flake,.si-spark,.si-lights,.santa-infinity-atmosphere:before{animation:none!important}}
