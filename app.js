@@ -312,21 +312,47 @@ async function renderSchoolCalendar(){
 async function renderSchoolSchedule(){
  const shell=adminNode("section","published-collection");shell.append(adminNode("h3","","جدول الدروس"));
  const controls=adminNode("div","admin-record-actions"),grade=document.createElement("select"),section=document.createElement("select");
- [["","اختر الصف"],["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});
+ [["","كل الصفوف"],["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});
  [["","كل الشعب"],["أ","أ"],["ب","ب"],["ج","ج"],["د","د"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;section.append(o)});
- controls.append(grade,section);const list=adminNode("div","admin-records");list.append(adminNode("p","admin-empty-state","جارٍ تحميل الجدول…"));shell.append(controls,list);content.append(shell);
- let rows=[],scheduleImages=[];try{const result=await schoolPortalPublicApi("class-schedule-public");rows=result.schedules||[]}catch(err){console.warn("[Text schedule]",err);rows=[]}
- try{const media=await schoolLiveApi("schedule-images-public");scheduleImages=media.images||[]}catch(err){console.warn("[Schedule images]",err);}
- function draw(){list.replaceChildren();const filtered=rows.filter(x=>(!grade.value||x.grade===grade.value)&&(!section.value||x.section===section.value));
-  if(!filtered.length){list.append(adminNode("p","memories-gallery-empty","لا توجد حصص نصية منشورة لهذا الاختيار؛ يمكنك مشاهدة صورة الجدول أدناه إن كانت متاحة."))}
-  const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
-  const grouped=new Map();filtered.forEach(x=>{const k=x.grade+"|"+x.section+"|"+x.weekday;if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(x)});
-  grouped.forEach((items,k)=>{const [g,sec,day]=k.split("|");const card=adminNode("article","published-item");card.append(adminNode("b","",g+" · الشعبة "+sec+" · "+(days[Number(day)]||"")));
-   items.forEach(x=>{const row=adminNode("p","",x.period_no+". "+x.subject+(x.teacher?" · "+x.teacher:"")+(x.room?" · "+x.room:""));if(x.starts_at)row.textContent+=" · "+String(x.starts_at).slice(0,5);card.append(row)});list.append(card)});
-  const imageItems=scheduleImages.filter(x=>!grade.value||x.grade===grade.value);
-  if(imageItems.length){list.append(adminNode("h3","schedule-images-heading","صور الجداول الصفية"));imageItems.forEach(item=>{const card=adminNode("article","schedule-image-public-card");card.append(adminNode("b","",item.grade+" · "+(item.title||"جدول الحصص")));const img=adminNode("img","schedule-image-public");img.src=item.media_url;img.alt=item.grade+" · "+(item.title||"جدول الحصص")+" لجميع الشعب";img.loading="lazy";card.append(img);list.append(card)})}
+ controls.append(grade,section);
+ const refresh=adminNode("button","channel-refresh","تحديث الجداول ↻");refresh.type="button";controls.append(refresh);
+ const list=adminNode("div","admin-records");list.append(adminNode("p","admin-empty-state","جارٍ تحميل الجداول المنشورة…"));shell.append(controls,list);content.append(shell);
+ let rows=[],scheduleImages=[];
+ async function loadData(){
+  refresh.disabled=true;refresh.textContent="جارٍ التحديث…";
+  try{const result=await schoolPortalPublicApi("class-schedule-public");rows=result.schedules||[]}catch(err){console.warn("[Text schedule]",err);rows=[]}
+  try{const media=await schoolLiveApi("schedule-images-public");scheduleImages=media.images||[]}catch(err){console.warn("[Schedule images]",err);scheduleImages=[]}
+  refresh.disabled=false;refresh.textContent="تحديث الجداول ↻";draw();
  }
- grade.addEventListener("change",draw);section.addEventListener("change",draw);draw();
+ function draw(){
+  list.replaceChildren();
+  const filtered=rows.filter(x=>(!grade.value||x.grade===grade.value)&&(!section.value||x.section===section.value));
+  if(filtered.length){
+   const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"],grouped=new Map();
+   filtered.forEach(x=>{const k=x.grade+"|"+x.section+"|"+x.weekday;if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(x)});
+   grouped.forEach((items,k)=>{const [g,sec,day]=k.split("|"),card=adminNode("article","published-item");card.append(adminNode("b","",g+" · الشعبة "+sec+" · "+(days[Number(day)]||"")));
+    items.forEach(x=>{const row=adminNode("p","",x.period_no+". "+x.subject+(x.teacher?" · "+x.teacher:"")+(x.room?" · "+x.room:""));if(x.starts_at)row.textContent+=" · "+String(x.starts_at).slice(0,5);card.append(row)});list.append(card)});
+  }
+  const imageItems=scheduleImages.filter(x=>!grade.value||x.grade===grade.value);
+  if(imageItems.length){
+   list.append(adminNode("h3","schedule-images-heading","صور الجداول الصفية المنشورة"));
+   imageItems.forEach(item=>{
+    const card=adminNode("article","schedule-image-public-card");
+    card.append(adminNode("b","",item.grade+" · "+(item.title||"جدول الحصص")+" · جميع الشعب"));
+    const img=adminNode("img","schedule-image-public");img.alt=item.grade+" · "+(item.title||"جدول الحصص")+" لجميع الشعب";img.loading="eager";img.decoding="async";
+    img.addEventListener("error",()=>{img.hidden=true;card.append(adminNode("p","admin-error","تعذر تحميل ملف الصورة. أعد تحديث الجداول أو تواصل مع الإدارة."))},{once:true});
+    img.addEventListener("load",()=>{img.hidden=false},{once:true});
+    img.src=item.media_url;
+    const open=adminNode("a","contact-link","فتح صورة الجدول بالحجم الكامل ↗");open.href=item.media_url;open.target="_blank";open.rel="noopener noreferrer";
+    card.append(img,open);list.append(card);
+   });
+  }
+  if(!filtered.length&&!imageItems.length)list.append(adminNode("p","memories-gallery-empty","لا توجد جداول منشورة لهذا الاختيار حالياً."));
+  else if(!filtered.length&&imageItems.length)list.append(adminNode("p","memories-gallery-empty","تظهر صور الجداول أعلاه، وهي تشمل جميع شعب الصف."));
+ }
+ grade.addEventListener("change",draw);section.addEventListener("change",draw);
+ refresh.addEventListener("click",loadData);
+ loadData();
 }
 async function renderCloudAdminCollection(id,root){
  const cfg={
