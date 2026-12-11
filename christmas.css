@@ -64,3 +64,9 @@ body.christmas-season{
  .christmas-lights i,.snowflake,.winter-book-scene,.reindeer-front,.reindeer-back,.sleigh,.book-page-left,.book-page-right,.book-page-lines{animation:none!important}
  .christmas-season .section-tile,.christmas-season .app-launch .launcher-button{transition:none!important}
 }
+
+/* Keep the Christmas book inside the opening hero only; it scrolls away with the intro. */
+.map-stage{position:relative}
+.map-stage>.winter-book-scene{position:absolute;top:auto;left:1%;right:auto;bottom:-20px;width:112px;height:96px;z-index:3;pointer-events:none}
+@media(max-width:800px){.map-stage>.winter-book-scene{left:0;bottom:-14px;width:104px;height:90px}}
+@media(max-width:480px){.map-stage>.winter-book-scene{left:0;bottom:-10px;width:92px;height:80px}}
