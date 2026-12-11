@@ -276,7 +276,7 @@ const adminModules=[
  {id:"schedules",title:"جدول الحصص",desc:"إدارة جدول الحصص حسب الصف والشعبة",icon:"▦"},
  {id:"archive",title:"الأرشيف",desc:"إدارة عناصر الأرشيف",icon:"▧"},
  {id:"studentVisits",title:"سجل دخول الطلاب",desc:"متابعة زيارات الهويات الطلابية المسجلة",icon:"◷"},
- {id:"attendance",title:"سجل الحضور والغياب",desc:"تسجيل حضور وغياب وتأخر الطلبة",icon:"◷"},
+
  {id:"reports",title:"التقارير والأدوات",desc:"ملخص نشاط الإدارة",icon:"▤"},
  {id:"memories",title:"الصور التذكارية",desc:"إضافة صور المناسبات واعتمادها للمعرض",icon:"▧"},{id:"system",title:"تغيير رمز الإدارة",desc:"تحديث رمز الدخول من داخل اللوحة",icon:"⚙"}
 ];
@@ -493,29 +493,6 @@ function renderAdminModule(id,host){
  }
 
 
- if(id==="attendance"){
-  const form=adminNode("form","admin-editor-form"),fields={};
-  function field(key,label,type="text"){const wrap=adminNode("label","admin-field-label",label),el=document.createElement("input");el.type=type;el.required=true;wrap.append(el);form.append(wrap);fields[key]=el;return el}
-  field("studentRef","اسم الطالب");const gradeWrap=adminNode("label","admin-field-label","الصف"),grade=document.createElement("select");[["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});gradeWrap.append(grade);form.append(gradeWrap);fields.grade=grade;
-  const sectionWrap=adminNode("label","admin-field-label","الشعبة"),section=document.createElement("select");["أ","ب","ج","د"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;section.append(o)});sectionWrap.append(section);form.append(sectionWrap);fields.section=section;
-  field("attendanceDate","التاريخ","date");fields.attendanceDate.value=new Date().toISOString().slice(0,10);
-  const statusWrap=adminNode("label","admin-field-label","الحالة"),status=document.createElement("select");[["present","حاضر"],["absent","غائب"],["late","متأخر"],["excused","غياب بعذر"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;status.append(o)});statusWrap.append(status);form.append(statusWrap);fields.status=status;
-  const noteWrap=adminNode("label","admin-field-label","ملاحظة (اختياري)"),note=document.createElement("textarea");note.rows=2;note.maxLength=500;noteWrap.append(note);form.append(noteWrap);fields.note=note;
-  const feedback=adminNode("p","admin-feedback");const save=adminNode("button","admin-action-primary","حفظ سجل الحضور");save.type="submit";form.append(save,feedback);
-  const list=adminNode("div","admin-records");
-  let editing=null;
-  function reset(){editing=null;form.reset();fields.attendanceDate.value=new Date().toISOString().slice(0,10);save.textContent="حفظ سجل الحضور";feedback.textContent=""}
-  async function load(){list.replaceChildren(adminNode("p","admin-empty-state","جارٍ تحميل سجلات الحضور…"));try{const result=await adminApi("attendance-admin-list"),records=result.records||[];list.replaceChildren(adminNode("h4","","السجلات ("+records.length+")"));if(!records.length)list.append(adminNode("p","admin-empty-state","لا توجد سجلات حضور بعد."));
-   const labels={present:"حاضر",absent:"غائب",late:"متأخر",excused:"غياب بعذر"};
-   records.forEach(item=>{const card=adminNode("article","admin-record");card.append(adminNode("b","",item.student_ref),adminNode("small","",item.grade+" · الشعبة "+item.section+" · "+item.attendance_date),adminNode("p","",labels[item.status]||item.status));if(item.note)card.append(adminNode("p","",item.note));
-    const actions=adminNode("div","admin-record-actions"),edit=adminNode("button","admin-action-secondary","تعديل"),del=adminNode("button","admin-delete","حذف");edit.type=del.type="button";
-    edit.addEventListener("click",()=>{editing=item.id;Object.keys(fields).forEach(k=>fields[k].value=item[({studentRef:"student_ref",attendanceDate:"attendance_date"}[k]||k)]||"");fields.note.value=item.note||"";save.textContent="حفظ التعديل";feedback.textContent="تعديل السجل المحدد.";form.scrollIntoView({behavior:"smooth",block:"start"})});
-    del.addEventListener("click",async()=>{if(!confirm("هل تريد حذف سجل الحضور هذا؟"))return;del.disabled=true;try{await adminApi("attendance-delete",{id:item.id});await load()}catch(e){feedback.textContent=e.message||"تعذر حذف السجل."}finally{del.disabled=false}});
-    actions.append(edit,del);card.append(actions);list.append(card)});
-  }catch(e){list.replaceChildren(adminNode("p","admin-error",e.message||"تعذر تحميل السجلات."))}}
-  form.addEventListener("submit",async e=>{e.preventDefault();save.disabled=true;feedback.textContent="جارٍ الحفظ…";try{await adminApi("attendance-save",{id:editing||undefined,studentRef:fields.studentRef.value.trim(),grade:fields.grade.value,section:fields.section.value,attendanceDate:fields.attendanceDate.value,status:fields.status.value,note:fields.note.value.trim()});reset();feedback.textContent="تم حفظ سجل الحضور على الخادم.";await load()}catch(err){feedback.textContent=err.message||"تعذر الحفظ."}finally{save.disabled=false}});
-  const intro=adminNode("p","admin-dashboard-intro","سجل إداري خاص بالحضور والغياب والتأخر. لا تظهر هذه البيانات للطلاب.");root.append(intro,form,list);load();if(!host)content.append(root);return;
- }
 
 
  if(id==="schoolGuidance"||id==="guidance"){
