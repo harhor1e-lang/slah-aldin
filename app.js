@@ -285,7 +285,12 @@ function adminWrite(id,items){localStorage.setItem(ADMIN_STORE_PREFIX+id,JSON.st
 async function renderPublishedCollection(id){
  const cfg={teachers:["إعلانات المدرسين","لا توجد إعلانات منشورة حالياً."],announcements:["التبليغات والإعلانات","لا توجد إعلانات منشورة حالياً."],resources:["الموارد الدراسية","لا توجد موارد منشورة حالياً."],schedules:["الجداول والموارد الصفية","لا توجد جداول منشورة حالياً."],archive:["أرشيف المدرسة","لا توجد مواد مؤرشفة منشورة حالياً."]},c=cfg[id]||["منشورات المدرسة","لا توجد منشورات حالياً."];
  const shell=adminNode("section","published-collection");shell.append(adminNode("h3","",c[0]));
- let items=adminRead(id).filter(x=>x.status==="published").sort((x,y)=>y.updatedAt-x.updatedAt);
+ let items=adminRead(id).filter(x=>x.status==="published");
+ if(id==="announcements"){
+  try{const result=await schoolPortalPublicApi("announcements-public");const cloud=(result.announcements||[]).map(x=>({...x,updatedAt:x.updated_at||x.created_at,body:x.body}));items=[...cloud,...items];}
+  catch(error){console.warn("[School announcements] Supabase feed unavailable:",error);}
+ }
+ items.sort((x,y)=>new Date(y.updatedAt||y.updated_at||y.created_at||0)-new Date(x.updatedAt||x.updated_at||x.created_at||0));
  const db=window.schoolBackend&&window.schoolBackend.database;
  if(db&&id==="resources"){try{const snap=await db.ref("digitalLibrary").orderByChild("published").equalTo(true).limitToLast(100).once("value");snap.forEach(child=>{const x=child.val()||{};if(x.published===true)items.push({id:child.key,title:x.title||"مورد دراسي",body:[x.stage,x.subject].filter(Boolean).join(" · "),url:x.url||"",updatedAt:x.createdAt||0});});}catch(error){console.info("[School collections] Legacy digitalLibrary unavailable:",error);}}
  // Legacy teacher advertisements disabled: do not import old-site photos.
@@ -455,6 +460,54 @@ function renderAdminModule(id,host){
    }catch(err){feedback.textContent=err.message||"تعذر حفظ المنشور."}finally{save.disabled=false}
   });
   root.append(form,list);refreshList();if(!host)content.append(root);return
+ }
+
+ if(id==="announcements"){
+  let editing=null;
+  const form=adminNode("form","admin-editor-form announcements-admin-form");
+  const tl=adminNode("label","admin-field-label","عنوان الإعلان"),title=document.createElement("input");title.required=true;title.maxLength=160;title.placeholder="اكتب عنوان الإعلان";tl.append(title);
+  const bl=adminNode("label","admin-field-label","نص الإعلان"),body=document.createElement("textarea");body.required=true;body.rows=5;body.maxLength=5000;body.placeholder="اكتب تفاصيل الإعلان";bl.append(body);
+  const typeLabel=adminNode("label","admin-field-label","نوع الإعلان"),type=document.createElement("select");
+  [["notice","إعلان عام"],["urgent","تنبيه عاجل"],["event","فعالية"],["academic","إعلان دراسي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;type.append(o)});typeLabel.append(type);
+  const audienceLabel=adminNode("label","admin-field-label","الفئة المستهدفة"),audience=document.createElement("select");
+  [["all","جميع الطلبة"],["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"],["staff","الهيئة التدريسية"],["parents","أولياء الأمور"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;audience.append(o)});audienceLabel.append(audience);
+  const startsLabel=adminNode("label","admin-field-label","موعد بدء العرض (اختياري)"),starts=document.createElement("input");starts.type="datetime-local";startsLabel.append(starts);
+  const endsLabel=adminNode("label","admin-field-label","موعد انتهاء العرض (اختياري)"),ends=document.createElement("input");ends.type="datetime-local";endsLabel.append(ends);
+  const activeLabel=adminNode("label","admin-field-label","حالة الإعلان"),active=document.createElement("select");
+  [["true","مفعّل"],["false","متوقف"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;active.append(o)});activeLabel.append(active);
+  const publishLabel=adminNode("label","admin-field-label","النشر"),publish=document.createElement("select");
+  [["true","نشر للطلاب"],["false","حفظ كمسودة"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;publish.append(o)});publishLabel.append(publish);
+  const feedback=adminNode("p","admin-feedback");feedback.setAttribute("aria-live","polite");
+  const save=adminNode("button","admin-action-primary","حفظ الإعلان");save.type="submit";
+  const cancel=adminNode("button","admin-action-secondary","إلغاء التعديل");cancel.type="button";cancel.hidden=true;
+  const list=adminNode("div","admin-records");
+  function dateInput(value){if(!value)return "";const d=new Date(value);if(Number.isNaN(d.getTime()))return "";return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16)}
+  function reset(){editing=null;form.reset();starts.value="";ends.value="";save.textContent="حفظ الإعلان";cancel.hidden=true;feedback.textContent=""}
+  cancel.addEventListener("click",reset);
+  async function refreshList(){
+   list.replaceChildren(adminNode("h4","","الإعلانات المحفوظة"),adminNode("p","admin-empty-state","جارٍ تحميل الإعلانات…"));
+   try{
+    const result=await adminApi("announcements-admin-list"),items=result.announcements||[];list.replaceChildren(adminNode("h4","","الإعلانات المحفوظة"));
+    if(!items.length){list.append(adminNode("p","admin-empty-state","لا توجد إعلانات محفوظة بعد."));return}
+    items.forEach(item=>{
+     const card=adminNode("article","admin-record");
+     card.append(adminNode("b","",item.title),adminNode("p","",item.body||""),adminNode("small","",({notice:"إعلان عام",urgent:"تنبيه عاجل",event:"فعالية",academic:"إعلان دراسي"})[item.announcement_type]||"إعلان")+" · "+(item.is_published?"منشور":"مسودة")+" · "+(item.is_active?"مفعّل":"متوقف"));
+     if(item.audience)card.append(adminNode("small","", "الفئة: "+item.audience));
+     const actions=adminNode("div","admin-record-actions");
+     const edit=adminNode("button","admin-action-secondary","تعديل");edit.type="button";edit.addEventListener("click",()=>{editing=item.id;title.value=item.title||"";body.value=item.body||"";type.value=item.announcement_type||"notice";audience.value=item.audience||"all";starts.value=dateInput(item.starts_at);ends.value=dateInput(item.ends_at);active.value=String(item.is_active!==false);publish.value=String(!!item.is_published);save.textContent="حفظ التعديلات";cancel.hidden=false;feedback.textContent="تعديل الإعلان المحدد.";form.scrollIntoView({behavior:"smooth",block:"start"})});
+     const toggle=adminNode("button","admin-action-secondary",item.is_published?"إلغاء النشر":"نشر");toggle.type="button";toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await adminApi("announcements-save",{id:item.id,title:item.title,body:item.body,announcementType:item.announcement_type,audience:item.audience,isActive:item.is_active,isPublished:!item.is_published,startsAt:item.starts_at,endsAt:item.ends_at});await refreshList()}catch(err){feedback.textContent=err.message||"تعذر تغيير حالة النشر."}finally{toggle.disabled=false}});
+     const del=adminNode("button","admin-delete","حذف");del.type="button";del.addEventListener("click",async()=>{if(!confirm("هل تريد حذف هذا الإعلان نهائياً؟"))return;del.disabled=true;try{await adminApi("announcements-delete",{id:item.id});if(editing===item.id)reset();await refreshList()}catch(err){feedback.textContent=err.message||"تعذر حذف الإعلان."}finally{del.disabled=false}});
+     actions.append(edit,toggle,del);card.append(actions);list.append(card);
+    });
+   }catch(err){list.replaceChildren(adminNode("h4","","الإعلانات المحفوظة"),adminNode("p","admin-error",err.message||"تعذر تحميل الإعلانات."))}
+  }
+  form.addEventListener("submit",async e=>{e.preventDefault();if(save.disabled)return;if(title.value.trim().length<2||!body.value.trim()){feedback.textContent="اكتب عنوان الإعلان ونصه.";return}
+   save.disabled=true;feedback.textContent="جارٍ حفظ الإعلان…";
+   try{await adminApi("announcements-save",{id:editing||undefined,title:title.value.trim(),body:body.value.trim(),announcementType:type.value,audience:audience.value,isActive:active.value==="true",isPublished:publish.value==="true",startsAt:starts.value?new Date(starts.value).toISOString():null,endsAt:ends.value?new Date(ends.value).toISOString():null});reset();feedback.textContent="تم حفظ الإعلان على قاعدة البيانات.";await refreshList()}
+   catch(err){feedback.textContent=err.message||"تعذر حفظ الإعلان."}finally{save.disabled=false}
+  });
+  form.append(tl,bl,typeLabel,audienceLabel,startsLabel,endsLabel,activeLabel,publishLabel,save,cancel,feedback);
+  root.append(form,list);refreshList();if(!host)content.append(root);return;
  }
 
  if(id==="system"){
