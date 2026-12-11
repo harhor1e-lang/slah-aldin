@@ -291,7 +291,7 @@ async function renderSchoolCalendar(){
   const labels={exam:"امتحان",holiday:"عطلة",event:"فعالية",meeting:"اجتماع",other:"موعد"};
   events.forEach(item=>{const card=adminNode("article","published-item");card.append(adminNode("b","",item.title),adminNode("small","",labels[item.event_type]||"موعد"));
    if(item.description)card.append(adminNode("p","",item.description));
-   const d=new Date(item.starts_at);if(!Number.isNaN(d.getTime()))card.append(adminNode("time","",new Intl.DateTimeFormat("ar-IQ",{dateStyle:"full",timeStyle:item.all_day?"":"short"}).format(d)));
+   const d=new Date(item.starts_at);if(!Number.isNaN(d.getTime()))card.append(adminNode("time","",new Intl.DateTimeFormat("ar-IQ",item.all_day?{dateStyle:"full"}:{dateStyle:"full",timeStyle:"short"}).format(d)));
    list.append(card)});
  }catch(err){list.replaceChildren(adminNode("p","admin-error",err.message||"تعذر تحميل التقويم."))}
 }
