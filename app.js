@@ -284,7 +284,7 @@ const adminModules=[
  {id:"messages",title:"مراسلات الإدارة",desc:"صندوق المراسلات السري المتصل",icon:"✉"},
  {id:"resources",title:"الموارد الدراسية",desc:"كتب وملازم وأسئلة ومختبرات",icon:"▥"},
  {id:"schedules",title:"جدول الحصص",desc:"إدارة الحصص النصية حسب الصف والشعبة",icon:"▦"},
- {id:"scheduleImages",title:"صور الجداول الصفية",desc:"رفع صور الجداول من الهاتف ونشرها حسب الصف والشعبة",icon:"▧"},
+ {id:"scheduleImages",title:"صور الجداول الصفية",desc:"رفع صورة جدول كل شعب الصف من الهاتف ونشرها",icon:"▧"},
  {id:"liveBroadcast",title:"البث المباشر",desc:"نشر رسالة عاجلة وإيقافها أو حذفها",icon:"◉"},
  {id:"calendar",title:"التقويم والفعاليات",desc:"إضافة مواعيد الامتحانات والعطل والفعاليات",icon:"◷"},
  {id:"archive",title:"الأرشيف",desc:"إدارة عناصر الأرشيف",icon:"▧"},
@@ -315,7 +315,7 @@ async function renderSchoolSchedule(){
  [["","اختر الصف"],["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});
  [["","كل الشعب"],["أ","أ"],["ب","ب"],["ج","ج"],["د","د"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;section.append(o)});
  controls.append(grade,section);const list=adminNode("div","admin-records");list.append(adminNode("p","admin-empty-state","جارٍ تحميل الجدول…"));shell.append(controls,list);content.append(shell);
- let rows=[],scheduleImages=[];try{const result=await schoolPortalPublicApi("class-schedule-public");rows=result.schedules||[]}catch(err){list.replaceChildren(adminNode("p","admin-error",err.message||"تعذر تحميل الجدول."));return}
+ let rows=[],scheduleImages=[];try{const result=await schoolPortalPublicApi("class-schedule-public");rows=result.schedules||[]}catch(err){console.warn("[Text schedule]",err);rows=[]}
  try{const media=await schoolLiveApi("schedule-images-public");scheduleImages=media.images||[]}catch(err){console.warn("[Schedule images]",err);}
  function draw(){list.replaceChildren();const filtered=rows.filter(x=>(!grade.value||x.grade===grade.value)&&(!section.value||x.section===section.value));
   if(!filtered.length){list.append(adminNode("p","memories-gallery-empty","لا توجد حصص نصية منشورة لهذا الاختيار؛ يمكنك مشاهدة صورة الجدول أدناه إن كانت متاحة."))}
@@ -323,6 +323,8 @@ async function renderSchoolSchedule(){
   const grouped=new Map();filtered.forEach(x=>{const k=x.grade+"|"+x.section+"|"+x.weekday;if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(x)});
   grouped.forEach((items,k)=>{const [g,sec,day]=k.split("|");const card=adminNode("article","published-item");card.append(adminNode("b","",g+" · الشعبة "+sec+" · "+(days[Number(day)]||"")));
    items.forEach(x=>{const row=adminNode("p","",x.period_no+". "+x.subject+(x.teacher?" · "+x.teacher:"")+(x.room?" · "+x.room:""));if(x.starts_at)row.textContent+=" · "+String(x.starts_at).slice(0,5);card.append(row)});list.append(card)});
+  const imageItems=scheduleImages.filter(x=>!grade.value||x.grade===grade.value);
+  if(imageItems.length){list.append(adminNode("h3","schedule-images-heading","صور الجداول الصفية"));imageItems.forEach(item=>{const card=adminNode("article","schedule-image-public-card");card.append(adminNode("b","",item.grade+" · "+(item.title||"جدول الحصص")));const img=adminNode("img","schedule-image-public");img.src=item.media_url;img.alt=item.grade+" · "+(item.title||"جدول الحصص")+" لجميع الشعب";img.loading="lazy";card.append(img);list.append(card)})}
  }
  grade.addEventListener("change",draw);section.addEventListener("change",draw);draw();
 }
@@ -786,7 +788,6 @@ function renderAdminModule(id,host){
   const fields={};
   function field(key,label,type="text"){const wrap=adminNode("label","admin-field-label",label),el=document.createElement(type==="file"?"input":"input");el.type=type;wrap.append(el);form.append(wrap);fields[key]=el;return el}
   const gradeWrap=adminNode("label","admin-field-label","الصف"),grade=document.createElement("select");[["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]].forEach(([v,t])=>{const o=document.createElement("option");o.value=v;o.textContent=t;grade.append(o)});gradeWrap.append(grade);form.append(gradeWrap);
-  const secWrap=adminNode("label","admin-field-label","الشعبة"),section=document.createElement("select");["أ","ب","ج","د"].forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;section.append(o)});secWrap.append(section);form.append(secWrap);
   const title=field("title","عنوان الصورة");title.placeholder="جدول الحصص";
   const fileLabel=adminNode("label","admin-field-label","رفع صورة الجدول من الهاتف"),file=document.createElement("input");file.type="file";file.accept="image/jpeg,image/png,image/webp";fileLabel.append(file);form.append(fileLabel);
   const preview=adminNode("img","schedule-image-preview");preview.hidden=true;form.append(preview);
@@ -800,14 +801,14 @@ function renderAdminModule(id,host){
   cancel.addEventListener("click",reset);
   const list=adminNode("div","admin-records");
   async function refresh(){list.replaceChildren(adminNode("p","admin-empty-state","جارٍ تحميل صور الجداول…"));try{const result=await schoolLiveApi("schedule-images-admin-list");const items=result.images||[];list.replaceChildren(adminNode("h4","","صور الجداول المحفوظة ("+items.length+")"));if(!items.length)list.append(adminNode("p","admin-empty-state","لم تُرفع صور جداول بعد."));
-   items.forEach(item=>{const card=adminNode("article","admin-record");card.append(adminNode("b","",item.grade+" · الشعبة "+item.section),adminNode("small","",item.is_published?"منشورة للطلاب":"مسودة"));const img=adminNode("img","schedule-image-admin-thumb");img.src=item.media_url;img.alt=item.title||"جدول الحصص";card.append(img);const actions=adminNode("div","admin-record-actions");
-    const edit=adminNode("button","admin-action-secondary","تعديل");edit.type="button";edit.addEventListener("click",()=>{editing=item.id;existingPath=item.media_path;grade.value=item.grade;section.value=item.section;title.value=item.title||"";publish.value=String(!!item.is_published);preview.src=item.media_url;preview.hidden=false;save.textContent="حفظ التعديلات";cancel.hidden=false;form.scrollIntoView({behavior:"smooth",block:"start"})});
-    const toggle=adminNode("button","admin-action-secondary",item.is_published?"إخفاء":"نشر");toggle.type="button";toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await schoolLiveApi("schedule-image-save",{id:item.id,grade:item.grade,section:item.section,title:item.title,mediaPath:item.media_path,isPublished:!item.is_published});await refresh()}catch(e){feedback.textContent=e.message||"تعذر تغيير النشر."}finally{toggle.disabled=false}});
+   items.forEach(item=>{const card=adminNode("article","admin-record");card.append(adminNode("b","",item.grade+" · جميع الشعب"),adminNode("small","",item.is_published?"منشورة للطلاب":"مسودة"));const img=adminNode("img","schedule-image-admin-thumb");img.src=item.media_url;img.alt=item.title||"جدول الحصص";card.append(img);const actions=adminNode("div","admin-record-actions");
+    const edit=adminNode("button","admin-action-secondary","تعديل");edit.type="button";edit.addEventListener("click",()=>{editing=item.id;existingPath=item.media_path;grade.value=item.grade;title.value=item.title||"";publish.value=String(!!item.is_published);preview.src=item.media_url;preview.hidden=false;save.textContent="حفظ التعديلات";cancel.hidden=false;form.scrollIntoView({behavior:"smooth",block:"start"})});
+    const toggle=adminNode("button","admin-action-secondary",item.is_published?"إخفاء":"نشر");toggle.type="button";toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await schoolLiveApi("schedule-image-save",{id:item.id,grade:item.grade,title:item.title,mediaPath:item.media_path,isPublished:!item.is_published});await refresh()}catch(e){feedback.textContent=e.message||"تعذر تغيير النشر."}finally{toggle.disabled=false}});
     const del=adminNode("button","admin-delete","حذف");del.type="button";del.addEventListener("click",async()=>{if(!confirm("هل تريد حذف صورة الجدول نهائياً؟"))return;del.disabled=true;try{await schoolLiveApi("schedule-image-delete",{id:item.id});await refresh()}catch(e){feedback.textContent=e.message||"تعذر الحذف."}finally{del.disabled=false}});
     actions.append(edit,toggle,del);card.append(actions);list.append(card);
    });
   }catch(e){list.replaceChildren(adminNode("p","admin-error",e.message||"تعذر تحميل صور الجداول."))}}
-  form.addEventListener("submit",async e=>{e.preventDefault();const f=file.files?.[0];if(!f&&!existingPath){feedback.textContent="اختر صورة الجدول أولاً.";return}save.disabled=true;feedback.textContent="جارٍ رفع الصورة…";try{let mediaPath=existingPath;if(f){const uploaded=await uploadAdminImage(f,"schedule-images");mediaPath=uploaded.path}await schoolLiveApi("schedule-image-save",{id:editing||undefined,grade:grade.value,section:section.value,title:title.value.trim()||"جدول الحصص",mediaPath,isPublished:publish.value==="true"});reset();feedback.textContent="تم حفظ صورة الجدول.";await refresh()}catch(e){feedback.textContent=e.message||"تعذر رفع صورة الجدول."}finally{save.disabled=false}});
+  form.addEventListener("submit",async e=>{e.preventDefault();const f=file.files?.[0];if(!f&&!existingPath){feedback.textContent="اختر صورة الجدول أولاً.";return}save.disabled=true;feedback.textContent="جارٍ رفع الصورة…";try{let mediaPath=existingPath;if(f){const uploaded=await uploadAdminImage(f,"schedule-images");mediaPath=uploaded.path}await schoolLiveApi("schedule-image-save",{id:editing||undefined,grade:grade.value,title:title.value.trim()||"جدول الحصص",mediaPath,isPublished:publish.value==="true"});reset();feedback.textContent="تم حفظ صورة الجدول.";await refresh()}catch(e){feedback.textContent=e.message||"تعذر رفع صورة الجدول."}finally{save.disabled=false}});
   root.append(form,list);refresh();if(!host)content.append(root);return;
  }
 
