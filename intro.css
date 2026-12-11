@@ -1,19 +1,32 @@
-/* Refined school intro: cohesive ivory emblem and restrained burgundy/gold palette. */
-.school-intro{position:fixed;inset:0;z-index:99999;display:none;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#713746 0%,#43212d 42%,#21141c 100%);color:#fff;isolation:isolate}
-.school-intro.is-active{display:grid;animation:intro-screen-in .35s ease both}
-.school-intro:before,.school-intro:after{content:"";position:absolute;width:min(82vw,520px);aspect-ratio:1;border:1px solid #dfc17a24;border-radius:50%;box-shadow:0 0 45px #d8b45a0b,inset 0 0 36px #d8b45a08;animation:intro-orbit 12s linear infinite}
-.school-intro:after{width:min(68vw,430px);animation-direction:reverse;animation-duration:18s;border-color:#dfc17a18;box-shadow:0 0 34px #d8b45a08}
-.school-intro-inner{position:relative;z-index:1;display:grid;justify-items:center;gap:13px;padding:24px;text-align:center;animation:intro-content-in .7s cubic-bezier(.2,.8,.2,1) both}
-.school-intro-logo{box-sizing:border-box;width:clamp(132px,31vw,174px);height:clamp(132px,31vw,174px);padding:13px;object-fit:contain;border:1px solid #d6bd83;border-radius:31px;background:linear-gradient(145deg,#fffdf6 0%,#f4eddd 100%);box-shadow:0 14px 38px #10091055,0 0 0 6px #fffdf60b,inset 0 1px 0 #fff;filter:none;animation:intro-logo-glow 2.6s ease-in-out infinite alternate}
-.school-intro-name{margin:5px 0 0;color:#fffaf0;font-size:clamp(20px,5vw,29px);font-weight:900;letter-spacing:.1px;text-shadow:0 2px 18px #10091055}
-.school-intro-sub{margin:0;color:#e5d1a4;font-size:11px;letter-spacing:1.5px}
-.school-intro-line{width:74px;height:2px;margin-top:5px;border-radius:4px;background:linear-gradient(90deg,transparent,#d9bd7a,transparent);animation:intro-line 1.8s ease-in-out infinite}
-.school-intro-skip{position:absolute;z-index:2;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);padding:9px 18px;border:1px solid #ffffff38;border-radius:30px;background:#ffffff0d;color:#fff;font:inherit;font-size:12px;backdrop-filter:blur(8px)}
-.school-intro.is-leaving{animation:intro-screen-out .55s ease forwards}
-@keyframes intro-screen-in{from{opacity:0}to{opacity:1}}
-@keyframes intro-content-in{from{opacity:0;transform:translateY(14px) scale(.96)}to{opacity:1;transform:none}}
-@keyframes intro-logo-glow{from{box-shadow:0 12px 30px #10091045,0 0 0 5px #fffdf608,inset 0 1px 0 #fff}to{box-shadow:0 16px 42px #10091060,0 0 0 8px #fffdf60d,inset 0 1px 0 #fff}}
-@keyframes intro-orbit{to{transform:rotate(360deg)}}
-@keyframes intro-line{0%,100%{opacity:.4;transform:scaleX(.7)}50%{opacity:1;transform:scaleX(1.1)}}
-@keyframes intro-screen-out{to{opacity:0;visibility:hidden;transform:scale(1.02)}}
-@media(prefers-reduced-motion:reduce){.school-intro:before,.school-intro:after,.school-intro-logo,.school-intro-line{animation:none}}
+/* Premium cinematic intro — isolated from the rest of the school app. */
+.school-intro{position:fixed;inset:0;z-index:99999;display:none;place-items:center;overflow:hidden;isolation:isolate;color:#fffaf0;background:#170f19;--gold:#e5c987;--cream:#fff9e9;--wine:#552637}
+.school-intro.is-active{display:grid;animation:si-enter .8s cubic-bezier(.2,.75,.2,1) both}
+.school-intro:before{content:"";position:absolute;inset:-35%;z-index:-3;background:radial-gradient(ellipse at 50% 48%,#754052 0%,#472333 31%,#261824 61%,#130f18 100%);animation:si-atmosphere 12s ease-in-out infinite alternate}
+.school-intro:after{content:"";position:absolute;inset:0;z-index:-2;opacity:.2;background-image:linear-gradient(#fff1 1px,transparent 1px),linear-gradient(90deg,#fff1 1px,transparent 1px);background-size:54px 54px;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 73%)}
+.school-intro-inner{position:relative;z-index:1;display:grid;justify-items:center;gap:clamp(12px,2.2vh,20px);width:min(90vw,560px);padding:28px 18px;text-align:center;animation:si-arrive 1.1s cubic-bezier(.16,1,.3,1) both}
+.school-intro-logo-wrap{position:relative;display:grid;place-items:center;width:clamp(166px,39vw,218px);aspect-ratio:1;margin:0 auto 3px;perspective:900px}
+.school-intro-logo-wrap:before,.school-intro-logo-wrap:after{content:"";position:absolute;inset:-13px;border:1px solid #e5c98755;border-radius:34%;transform:rotate(45deg);animation:si-frame 16s linear infinite}
+.school-intro-logo-wrap:after{inset:-25px;border-color:#fff3;border-radius:39%;transform:rotate(0);animation:si-frame-reverse 22s linear infinite}
+.school-intro-logo{position:relative;z-index:2;box-sizing:border-box;width:100%;height:100%;padding:15px;object-fit:contain;border:1px solid #d7c69e;border-radius:29%;background:linear-gradient(145deg,#fffef9 0%,#f7f1e4 55%,#e9dfc9 100%);box-shadow:0 24px 65px #09070d88,0 0 0 7px #fff1,0 0 55px #e5c98722,inset 0 2px 0 #fff;animation:si-logo-float 4.5s ease-in-out infinite}
+.school-intro-name{max-width:100%;margin:9px 0 0;color:var(--cream);font-size:clamp(22px,5.8vw,36px);font-weight:950;line-height:1.45;letter-spacing:-.5px;text-shadow:0 4px 28px #09070d99}
+.school-intro-sub{margin:0;color:#ead9b7;font-size:clamp(11px,2.8vw,13px);font-weight:600;letter-spacing:2.4px}
+.school-intro-line{position:relative;width:clamp(110px,28vw,170px);height:2px;margin-top:8px;overflow:hidden;border-radius:8px;background:#fff2}
+.school-intro-line:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,var(--gold),#fff, var(--gold),transparent);transform:translateX(-100%);animation:si-scan 2.1s ease-in-out infinite}
+.school-intro-orbit{position:absolute;z-index:0;width:min(88vw,540px);aspect-ratio:1;border:1px solid #e5c98720;border-radius:50%;box-shadow:0 0 80px #e5c98709,inset 0 0 80px #e5c98708;animation:si-orbit 34s linear infinite}
+.school-intro-orbit:before,.school-intro-orbit:after{content:"";position:absolute;width:7px;height:7px;top:13%;left:18%;border-radius:50%;background:var(--gold);box-shadow:0 0 18px 5px #e5c98766}
+.school-intro-orbit:after{width:4px;height:4px;top:auto;left:auto;right:12%;bottom:22%;background:#fff;box-shadow:0 0 15px 4px #fff7}
+.school-intro-skip{position:absolute;z-index:4;bottom:max(25px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:9px;padding:11px 19px;border:1px solid #ffffff30;border-radius:99px;background:linear-gradient(135deg,#ffffff17,#ffffff08);color:#fffaf0;font:inherit;font-size:12px;font-weight:650;letter-spacing:.2px;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);box-shadow:0 8px 30px #08060d33;transition:background .25s,border-color .25s,transform .25s}
+.school-intro-skip:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px #e5c987}
+.school-intro-skip:active{transform:translateX(-50%) scale(.96);background:#ffffff24;border-color:#e5c98788}
+.school-intro.is-leaving{animation:si-exit .72s cubic-bezier(.7,0,.2,1) forwards;pointer-events:none}
+@keyframes si-enter{from{opacity:0;filter:blur(12px)}to{opacity:1;filter:blur(0)}}
+@keyframes si-arrive{from{opacity:0;transform:translateY(28px) scale(.94);filter:blur(8px)}to{opacity:1;transform:none;filter:blur(0)}}
+@keyframes si-atmosphere{from{transform:scale(1) rotate(0);filter:hue-rotate(-5deg)}to{transform:scale(1.12) rotate(4deg);filter:hue-rotate(7deg)}}
+@keyframes si-frame{to{transform:rotate(405deg)}}
+@keyframes si-frame-reverse{to{transform:rotate(-360deg)}}
+@keyframes si-logo-float{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-7px) rotateX(2deg)}}
+@keyframes si-orbit{to{transform:rotate(360deg)}}
+@keyframes si-scan{0%{transform:translateX(-100%)}65%,100%{transform:translateX(100%)}}
+@keyframes si-exit{to{opacity:0;visibility:hidden;transform:scale(1.035);filter:blur(9px)}}
+@media(max-height:560px){.school-intro-inner{gap:8px;padding:12px}.school-intro-logo-wrap{width:clamp(112px,27vh,150px)}.school-intro-skip{bottom:max(10px,env(safe-area-inset-bottom))}}
+@media(prefers-reduced-motion:reduce){.school-intro,.school-intro:before,.school-intro-logo-wrap:before,.school-intro-logo-wrap:after,.school-intro-logo,.school-intro-orbit,.school-intro-line:after,.school-intro-inner{animation:none!important;transition:none!important}}
