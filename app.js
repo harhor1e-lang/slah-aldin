@@ -403,10 +403,13 @@ function renderPrivateSubmission(kind){
  options.forEach(v=>{const o=document.createElement("option");o.value=v;o.textContent=v;type.append(o)});typeLabel.append(type);
  const nameLabel=adminNode("label","admin-field-label","الاسم الكامل"),name=document.createElement("input");name.maxLength=100;name.required=true;name.autocomplete="name";nameLabel.append(name);
  const phoneLabel=adminNode("label","admin-field-label","رقم للتواصل (اختياري)"),phone=document.createElement("input");phone.maxLength=40;phone.inputMode="tel";phone.autocomplete="tel";phoneLabel.append(phone);
+ const anonymousLabel=adminNode("label","admin-field-label",""),anonymous=document.createElement("input");anonymous.type="checkbox";anonymousLabel.append(anonymous,adminNode("span","","إرسال دون ذكر الاسم أو رقم الهاتف"));
+ anonymous.addEventListener("change",()=>{nameLabel.hidden=anonymous.checked;phoneLabel.hidden=anonymous.checked;name.disabled=anonymous.checked;phone.disabled=anonymous.checked;name.required=!anonymous.checked;if(anonymous.checked){name.value="";phone.value=""}});
  const detailsLabel=adminNode("label","admin-field-label","اكتب التفاصيل"),details=document.createElement("textarea");details.required=true;details.maxLength=3000;details.minLength=10;details.rows=5;detailsLabel.append(details);
- const hint=adminNode("small","admin-file-info","الإرسال يتم إلى خادم المدرسة. رقم المتابعة ورمزها السري مطلوبان لاسترجاع الحالة.");
+ const hint=adminNode("small","admin-file-info",msg?"يمكنك جعل المراسلة مجهولة؛ ستظهر للإدارة دون اسم أو رقم هاتف. احتفظ برقم المتابعة ورمزها السري.":"الإرسال يتم إلى خادم المدرسة. رقم المتابعة ورمزها السري مطلوبان لاسترجاع الحالة.");
  const submit=adminNode("button","admin-action-primary",msg?"إرسال مراسلة":"إرسال الطلب");submit.type="submit";
- form.append(typeLabel,nameLabel,phoneLabel,detailsLabel,submit,hint);
+ if(msg)form.append(typeLabel,anonymousLabel,nameLabel,phoneLabel,detailsLabel,submit,hint);
+ else form.append(typeLabel,nameLabel,phoneLabel,detailsLabel,submit,hint);
  const track=adminNode("form","tracking-form");track.append(adminNode("h4","","متابعة "+(msg?"المراسلة":"الطلب")));
  const code=document.createElement("input");code.placeholder=msg?"رقم المتابعة SC-…":"رقم المتابعة SD-…";code.required=true;code.autocomplete="off";
  const token=document.createElement("input");token.placeholder="رمز المتابعة السري";token.required=true;token.autocomplete="off";
@@ -417,7 +420,7 @@ function renderPrivateSubmission(kind){
   if(!client){hint.textContent="الخدمة غير مهيأة. لم يتم إرسال البيانات.";return}
   const requestTypeMap={"طلب وثيقة":"document","طلب إداري":"enrollment","استفسار":"inquiry","مقترح":"inquiry","أخرى":"other"};
   const correspondenceTypeMap={"استفسار":"inquiry","مقترح":"suggestion","شكوى":"complaint","طلب مساعدة":"support"};
-  const payload=msg?{action:"create-correspondence",senderName:name.value.trim(),contactPhone:phone.value.trim(),correspondenceType:correspondenceTypeMap[type.value]||"inquiry",details:details.value.trim()}:{action:"create-request",applicantName:name.value.trim(),contactPhone:phone.value.trim(),requestType:requestTypeMap[type.value]||"other",details:details.value.trim()};
+  const payload=msg?{action:"create-correspondence",senderName:anonymous.checked?"مجهول":name.value.trim(),contactPhone:anonymous.checked?"":phone.value.trim(),correspondenceType:correspondenceTypeMap[type.value]||"inquiry",details:details.value.trim()}:{action:"create-request",applicantName:name.value.trim(),contactPhone:phone.value.trim(),requestType:requestTypeMap[type.value]||"other",details:details.value.trim()};
   submit.disabled=true;submit.textContent="جارٍ الإرسال…";hint.textContent="يتصل بخادم المدرسة…";
   try{
    const {data,error}=await client.functions.invoke("school-public-portal",{body:payload});
