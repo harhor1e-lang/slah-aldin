@@ -318,7 +318,7 @@ async function renderSchoolSchedule(){
  let rows=[],scheduleImages=[];try{const result=await schoolPortalPublicApi("class-schedule-public");rows=result.schedules||[]}catch(err){list.replaceChildren(adminNode("p","admin-error",err.message||"تعذر تحميل الجدول."));return}
  try{const media=await schoolLiveApi("schedule-images-public");scheduleImages=media.images||[]}catch(err){console.warn("[Schedule images]",err);}
  function draw(){list.replaceChildren();const filtered=rows.filter(x=>(!grade.value||x.grade===grade.value)&&(!section.value||x.section===section.value));
-  if(!filtered.length){list.append(adminNode("p","memories-gallery-empty","لا توجد حصص منشورة لهذا الاختيار بعد."));return}
+  if(!filtered.length){list.append(adminNode("p","memories-gallery-empty","لا توجد حصص نصية منشورة لهذا الاختيار؛ يمكنك مشاهدة صورة الجدول أدناه إن كانت متاحة."))}
   const days=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"];
   const grouped=new Map();filtered.forEach(x=>{const k=x.grade+"|"+x.section+"|"+x.weekday;if(!grouped.has(k))grouped.set(k,[]);grouped.get(k).push(x)});
   grouped.forEach((items,k)=>{const [g,sec,day]=k.split("|");const card=adminNode("article","published-item");card.append(adminNode("b","",g+" · الشعبة "+sec+" · "+(days[Number(day)]||"")));
