@@ -1,6 +1,6 @@
 /* School site update-safe service worker. */
 const CACHE_PREFIX = "salahaldin-shell-";
-const CACHE_NAME = CACHE_PREFIX + "v83";
+const CACHE_NAME = CACHE_PREFIX + "v84";
 const CORE_FILES = [
   "./","./index.html","./styles.css","./christmas.css","./christmas.js",
   "./install-app.js","./app.js","./student-identity.js","./weather.js","./intro.css","./intro.js",
