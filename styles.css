@@ -637,3 +637,10 @@ body{background:#fff!important;color:#17283d!important}
 .topbar [data-open="account"] .profile-icon{font-size:13px;font-weight:900;letter-spacing:-1px}
 .topbar [data-open="account"] .profile-icon.has-student-initials{width:30px;height:30px;border-radius:11px;background:linear-gradient(145deg,#76243e,#b64d68);color:#fff;border:1px solid #d8b45a}
 @media(max-width:620px){.student-home-identity-button{min-height:68px;padding:9px 13px}.student-home-avatar{flex-basis:46px;width:46px;height:46px;border-radius:15px}.student-home-name{font-size:1rem}}
+
+/* Illustrated student portrait: white school shirt and burgundy tie. */
+.student-id-avatar,.student-id-emblem,.student-home-avatar,.profile-icon{overflow:hidden}
+.student-id-avatar svg,.student-id-emblem svg,.student-home-avatar svg,.profile-icon svg{display:block;width:100%;height:100%;object-fit:contain}
+.student-id-avatar{background:#f5f1e8!important;padding:2px}
+.student-id-emblem{background:#f5f1e8!important;padding:3px}
+.student-home-avatar:has(svg),.profile-icon:has(svg){background:#f5f1e8!important;color:transparent!important}
