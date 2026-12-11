@@ -2,11 +2,16 @@
 html.santa-infinity{scroll-behavior:smooth}
 body.santa-infinity{
  --si-ice:#e9f8ff;--si-blue:#155b83;--si-deep:#10334f;--si-red:#b4233b;--si-gold:#d9ad55;--si-mint:#6bbeb3;
- background:
-  radial-gradient(ellipse at 8% 9%,#dff5ffb8 0,transparent 34%),
-  radial-gradient(ellipse at 92% 16%,#fce8eab0 0,transparent 30%),
-  linear-gradient(180deg,#fff 0%,#f7fcff 46%,#fff 100%);
+ background-color:#07182b;
+ background-image:linear-gradient(180deg,#07172b20 0%,#07172b42 100%),url("./assets/christmas/winter-welcome-2027.webp");
+ background-size:cover;
+ background-position:center center;
+ background-repeat:no-repeat;
+ background-attachment:fixed;
  color:#26364d;
+}
+@media(max-width:600px){
+ body.santa-infinity{background-size:auto 100vh;background-position:center top}
 }
 .santa-infinity .topbar{border-bottom-color:#dceaf1;box-shadow:0 6px 26px #174c6810}
 .santa-infinity .brand b{color:#174d70}
@@ -44,17 +49,9 @@ body.santa-infinity{
 .santa-infinity .admin-home-arrow{background:#b4233b12;color:#b4233b}
 
 
-/* Santa Infinity — layered winter atmosphere and animated light garlands. */
+/* Fixed Christmas scene; falling snow is the only animated layer. */
 .santa-infinity-atmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
-.santa-infinity-atmosphere:before{content:"";position:absolute;inset:-20% -10% auto;height:55vh;background:radial-gradient(ellipse at 18% 42%,#65d9ff35,transparent 43%),radial-gradient(ellipse at 78% 32%,#ff477b24,transparent 44%),radial-gradient(ellipse at 50% 5%,#ffcf6b20,transparent 48%);filter:blur(22px);animation:siAurora 14s ease-in-out infinite alternate}
-.si-snow{position:absolute;inset:0;overflow:hidden}.si-flake{position:absolute;top:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 28%,#c8e8f5 72%,#8bbfd5);opacity:var(--o);box-shadow:0 0 8px #b9e6f680;animation:siFall var(--d) linear var(--delay) infinite}
-.si-spark{position:absolute;left:var(--x);top:var(--y);width:3px;height:3px;border-radius:50%;background:#ffe7a1;box-shadow:0 0 12px 3px #ffd66b;animation:siTwinkle 2.4s ease-in-out var(--delay) infinite alternate}
-.si-lights{position:absolute;left:-3%;right:-3%;height:42px;z-index:3;opacity:.9;background:radial-gradient(ellipse at 6% 75%,#fff2ad 0 3px,transparent 5px),radial-gradient(ellipse at 16% 72%,#ff526d 0 4px,transparent 7px),radial-gradient(ellipse at 26% 75%,#54dcff 0 4px,transparent 7px),radial-gradient(ellipse at 36% 72%,#ffdc69 0 4px,transparent 7px),radial-gradient(ellipse at 46% 76%,#7dffb2 0 4px,transparent 7px),radial-gradient(ellipse at 56% 72%,#ff526d 0 4px,transparent 7px),radial-gradient(ellipse at 66% 75%,#54dcff 0 4px,transparent 7px),radial-gradient(ellipse at 76% 72%,#ffdc69 0 4px,transparent 7px),radial-gradient(ellipse at 86% 75%,#7dffb2 0 4px,transparent 7px),radial-gradient(ellipse at 96% 72%,#ff526d 0 4px,transparent 7px);filter:drop-shadow(0 0 7px #fff2a5);animation:siBulbs 2.2s ease-in-out infinite alternate}
-.si-lights:before{content:"";position:absolute;left:0;right:0;top:7px;height:22px;border-top:2px solid #a77a3c;border-radius:50% 50% 0 0;opacity:.8}.si-lights-a{top:0;transform:rotate(1deg)}.si-lights-b{top:auto;bottom:0;transform:rotate(180deg);opacity:.6}
-@keyframes siFall{0%{transform:translate3d(0,-5vh,0);opacity:0}12%{opacity:var(--o)}100%{transform:translate3d(var(--drift),110vh,0);opacity:.12}}
-@keyframes siAurora{from{transform:translate3d(-2%,0,0) scale(1)}to{transform:translate3d(3%,8px,0) scale(1.08)}}
-@keyframes siTwinkle{from{opacity:.2;transform:scale(.65)}to{opacity:1;transform:scale(1.5)}}
-50%{filter:brightness(1.18);transform:translateX(-50%) translateY(-7px)}}
-@keyframes siBulbs{from{filter:drop-shadow(0 0 4px #fff2a5);opacity:.68}to{filter:drop-shadow(0 0 13px #fff2a5);opacity:1}}
-@media(max-width:600px){.si-lights{height:30px}}
-@media(prefers-reduced-motion:reduce){.si-flake,.si-spark,.si-lights,.santa-infinity-atmosphere:before{animation:none!important}}
+.si-snow{position:absolute;inset:0;overflow:hidden}
+.si-flake{position:absolute;top:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 28%,#d8efff 72%,#a9d3e7);opacity:var(--o);box-shadow:0 0 8px #d8efff80;animation:siFall var(--d) linear var(--delay) infinite}
+@keyframes siFall{0%{transform:translate3d(0,-5vh,0);opacity:0}12%{opacity:var(--o)}100%{transform:translate3d(var(--drift),110vh,0);opacity:.16}}
+@media(prefers-reduced-motion:reduce){.si-flake{animation:none!important}}
