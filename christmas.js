@@ -9,7 +9,7 @@ document.body.classList.add("santa-infinity");
 const layer=document.createElement("div");
 layer.className="santa-infinity-atmosphere";
 layer.setAttribute("aria-hidden","true");
-layer.innerHTML='<div class="si-aurora"></div><div class="si-snow"></div><div class="si-lights si-lights-a"></div><div class="si-lights si-lights-b"></div><div class="si-welcome">WELCOME <b>2027</b></div><div class="si-season-label">✦ SANTA INFINITY · WINTER MAGIC ✦</div>';
+layer.innerHTML='<div class="si-aurora"></div><div class="si-snow"></div><div class="si-lights si-lights-a"></div><div class="si-lights si-lights-b"></div>';
 document.body.prepend(layer);
 const snow=layer.querySelector(".si-snow");
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
