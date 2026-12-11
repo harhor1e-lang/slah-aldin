@@ -14,7 +14,7 @@ document.body.prepend(layer);
 const snow=layer.querySelector(".si-snow");
 const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if(!reduced){
- const count=window.matchMedia("(max-width:600px)").matches?52:82;
+ const count=window.matchMedia("(max-width:600px)").matches?48:76;
  for(let i=0;i<count;i++){
   const f=document.createElement("i");f.className="si-flake";
   f.style.setProperty("--x",(Math.random()*100).toFixed(2)+"%");
