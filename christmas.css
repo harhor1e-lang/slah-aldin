@@ -1,18 +1,30 @@
-/* Santa Infinity — seasonal winter experience, Baghdad time, through 1 Jan 2027. */
+/* Temporary Christmas appearance — Baghdad time, ends after 1 Jan 2027. */
 html.santa-infinity{scroll-behavior:smooth}
 body.santa-infinity{
- --si-ice:#e9f8ff;--si-blue:#155b83;--si-deep:#10334f;--si-red:#b4233b;--si-gold:#d9ad55;--si-mint:#6bbeb3;
- background-color:#07182b;
- background-image:linear-gradient(180deg,#07172b20 0%,#07172b42 100%),url("./assets/christmas/winter-welcome-2027.webp");
- background-size:cover;
- background-position:center center;
- background-repeat:no-repeat;
- background-attachment:fixed;
+ --si-red:#b4233b;--si-gold:#d9ad55;--si-blue:#155b83;
+ background-color:#f7fbff;
+ background-image:radial-gradient(ellipse at 8% 4%,#b4233b18,transparent 32%),radial-gradient(ellipse at 92% 5%,#d9ad5525,transparent 30%),linear-gradient(180deg,#f7fbff 0%,#eef7fc 48%,#fffaf2 100%);
  color:#26364d;
 }
-@media(max-width:600px){
- body.santa-infinity{background-size:auto 100vh;background-position:center top}
+body.santa-infinity:before{
+ content:"";position:fixed;z-index:0;pointer-events:none;inset:0 0 auto;height:78px;opacity:.95;
+ background:
+ radial-gradient(circle at 4% 30%,#e53c52 0 4px,transparent 5px),
+ radial-gradient(circle at 12% 48%,#f6c84b 0 4px,transparent 5px),
+ radial-gradient(circle at 20% 30%,#28a9d5 0 4px,transparent 5px),
+ radial-gradient(circle at 28% 52%,#e53c52 0 4px,transparent 5px),
+ radial-gradient(circle at 36% 30%,#f6c84b 0 4px,transparent 5px),
+ radial-gradient(circle at 44% 52%,#28a9d5 0 4px,transparent 5px),
+ radial-gradient(circle at 52% 30%,#e53c52 0 4px,transparent 5px),
+ radial-gradient(circle at 60% 52%,#f6c84b 0 4px,transparent 5px),
+ radial-gradient(circle at 68% 30%,#28a9d5 0 4px,transparent 5px),
+ radial-gradient(circle at 76% 52%,#e53c52 0 4px,transparent 5px),
+ radial-gradient(circle at 84% 30%,#f6c84b 0 4px,transparent 5px),
+ radial-gradient(circle at 92% 52%,#28a9d5 0 4px,transparent 5px),
+ linear-gradient(176deg,transparent 0 27px,#1e684d 28px 31px,transparent 32px);
+ filter:drop-shadow(0 4px 7px #244b6030)
 }
+.santa-infinity .topbar,.santa-infinity #app,.santa-infinity footer{position:relative;z-index:2}
 .santa-infinity .topbar{border-bottom-color:#dceaf1;box-shadow:0 6px 26px #174c6810}
 .santa-infinity .brand b{color:#174d70}
 .santa-infinity .brand small{color:#9b4252}
@@ -27,10 +39,7 @@ body.santa-infinity{
 .santa-infinity .map-affiliation small{color:#637b8e}
 .santa-infinity .location-model{border-color:#c6e1ec;background:linear-gradient(150deg,#fff,#e9f7fc)}
 .santa-infinity .school-location-link{border-color:#d9eaf2;background:linear-gradient(145deg,#fff,#f3faff)}
-.santa-infinity .launcher-button,.santa-infinity .broadcast-shortcut{
- border-color:#cfe5ef;background:linear-gradient(120deg,#fff 0%,#f2faff 58%,#fff7f4 100%);
- box-shadow:0 14px 38px #155b8310;
-}
+.santa-infinity .launcher-button,.santa-infinity .broadcast-shortcut{border-color:#cfe5ef;background:linear-gradient(120deg,#fff 0%,#f2faff 58%,#fff7f4 100%);box-shadow:0 14px 38px #155b8310}
 .santa-infinity .launcher-button b,.santa-infinity .broadcast-shortcut b{color:#155b83}
 .santa-infinity .launcher-glyph{background:linear-gradient(145deg,#b4233b,#155b83)}
 .santa-infinity .closing{border-top-color:#dceaf1}
@@ -38,20 +47,14 @@ body.santa-infinity{
 .santa-infinity .sheet{border:1px solid #d9b65f80;box-shadow:0 35px 120px #10334f45}
 .santa-infinity .sheet .section-kicker{color:#17658a}
 .santa-infinity .sheet-return,.santa-infinity .primary{background:#155b83;color:#fff}
-.santa-infinity .section-tile,.santa-infinity .app-launch .launcher-button{
- transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .35s,background .35s;
-}
-.santa-infinity .section-tile:hover,.santa-infinity .section-tile:focus-visible{
- transform:translateY(-6px);border-color:#d9b65f;box-shadow:0 18px 42px #155b8318;
-}
+.santa-infinity .section-tile,.santa-infinity .app-launch .launcher-button{transition:transform .5s cubic-bezier(.2,.8,.2,1),box-shadow .5s,border-color .35s,background .35s}
+.santa-infinity .section-tile:hover,.santa-infinity .section-tile:focus-visible{transform:translateY(-6px);border-color:#d9b65f;box-shadow:0 18px 42px #155b8318}
 .santa-infinity .admin-home-shortcut{border-color:#d9b65f;background:linear-gradient(110deg,#fff,#f1faff);box-shadow:0 12px 32px #155b8310}
 .santa-infinity .admin-home-copy b{color:#155b83}
 .santa-infinity .admin-home-arrow{background:#b4233b12;color:#b4233b}
-
-
-/* Fixed Christmas scene; falling snow is the only animated layer. */
 .santa-infinity-atmosphere{position:fixed;inset:0;z-index:1;pointer-events:none;overflow:hidden;contain:strict}
 .si-snow{position:absolute;inset:0;overflow:hidden}
 .si-flake{position:absolute;top:-24px;left:var(--x);width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 28%,#d8efff 72%,#a9d3e7);opacity:var(--o);box-shadow:0 0 8px #d8efff80;animation:siFall var(--d) linear var(--delay) infinite}
 @keyframes siFall{0%{transform:translate3d(0,-5vh,0);opacity:0}12%{opacity:var(--o)}100%{transform:translate3d(var(--drift),110vh,0);opacity:.16}}
+@media(max-width:600px){body.santa-infinity:before{height:55px;opacity:.8}}
 @media(prefers-reduced-motion:reduce){.si-flake{animation:none!important}}
