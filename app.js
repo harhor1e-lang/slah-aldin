@@ -1118,7 +1118,7 @@ const items=[
 ["الختم الذهبي","وصلت إلى نهاية المفاجآت العشر؛ احتفظ بروح الفضول.","اكشف الختم"]
 ];
 const grid=document.createElement("div");grid.className="surprise-grid";
-items.forEach((item,index)=>{
+[8,3,1,0].forEach(index=>{const item=items[index];
  const card=document.createElement("article");card.className="surprise-card";card.style.setProperty("--surprise-index",index);
  const number=document.createElement("span");number.className="surprise-number";number.textContent=String(index+1).padStart(2,"0");
  const icon=document.createElement("span");icon.className="surprise-icon";icon.textContent=["⌛","✉","✦","◉","✧","⌬","♡","◎","✺","❖"][index];icon.setAttribute("aria-hidden","true");
