@@ -1,10 +1,10 @@
 /* School site update-safe service worker. */
 const CACHE_PREFIX = "salahaldin-shell-";
-const CACHE_NAME = CACHE_PREFIX + "v72";
+const CACHE_NAME = CACHE_PREFIX + "v73";
 const CORE_FILES = [
   "./","./index.html","./styles.css","./christmas.css","./christmas.js",
   "./install-app.js","./app.js","./student-identity.js","./weather.js",
-  "./manifest.webmanifest","./public/images/identity/school-logo-optimized.webp"
+  "./manifest.webmanifest","./public/images/identity/school-logo-optimized.webp","./assets/christmas/winter-welcome-2027.webp"
 ];
 self.addEventListener("install",event=>{
  event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(CORE_FILES)).then(()=>self.skipWaiting()));
