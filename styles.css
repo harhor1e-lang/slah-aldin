@@ -679,3 +679,19 @@ body{background:#fff!important;color:#17283d!important}
 .live-broadcast-toggle{display:flex;align-items:center;gap:12px}
 .live-broadcast-toggle input{width:20px;height:20px;accent-color:#176b50}
 .broadcast-refresh{margin:12px 0}
+
+
+/* Unified school announcements channel */
+.school-channel-shell{display:grid;gap:16px}
+.school-channel-intro{margin:0;padding:15px 18px;border-radius:15px;background:#e9e6de;color:#46566a;line-height:1.9;font-size:13px}
+.school-channel-feed{display:grid;gap:14px}
+.school-channel-post{padding:18px;border-radius:18px;background:#fff;border:1px solid #dedbd2;box-shadow:0 8px 26px #15263a0a;color:#17283e}
+.school-channel-post-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.school-channel-type{display:inline-flex;padding:6px 11px;border-radius:30px;background:#f0e8d7;color:#795c1b;font-size:11px;font-weight:700}
+.school-channel-post h3{font-size:19px;margin:13px 0 7px;color:#182c45}
+.school-channel-meta{display:block;color:#647286;font-size:11px;margin:4px 0 10px}
+.school-channel-body{white-space:pre-wrap;line-height:1.95;color:#425166;font-size:14px;margin:8px 0}
+.school-channel-image{display:block;width:100%;height:auto;max-height:620px;object-fit:contain;background:#f0eee8;border-radius:13px;margin-top:14px}
+.school-channel-image-link{display:inline-flex;margin-top:10px;color:#7b5b17;font-size:12px;font-weight:700}
+.school-channel-admin-form .memories-admin-thumb{max-width:100%;max-height:280px;object-fit:contain}
+.school-channel-admin-form [hidden]{display:none!important}
