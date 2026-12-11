@@ -274,6 +274,7 @@ const adminModules=[
  {id:"messages",title:"مراسلات الإدارة",desc:"صندوق المراسلات السري المتصل",icon:"✉"},
  {id:"resources",title:"الموارد الدراسية",desc:"كتب وملازم وأسئلة ومختبرات",icon:"▥"},
  {id:"schedules",title:"جدول الحصص",desc:"إدارة جدول الحصص حسب الصف والشعبة",icon:"▦"},
+ {id:"calendar",title:"التقويم والفعاليات",desc:"إضافة مواعيد الامتحانات والعطل والفعاليات",icon:"◷"},
  {id:"archive",title:"الأرشيف",desc:"إدارة عناصر الأرشيف",icon:"▧"},
  {id:"studentVisits",title:"سجل دخول الطلاب",desc:"متابعة زيارات الهويات الطلابية المسجلة",icon:"◷"},
 
@@ -316,7 +317,8 @@ async function renderCloudAdminCollection(id,root){
  const cfg={
   resources:{title:"الموارد الدراسية",list:"library-admin-list",save:"library-save",del:"library-delete",array:"items"},
   archive:{title:"أرشيف المدرسة",list:"archive-admin-list",save:"archive-save",del:"archive-delete",array:"documents"},
-  schedules:{title:"جدول الحصص",list:"class-schedule-admin-list",save:"class-schedule-save",del:"class-schedule-delete",array:"schedules"}
+  schedules:{title:"جدول الحصص",list:"class-schedule-admin-list",save:"class-schedule-save",del:"class-schedule-delete",array:"schedules"},
+  calendar:{title:"التقويم والفعاليات",list:"calendar-admin-list",save:"calendar-save",del:"calendar-delete",array:"events"}
  }[id];
  if(!cfg)return false;
  let editing=null;const form=adminNode("form","admin-editor-form"),fields={};
@@ -326,17 +328,19 @@ async function renderCloudAdminCollection(id,root){
  const publish=select("isPublished","حالة النشر",[["false","مسودة"],["true","منشور للطلاب"]]);
  if(id==="resources"){field("title","عنوان المورد","text",true);field("stage","المرحلة / الصف");field("subject","المادة");field("description","وصف مختصر","textarea");field("externalUrl","رابط الملف (اختياري، يبدأ بـ https)","url")}
  if(id==="archive"){field("title","عنوان الوثيقة","text",true);select("documentType","نوع الوثيقة",[["other","أخرى"],["circular","تعميم"],["decision","قرار"],["record","سجل"],["report","تقرير"],["form","استمارة"]]);field("referenceNumber","رقم الوثيقة");field("documentDate","تاريخ الوثيقة","date");field("notes","ملاحظات","textarea")}
+ if(id==="calendar"){field("title","عنوان الموعد","text",true);field("description","التفاصيل","textarea");select("eventType","نوع الموعد",[["exam","امتحان"],["holiday","عطلة"],["event","فعالية"],["meeting","اجتماع"],["other","موعد آخر"]]);field("startsAt","تاريخ ووقت البداية","datetime-local",true);field("endsAt","تاريخ ووقت النهاية","datetime-local");select("allDay","طبيعة الموعد",[["false","وقت محدد"],["true","طوال اليوم"]]);}
  if(id==="schedules"){select("grade","الصف",[["الرابع العلمي","الرابع العلمي"],["الخامس العلمي","الخامس العلمي"],["السادس العلمي","السادس العلمي"]]);select("section","الشعبة",[["أ","أ"],["ب","ب"],["ج","ج"],["د","د"]]);select("weekday","اليوم",[["0","الأحد"],["1","الاثنين"],["2","الثلاثاء"],["3","الأربعاء"],["4","الخميس"],["5","الجمعة"]]);select("periodNo","رقم الحصة",Array.from({length:10},(_,i)=>[String(i+1),String(i+1)]));field("subject","المادة","text",true);field("teacher","المدرس");field("room","القاعة");field("startsAt","وقت البداية","time");field("endsAt","وقت النهاية","time")}
  const save=adminNode("button","admin-action-primary","حفظ");save.type="submit";const cancel=adminNode("button","admin-action-secondary","إلغاء التعديل");cancel.type="button";cancel.hidden=true;form.append(save,cancel,feedback);
  const list=adminNode("div","admin-records");
  function reset(){editing=null;form.reset();save.textContent="حفظ";cancel.hidden=true;feedback.textContent=""}
  cancel.addEventListener("click",reset);
- function populate(item){editing=item.id;Object.keys(fields).forEach(k=>{const map={isPublished:"is_published",documentType:"document_type",referenceNumber:"reference_number",documentDate:"document_date",externalUrl:"external_url",periodNo:"period_no",startsAt:"starts_at",endsAt:"ends_at"};let v=item[map[k]||k];if(k==="startsAt"||k==="endsAt")v=v?String(v).slice(0,5):"";fields[k].value=v==null?"":String(v)});save.textContent="حفظ التعديلات";cancel.hidden=false;form.scrollIntoView({behavior:"smooth",block:"start"})}
+ function populate(item){editing=item.id;Object.keys(fields).forEach(k=>{const map={isPublished:"is_published",documentType:"document_type",referenceNumber:"reference_number",documentDate:"document_date",externalUrl:"external_url",periodNo:"period_no",startsAt:"starts_at",endsAt:"ends_at"};let v=item[map[k]||k];if(k==="startsAt"||k==="endsAt")v=v?(id==="calendar"?new Date(new Date(v).getTime()-new Date(v).getTimezoneOffset()*60000).toISOString().slice(0,16):String(v).slice(0,5)):"";if(k==="allDay")v=String(!!item.all_day);fields[k].value=v==null?"":String(v)});save.textContent="حفظ التعديلات";cancel.hidden=false;form.scrollIntoView({behavior:"smooth",block:"start"})}
  async function refresh(){list.replaceChildren(adminNode("p","admin-empty-state","جارٍ تحميل السجلات…"));try{const result=await adminApi(cfg.list);const items=result[cfg.array]||[];list.replaceChildren(adminNode("h4","","السجلات ("+items.length+")"));if(!items.length)list.append(adminNode("p","admin-empty-state","لا توجد سجلات بعد."));
   items.forEach(item=>{const card=adminNode("article","admin-record");card.append(adminNode("b","",item.title||item.subject||"حصة"),adminNode("small","",item.is_published?"منشور":"مسودة"));
    if(id==="resources")card.append(adminNode("p","",([item.stage,item.subject,item.description].filter(Boolean).join(" · "))));
    if(id==="archive")card.append(adminNode("p","",[item.document_type,item.reference_number,item.document_date].filter(Boolean).join(" · ")));
    if(id==="schedules")card.append(adminNode("p","",[item.grade,"الشعبة "+item.section,["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة"][item.weekday], "الحصة "+item.period_no,item.teacher].filter(Boolean).join(" · ")));
+   if(id==="calendar"){card.append(adminNode("p","",[({exam:"امتحان",holiday:"عطلة",event:"فعالية",meeting:"اجتماع",other:"موعد"})[item.event_type]||"موعد",item.starts_at?new Intl.DateTimeFormat("ar-IQ",{dateStyle:"medium",timeStyle:"short"}).format(new Date(item.starts_at)):""].filter(Boolean).join(" · ")));if(item.description)card.append(adminNode("p","",item.description));}
    const actions=adminNode("div","admin-record-actions"),edit=adminNode("button","admin-action-secondary","تعديل");edit.type="button";edit.addEventListener("click",()=>populate(item));
    const toggle=adminNode("button","admin-action-secondary",item.is_published?"إلغاء النشر":"نشر");toggle.type="button";toggle.addEventListener("click",async()=>{toggle.disabled=true;try{await adminApi(cfg.save,{...payload(item),id:item.id,isPublished:!item.is_published});await refresh()}catch(e){feedback.textContent=e.message||"تعذر تغيير النشر."}finally{toggle.disabled=false}});
    const del=adminNode("button","admin-delete","حذف");del.type="button";del.addEventListener("click",async()=>{if(!confirm("هل تريد حذف هذا السجل؟"))return;del.disabled=true;try{await adminApi(cfg.del,{id:item.id});if(editing===item.id)reset();await refresh()}catch(e){feedback.textContent=e.message||"تعذر الحذف."}finally{del.disabled=false}});
@@ -344,12 +348,14 @@ async function renderCloudAdminCollection(id,root){
  }catch(e){list.replaceChildren(adminNode("p","admin-error",e.message||"تعذر تحميل السجلات."))}}
  function payload(item){if(id==="resources")return{title:item.title,stage:item.stage,subject:item.subject,description:item.description,externalUrl:item.external_url,isPublished:item.is_published};
   if(id==="archive")return{title:item.title,documentType:item.document_type,referenceNumber:item.reference_number,documentDate:item.document_date,notes:item.notes,isPublished:item.is_published};
-  return{grade:item.grade,section:item.section,weekday:item.weekday,periodNo:item.period_no,startsAt:item.starts_at,endsAt:item.ends_at,subject:item.subject,teacher:item.teacher,room:item.room,isPublished:item.is_published}}
+  if(id==="schedules")return{grade:item.grade,section:item.section,weekday:item.weekday,periodNo:item.period_no,startsAt:item.starts_at,endsAt:item.ends_at,subject:item.subject,teacher:item.teacher,room:item.room,isPublished:item.is_published};
+  return{title:item.title,description:item.description,eventType:item.event_type,startsAt:item.starts_at,endsAt:item.ends_at,allDay:item.all_day,isPublished:item.is_published}}
  form.addEventListener("submit",async e=>{e.preventDefault();save.disabled=true;feedback.textContent="جارٍ الحفظ…";const v=k=>fields[k]?.value?.trim()||"";
   const data={id:editing||undefined,isPublished:publish.value==="true"};
   if(id==="resources")Object.assign(data,{title:v("title"),stage:v("stage")||"عام",subject:v("subject")||"عام",description:v("description"),externalUrl:v("externalUrl")});
   if(id==="archive")Object.assign(data,{title:v("title"),documentType:v("documentType"),referenceNumber:v("referenceNumber"),documentDate:v("documentDate"),notes:v("notes")});
   if(id==="schedules")Object.assign(data,{grade:v("grade"),section:v("section"),weekday:Number(v("weekday")),periodNo:Number(v("periodNo")),subject:v("subject"),teacher:v("teacher"),room:v("room"),startsAt:v("startsAt"),endsAt:v("endsAt")});
+  if(id==="calendar")Object.assign(data,{title:v("title"),description:v("description"),eventType:v("eventType"),startsAt:v("startsAt")?new Date(v("startsAt")).toISOString():"",endsAt:v("endsAt")?new Date(v("endsAt")).toISOString():"",allDay:v("allDay")==="true"});
   try{await adminApi(cfg.save,data);reset();feedback.textContent="تم حفظ السجل في قاعدة البيانات.";await refresh()}catch(err){feedback.textContent=err.message||"تعذر الحفظ."}finally{save.disabled=false}
  });
  root.append(form,list);refresh();return true;
@@ -608,7 +614,7 @@ function renderAdminModule(id,host){
   root.append(form);return;
  }
  if(id==="messages"||id==="requests"){renderAdminInbox(id,root);return;}
- if(id==="resources"||id==="archive"||id==="schedules"){renderCloudAdminCollection(id,root);return;}
+ if(id==="resources"||id==="archive"||id==="schedules"||id==="calendar"){renderCloudAdminCollection(id,root);return;}
 
  if(id==="memories"){
   let editing=null,existingMedia=null;
