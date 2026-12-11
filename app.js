@@ -491,7 +491,7 @@ function renderAdminModule(id,host){
     if(!items.length){list.append(adminNode("p","admin-empty-state","لا توجد إعلانات محفوظة بعد."));return}
     items.forEach(item=>{
      const card=adminNode("article","admin-record");
-     card.append(adminNode("b","",item.title),adminNode("p","",item.body||""),adminNode("small","",({notice:"إعلان عام",urgent:"تنبيه عاجل",event:"فعالية",academic:"إعلان دراسي"})[item.announcement_type]||"إعلان")+" · "+(item.is_published?"منشور":"مسودة")+" · "+(item.is_active?"مفعّل":"متوقف"));
+     card.append(adminNode("b","",item.title),adminNode("p","",item.body||""),adminNode("small","",(({notice:"إعلان عام",urgent:"تنبيه عاجل",event:"فعالية",academic:"إعلان دراسي"})[item.announcement_type]||"إعلان")+" · "+(item.is_published?"منشور":"مسودة")+" · "+(item.is_active?"مفعّل":"متوقف")));
      if(item.audience)card.append(adminNode("small","", "الفئة: "+item.audience));
      const actions=adminNode("div","admin-record-actions");
      const edit=adminNode("button","admin-action-secondary","تعديل");edit.type="button";edit.addEventListener("click",()=>{editing=item.id;title.value=item.title||"";body.value=item.body||"";type.value=item.announcement_type||"notice";audience.value=item.audience||"all";starts.value=dateInput(item.starts_at);ends.value=dateInput(item.ends_at);active.value=String(item.is_active!==false);publish.value=String(!!item.is_published);save.textContent="حفظ التعديلات";cancel.hidden=false;feedback.textContent="تعديل الإعلان المحدد.";form.scrollIntoView({behavior:"smooth",block:"start"})});
