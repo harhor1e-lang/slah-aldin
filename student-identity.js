@@ -24,7 +24,7 @@
    body:JSON.stringify({action:"student-visit",visitKey,studentName:profile.name,grade:profile.grade,section:profile.section})
   }).then(response=>{if(response.ok)sessionStorage.setItem(marker,"1")}).catch(()=>{});
  }
- function initials(name){return String(name||"").trim().split(/\\s+/).slice(0,2).map(x=>x[0]||"").join("")||"ط"}
+ function initials(name){return String(name||"").trim().split(/\s+/).slice(0,2).map(x=>x[0]||"").join("")||"ط"}
  function openIdentity(){
   const backdrop=$("#backdrop"),content=$("#sheet-content");
   if(!backdrop||!content)return;
