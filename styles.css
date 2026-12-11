@@ -695,3 +695,6 @@ body{background:#fff!important;color:#17283d!important}
 .school-channel-image-link{display:inline-flex;margin-top:10px;color:#7b5b17;font-size:12px;font-weight:700}
 .school-channel-admin-form .memories-admin-thumb{max-width:100%;max-height:280px;object-fit:contain}
 .school-channel-admin-form [hidden]{display:none!important}
+
+/* About the school app */
+.about-app-card{position:relative;overflow:hidden;padding:26px 24px;border:1px solid #d8b45a70;border-radius:22px;background:linear-gradient(135deg,#fff 0%,#f3f9fc 62%,#fff8ed 100%);box-shadow:0 18px 45px #173c5512;color:#33465a;line-height:2.1;font-size:14px}.about-app-card:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:linear-gradient(90deg,#8c1825,#d8b45a,#66b9b5)}.about-app-card p{margin:0;white-space:pre-line}.about-app-mark{width:48px;height:48px;display:grid;place-items:center;margin-bottom:15px;border-radius:15px;background:#e9f2f7;color:#155b83;font-size:23px}
