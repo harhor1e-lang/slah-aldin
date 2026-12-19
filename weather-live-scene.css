@@ -137,3 +137,9 @@ html[data-phase="night"] .weather-scene:before{background:linear-gradient(165deg
 @media(prefers-reduced-motion:reduce){
  .weather-scene *,.weather-scene:before,.weather-scene:after{animation:none!important;transition:none!important}
 }
+
+
+/* Fail-open reveal: content remains visible unless the observer is ready. */
+.reveal{opacity:1;transform:none}
+html.reveal-ready .reveal:not(.visible){opacity:0;transform:translateY(22px)}
+@media(prefers-reduced-motion:reduce){html.reveal-ready .reveal:not(.visible){opacity:1;transform:none}}
