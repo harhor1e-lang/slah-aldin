@@ -6,7 +6,7 @@
  box-shadow:0 0 12px rgba(139,24,48,.28);
  will-change:transform;
 }
-.reveal{opacity:1;transform:none;transition:opacity .72s cubic-bezier(.2,.72,.2,1),transform .72s cubic-bezier(.2,.72,.2,1)!important}
+.reveal,.reveal.motion-pending,.reveal.visible{opacity:1!important;visibility:visible!important;transform:none!important;filter:none!important;}
 .reveal.motion-pending{opacity:0;transform:translate3d(0,24px,0) scale(.992)}
 .reveal.visible{opacity:1;transform:translate3d(0,0,0) scale(1)}
 .sheet-backdrop:not([hidden]){animation:schoolBackdropIn .28s ease both}
