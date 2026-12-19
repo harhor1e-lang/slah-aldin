@@ -310,16 +310,70 @@ function adminRead(id){try{return JSON.parse(localStorage.getItem(ADMIN_STORE_PR
 function adminWrite(id,items){localStorage.setItem(ADMIN_STORE_PREFIX+id,JSON.stringify(items))}
 
 async function renderSchoolCalendar(){
- const shell=adminNode("section","published-collection");shell.append(adminNode("h3","","التقويم والفعاليات"));
- const list=adminNode("div","admin-records");list.append(adminNode("p","admin-empty-state","جارٍ تحميل المواعيد…"));shell.append(list);content.append(shell);
- try{const result=await schoolPortalPublicApi("calendar-public"),events=result.events||[];list.replaceChildren();
-  if(!events.length){list.append(adminNode("p","memories-gallery-empty","لا توجد مواعيد منشورة حالياً."));return}
-  const labels={exam:"امتحان",holiday:"عطلة",event:"فعالية",meeting:"اجتماع",other:"موعد"};
-  events.forEach(item=>{const card=adminNode("article","published-item");card.append(adminNode("b","",item.title),adminNode("small","",labels[item.event_type]||"موعد"));
+ const shell=adminNode("section","published-collection");
+ shell.append(adminNode("h3","","التقويم والفعاليات"));
+ const toolbar=adminNode("div","school-calendar-toolbar");
+ const prev=adminNode("button","school-calendar-nav","‹");prev.type="button";prev.setAttribute("aria-label","الشهر السابق");
+ const monthLabel=adminNode("strong","school-calendar-month-label","جارٍ تحميل التقويم…");
+ const next=adminNode("button","school-calendar-nav","›");next.type="button";next.setAttribute("aria-label","الشهر التالي");
+ const today=adminNode("button","school-calendar-today","اليوم");today.type="button";
+ toolbar.append(prev,monthLabel,next,today);
+ const grid=adminNode("div","school-calendar-grid");grid.setAttribute("role","group");grid.setAttribute("aria-label","أيام الشهر");
+ const details=adminNode("div","school-calendar-details");
+ details.append(adminNode("p","admin-empty-state","جارٍ تحميل المواعيد…"));
+ shell.append(toolbar,grid,details);content.append(shell);
+ const now=new Date();now.setHours(0,0,0,0);
+ let viewMonth=new Date(now.getFullYear(),now.getMonth(),1);
+ let selectedDate=new Date(now);
+ let events=[];
+ const labels={exam:"امتحان",holiday:"عطلة",event:"فعالية",meeting:"اجتماع",other:"موعد"};
+ const weekdays=["الأحد","الاثنين","الثلاثاء","الأربعاء","الخميس","الجمعة","السبت"];
+ const keyOf=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-");
+ const dateOf=item=>{const d=new Date(item.starts_at);return Number.isNaN(d.getTime())?null:new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+ function draw(){
+  grid.replaceChildren();
+  weekdays.forEach(day=>grid.append(adminNode("span","school-calendar-weekday",day)));
+  const year=viewMonth.getFullYear(),month=viewMonth.getMonth();
+  monthLabel.textContent=new Intl.DateTimeFormat("ar-IQ",{month:"long",year:"numeric"}).format(viewMonth);
+  const firstDay=new Date(year,month,1).getDay(),daysInMonth=new Date(year,month+1,0).getDate();
+  for(let n=0;n<firstDay;n++)grid.append(adminNode("span","school-calendar-blank",""));
+  for(let day=1;day<=daysInMonth;day++){
+   const date=new Date(year,month,day),key=keyOf(date),hasEvents=events.some(item=>{const d=dateOf(item);return d&&keyOf(d)===key});
+   const button=adminNode("button","school-calendar-day",String(day));button.type="button";
+   button.setAttribute("aria-label",new Intl.DateTimeFormat("ar-IQ",{dateStyle:"full"}).format(date));
+   if(key===keyOf(now))button.classList.add("is-today");
+   if(key===keyOf(selectedDate))button.classList.add("is-selected");
+   if(hasEvents)button.classList.add("has-events");
+   if(hasEvents)button.append(adminNode("span","school-calendar-dot",""));
+   button.addEventListener("click",()=>{selectedDate=date;draw()});
+   grid.append(button);
+  }
+  const heading=adminNode("h4","school-calendar-selected-date",new Intl.DateTimeFormat("ar-IQ",{dateStyle:"full"}).format(selectedDate));
+  details.replaceChildren(heading);
+  const selected=events.filter(item=>{const d=dateOf(item);return d&&keyOf(d)===keyOf(selectedDate)});
+  if(!selected.length){details.append(adminNode("p","memories-gallery-empty","لا توجد مواعيد منشورة في هذا اليوم."));return}
+  selected.forEach(item=>{
+   const card=adminNode("article","published-item school-calendar-event");
+   card.append(adminNode("b","",""+(item.title||"موعد مدرسي")),adminNode("small","",labels[item.event_type]||"موعد"));
    if(item.description)card.append(adminNode("p","",item.description));
-   const d=new Date(item.starts_at);if(!Number.isNaN(d.getTime()))card.append(adminNode("time","",new Intl.DateTimeFormat("ar-IQ",item.all_day?{dateStyle:"full"}:{dateStyle:"full",timeStyle:"short"}).format(d)));
-   list.append(card)});
- }catch(err){list.replaceChildren(adminNode("p","admin-error",err.message||"تعذر تحميل التقويم."))}
+   const d=new Date(item.starts_at);
+   if(!Number.isNaN(d.getTime()))card.append(adminNode("time","",new Intl.DateTimeFormat("ar-IQ",item.all_day?{dateStyle:"full"}:{dateStyle:"full",timeStyle:"short"}).format(d)));
+   if(item.ends_at){const finish=new Date(item.ends_at);if(!Number.isNaN(finish.getTime()))card.append(adminNode("small","", "ينتهي: "+new Intl.DateTimeFormat("ar-IQ",{dateStyle:"short",timeStyle:"short"}).format(finish)))}
+   details.append(card);
+  });
+ }
+ prev.addEventListener("click",()=>{viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()-1,1);selectedDate=new Date(viewMonth);draw()});
+ next.addEventListener("click",()=>{viewMonth=new Date(viewMonth.getFullYear(),viewMonth.getMonth()+1,1);selectedDate=new Date(viewMonth);draw()});
+ today.addEventListener("click",()=>{selectedDate=new Date(now);viewMonth=new Date(now.getFullYear(),now.getMonth(),1);draw()});
+ try{
+  const result=await schoolPortalPublicApi("calendar-public");
+  events=Array.isArray(result.events)?result.events:[];
+  draw();
+ }catch(err){
+  grid.replaceChildren();
+  monthLabel.textContent="التقويم والفعاليات";
+  details.replaceChildren(adminNode("p","admin-error",err.message||"تعذر تحميل التقويم حالياً."));
+ }
 }
 async function renderSchoolSchedule(){
  const shell=adminNode("section","published-collection");shell.append(adminNode("h3","","جدول الدروس"));
