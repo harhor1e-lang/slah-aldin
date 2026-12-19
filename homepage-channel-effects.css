@@ -1,0 +1,43 @@
+/* Animated homepage channel cards and official channel badge. */
+.home-featured-channels{perspective:1100px}
+.home-channel-card{isolation:isolate;position:relative;overflow:hidden;transform:translateZ(0)}
+.home-channel-card::before{
+  content:"";position:absolute;z-index:0;inset:-80% auto -80% -35%;width:34%;
+  transform:rotate(22deg) translateX(-220%);
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.28),transparent);
+  animation:channel-sheen 6.8s ease-in-out infinite;pointer-events:none
+}
+.home-channel-card::after{
+  content:"";position:absolute;z-index:0;inset:auto 12% -68px auto;width:150px;height:150px;
+  border:1px solid rgba(255,255,255,.22);border-radius:50%;
+  box-shadow:0 0 0 13px rgba(255,255,255,.045),0 0 0 27px rgba(255,255,255,.035);
+  animation:channel-orbit 9s ease-in-out infinite alternate;pointer-events:none
+}
+.home-channel-card>*{position:relative;z-index:1}
+.home-school-channel-card{
+  background:radial-gradient(circle at 85% 10%,rgba(255,221,116,.25),transparent 35%),
+  linear-gradient(120deg,#32105c 0%,#650b83 48%,#8c1596 100%);
+  border-color:rgba(255,220,126,.55);
+  box-shadow:0 18px 42px rgba(79,20,111,.23),inset 0 1px rgba(255,255,255,.2)
+}
+.home-guidance-card{
+  background:radial-gradient(circle at 85% 10%,rgba(255,255,255,.19),transparent 36%),
+  linear-gradient(120deg,#124d68 0%,#176f81 55%,#279c9a 100%)
+}
+.home-channel-logo{
+  width:clamp(64px,7vw,82px);height:clamp(64px,7vw,82px);flex-basis:clamp(64px,7vw,82px);
+  padding:3px;border-radius:50%;background:linear-gradient(145deg,#fff2bb,#d9a52c 55%,#fff);
+  border:2px solid rgba(255,239,184,.95);box-shadow:0 0 0 5px rgba(255,220,126,.13),0 9px 24px rgba(0,0,0,.22);
+  animation:badge-float 4s ease-in-out infinite
+}
+.home-channel-logo img{display:block;width:100%;height:100%;object-fit:cover;border-radius:50%}
+.home-school-channel-card .home-channel-copy strong{ text-shadow:0 2px 12px rgba(0,0,0,.2)}
+.home-channel-card:hover{transform:translateY(-7px) scale(1.012)}
+.home-channel-card:active{transform:translateY(-1px) scale(.99)}
+@keyframes channel-sheen{0%,58%{transform:rotate(22deg) translateX(-220%)}82%,100%{transform:rotate(22deg) translateX(520%)}}
+@keyframes channel-orbit{from{transform:translate(0,0) scale(.92)}to{transform:translate(-18px,-12px) scale(1.08)}}
+@keyframes badge-float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-5px) rotate(2deg)}}
+@media(max-width:680px){.home-channel-logo{width:60px;height:60px;flex-basis:60px}}
+@media(prefers-reduced-motion:reduce){
+ .home-channel-card,.home-channel-card::before,.home-channel-card::after,.home-channel-logo{animation:none!important;transition:none!important}
+}
