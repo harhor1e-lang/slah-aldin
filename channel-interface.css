@@ -1,0 +1,197 @@
+/* Full-page channel experience inspired by modern messaging channels. */
+.sheet:has(.channel-telegram-shell){
+  width:min(1180px,calc(100vw - 28px));height:min(940px,calc(100dvh - 28px));max-height:calc(100dvh - 28px);
+  padding:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(255,255,255,.65);
+  border-radius:28px;background:#f1f4f8;box-shadow:0 35px 120px rgba(0,0,0,.38)
+}
+.sheet:has(.channel-telegram-shell)>.section-kicker,
+.sheet:has(.channel-telegram-shell)>h2,
+.sheet:has(.channel-telegram-shell)>p,
+.sheet:has(.channel-telegram-shell)>.sheet-return{display:none!important}
+.sheet:has(.channel-telegram-shell)>.sheet-close{
+  position:absolute;z-index:12;top:16px;left:18px;width:42px;height:42px;
+  display:grid;place-items:center;border:1px solid #ffffff7a;border-radius:50%;
+  background:rgba(14,31,51,.64);color:#fff;font-size:27px;backdrop-filter:blur(12px);
+  box-shadow:0 5px 18px #06142638
+}
+.sheet:has(.channel-telegram-shell) #sheet-content{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0;scrollbar-width:thin}
+.channel-telegram-shell{
+  min-height:100%;margin:0!important;border:0!important;border-radius:0!important;
+  display:flex;flex-direction:column;background:#f3f6fa!important;overflow:hidden;
+  box-shadow:none!important
+}
+.channel-telegram-shell .channel-cover{
+  height:clamp(150px,22vh,220px);flex:0 0 auto;position:relative;overflow:hidden;
+  display:flex;align-items:flex-end;padding:24px clamp(20px,5vw,54px);
+  background:
+   radial-gradient(circle at 18% 28%,#ffffff20 0 1px,transparent 2px),
+   radial-gradient(circle at 72% 60%,#ffffff18 0 2px,transparent 3px),
+   radial-gradient(ellipse at 80% 0%,#e7c56d4d,transparent 40%),
+   linear-gradient(115deg,#142c49 0%,#174d68 48%,#7d1e3c 100%)
+}
+.channel-telegram-shell[data-channel="guidance"] .channel-cover{
+  background:radial-gradient(ellipse at 82% 0%,#b6e5d744,transparent 42%),
+  linear-gradient(115deg,#153c49,#277c79 56%,#7e8950)
+}
+.channel-cover:before,.channel-cover:after{
+  content:"";position:absolute;border:1px solid #ffffff22;border-radius:50%;pointer-events:none
+}
+.channel-cover:before{width:290px;height:290px;right:9%;top:-190px;box-shadow:0 0 0 24px #ffffff08,0 0 0 50px #ffffff06}
+.channel-cover:after{width:170px;height:170px;left:10%;bottom:-130px;box-shadow:0 0 0 18px #ffffff08}
+.channel-cover-label{
+  position:relative;z-index:1;color:#fff;font-size:clamp(16px,2vw,22px);font-weight:900;
+  text-shadow:0 3px 18px #06142688;letter-spacing:.01em
+}
+.channel-cover-mark{
+  position:absolute;z-index:1;left:clamp(20px,5vw,54px);bottom:22px;
+  display:grid;place-items:center;min-width:48px;height:38px;padding:0 12px;
+  border:1px solid #ffffff48;border-radius:13px;background:#ffffff18;color:#f5df9f;
+  font-size:13px;font-weight:900;letter-spacing:.08em;backdrop-filter:blur(8px)
+}
+.channel-telegram-shell .channel-identity{
+  align-items:center;gap:18px;margin:-38px 0 0;padding:0 clamp(20px,5vw,54px);
+  z-index:2
+}
+.channel-telegram-shell .channel-avatar{
+  width:92px;height:92px;flex:0 0 92px;overflow:hidden;
+  display:grid;place-items:center;border:5px solid #fff;border-radius:25px;
+  background:#fff;color:#fff;font-size:30px;box-shadow:0 12px 30px #10233a2c
+}
+.channel-telegram-shell .channel-avatar img{width:100%;height:100%;display:block;object-fit:cover}
+.channel-telegram-shell .channel-identity-text{padding-top:39px;min-width:0}
+.channel-telegram-shell .channel-identity-text h3{font-size:clamp(19px,2.6vw,27px);font-weight:950;color:#142b45;line-height:1.4}
+.channel-telegram-shell .channel-identity-text p{margin-top:5px;color:#718096;font-size:12px}
+.channel-telegram-shell .channel-about{
+  margin:16px clamp(20px,5vw,54px) 12px!important;padding:0;
+  background:transparent;color:#637286!important;font-size:13px;line-height:1.9
+}
+.channel-telegram-shell .channel-stats{
+  display:flex;align-items:center;gap:7px;margin:0 clamp(20px,5vw,54px) 17px;
+  color:#7b8999;font-size:11px
+}
+.channel-telegram-shell .channel-stats b{color:#183b5a;font-size:14px}
+.channel-telegram-shell .channel-readonly{
+  padding:4px 10px;border:1px solid #d9e5ec;border-radius:20px;background:#fff;
+  color:#2e6d75;font-weight:800
+}
+.channel-telegram-shell .channel-toolbar{
+  margin:0;padding:13px clamp(20px,5vw,54px);border-top:1px solid #e2e8ef;
+  border-bottom:1px solid #e2e8ef;background:#fff;gap:12px
+}
+.channel-telegram-shell .channel-search{
+  width:min(520px,100%);min-width:0;padding:12px 16px;border:1px solid #e0e7ee;
+  border-radius:14px;background:#f5f8fb;color:#1c3047;font:inherit;font-size:13px;outline:none
+}
+.channel-telegram-shell .channel-search:focus{border-color:#4d93a6;box-shadow:0 0 0 3px #4d93a61c}
+.channel-telegram-shell .channel-refresh{
+  padding:11px 17px;border:1px solid #d6e2e9;border-radius:13px;background:#edf5f7;
+  color:#245d70;font-size:12px;font-weight:850;white-space:nowrap
+}
+.channel-telegram-shell .channel-pinned{
+  margin:14px auto 0;width:min(860px,calc(100% - 40px));padding:12px 16px;
+  border:1px solid #eadcb6;border-radius:14px;background:#fffaf0;color:#6d5728;
+  display:flex;align-items:center;gap:12px;font-size:12px
+}
+.channel-telegram-shell .channel-pinned[hidden]{display:none}
+.channel-telegram-shell .channel-pinned-label{padding:4px 8px;border-radius:8px;background:#f1e4c5;font-weight:900}
+.channel-telegram-shell .channel-feed{
+  width:min(900px,100%);margin:0 auto;padding:22px clamp(14px,3vw,28px) 46px;
+  display:grid;gap:16px;align-content:start
+}
+.channel-telegram-shell .channel-post{
+  padding:clamp(17px,2.5vw,25px);border:1px solid #e4eaf0;border-radius:20px;
+  background:#fff;box-shadow:0 8px 26px rgba(25,48,75,.055)
+}
+.channel-telegram-shell .channel-post.is-pinned{border-color:#e8d5a5;box-shadow:0 9px 28px #a17b2510}
+.channel-telegram-shell .channel-post-author-mark{
+  width:36px;height:36px;border:1px solid #e7edf2;background:#edf4f7;color:#275b72;
+  font-size:14px
+}
+.channel-telegram-shell .channel-post-author b{font-size:12px;color:#243d57}
+.channel-telegram-shell .channel-post-date{font-size:11px}
+.channel-telegram-shell .channel-post-category{
+  display:inline-flex;margin-top:15px;padding:5px 10px;border-radius:20px;
+  background:#eef5f7;color:#326c7a;font-size:10px;font-weight:850
+}
+.channel-telegram-shell .channel-post-title{margin:12px 0 7px;font-size:clamp(16px,2vw,19px);color:#172f49}
+.channel-telegram-shell .channel-post-body{font-size:14px;line-height:2.15;color:#4d5e72}
+.channel-telegram-shell .channel-post-meta{display:block;margin-top:12px;color:#8290a0;font-size:11px}
+.channel-telegram-shell .channel-post-media{
+  max-height:620px;margin-top:17px;border:1px solid #edf0f3;border-radius:15px;background:#f4f6f8
+}
+.channel-telegram-shell .channel-post-footer{
+  margin-top:18px;padding-top:12px;border-top:1px solid #eef1f4;color:#96a1ad;
+  font-size:10px
+}
+.channel-telegram-shell .channel-state{
+  padding:36px 22px;border:1px dashed #d5e0e8;border-radius:18px;background:#fff;
+  color:#65788b;font-size:13px
+}
+.channel-telegram-shell .channel-state b{font-size:16px}
+.channel-telegram-shell .channel-state p{font-size:12px}
+.channel-telegram-shell .channel-load-note{padding:8px 12px;color:#8794a2;text-align:center}
+.student-home-identity{
+  width:min(1120px,calc(100% - 40px));margin:18px auto 24px!important;
+  padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;
+  box-shadow:none!important;overflow:visible!important
+}
+.student-home-identity-button{
+  position:relative;isolation:isolate;min-height:94px!important;width:100%;
+  display:flex;align-items:center;gap:17px;padding:15px 20px!important;
+  border:1px solid #e2e8ef!important;border-radius:23px!important;
+  background:linear-gradient(112deg,#fff 0%,#f8fbfd 60%,#f4f0e9 100%)!important;
+  color:#1d334d!important;text-align:right;box-shadow:0 14px 36px rgba(26,48,73,.09)!important;
+  overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s
+}
+.student-home-identity-button:before{
+  content:"";position:absolute;z-index:-1;inset:0 auto 0 0;width:5px;
+  background:linear-gradient(180deg,#8c1825,#d8b45a,#267b88)
+}
+.student-home-identity-button:after{
+  content:"";position:absolute;z-index:-1;left:-45px;top:-75px;width:190px;height:190px;
+  border:1px solid #8ca6b522;border-radius:50%;box-shadow:0 0 0 18px #8ca6b20a,0 0 0 36px #8ca6b207
+}
+.student-home-identity-button:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(26,48,73,.13)!important;border-color:#c9d8e2!important}
+.student-home-avatar{
+  flex:0 0 62px!important;width:62px!important;height:62px!important;padding:3px;
+  border:2px solid #e2c77f!important;border-radius:19px!important;
+  background:#f4f0e8!important;box-shadow:0 7px 18px rgba(40,54,70,.12)!important
+}
+.student-home-copy{display:grid!important;gap:3px;min-width:0;flex:1;text-align:right}
+.student-home-eyebrow{font-size:10px;font-weight:900;color:#9b7942;letter-spacing:.04em}
+.student-home-name{display:block;font-size:clamp(15px,2vw,19px)!important;font-weight:950!important;color:#1c3550!important;line-height:1.45}
+.student-home-hint{font-size:11px;color:#7c8998;line-height:1.6}
+.student-home-action{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid #e1e8ed;border-radius:13px;background:#fff;color:#345a72;white-space:nowrap}
+.student-home-action b{font-size:11px;font-weight:900}
+.student-home-action .student-home-arrow{margin:0;color:#8c1825;font-size:17px}
+@media(max-width:680px){
+ .sheet-backdrop:has(.channel-telegram-shell){padding:0}
+ .sheet:has(.channel-telegram-shell){width:100vw;height:100dvh;max-height:100dvh;border:0;border-radius:0}
+ .sheet:has(.channel-telegram-shell)>.sheet-close{top:max(12px,env(safe-area-inset-top));left:14px}
+ .channel-telegram-shell .channel-cover{height:155px;padding:20px 18px}
+ .channel-telegram-shell .channel-identity{gap:12px;margin-top:-31px;padding:0 17px}
+ .channel-telegram-shell .channel-avatar{width:76px;height:76px;flex-basis:76px;border-radius:21px}
+ .channel-telegram-shell .channel-identity-text{padding-top:32px}
+ .channel-telegram-shell .channel-identity-text h3{font-size:18px}
+ .channel-telegram-shell .channel-identity-text p{font-size:10px}
+ .channel-telegram-shell .channel-about{margin:13px 18px 10px!important;font-size:12px}
+ .channel-telegram-shell .channel-stats{margin:0 18px 13px}
+ .channel-telegram-shell .channel-toolbar{padding:11px 15px}
+ .channel-telegram-shell .channel-search{padding:10px 12px;font-size:12px}
+ .channel-telegram-shell .channel-refresh{padding:10px 12px;font-size:11px}
+ .channel-telegram-shell .channel-feed{padding:14px 12px 32px;gap:12px}
+ .channel-telegram-shell .channel-post{padding:15px;border-radius:17px}
+ .student-home-identity{width:calc(100% - 28px);margin:12px auto 17px!important}
+ .student-home-identity-button{min-height:82px!important;padding:11px 13px!important;gap:11px;border-radius:19px!important}
+ .student-home-avatar{width:52px!important;height:52px!important;flex-basis:52px!important;border-radius:16px!important}
+ .student-home-action{gap:5px;padding:9px 9px}
+ .student-home-action b{font-size:10px}
+ .student-home-hint{font-size:10px}
+}
+@media(max-width:390px){
+ .student-home-action{padding:8px}
+ .student-home-action b{display:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .student-home-identity-button{transition:none!important}
+}
