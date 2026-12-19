@@ -113,7 +113,7 @@
  function mountHomeIdentityCard(){
   const main=document.querySelector("#app");if(!main||document.querySelector("#student-home-identity"))return;
   const section=node("section","student-home-identity");section.id="student-home-identity";
-  const launcher=main.querySelector(".app-launch");if(launcher)main.insertBefore(section,launcher);else main.append(section);
+  const hero=main.querySelector("#home");if(hero)main.insertBefore(section,hero);else main.prepend(section);
   refreshHomeIdentityCard();
   let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY)||"null")}catch(_){}
   if(saved?.name)recordStudentVisit(saved);
