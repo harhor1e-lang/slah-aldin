@@ -35,9 +35,9 @@ async function renderChannelPosts(channelKey){
  const config=isGuidance?{name:"المرشد التربوي",subtitle:"أ. أحمد زبون الساعدي",description:"الإرشادات التربوية والدعم المدرسي والإعلانات الخاصة بالطلبة.",avatar:"م",kind:"guidance"}:{name:"القناة المدرسية",subtitle:"إعدادية صلاح الدين للبنين · القناة الرسمية",description:"المصدر الرسمي للتوجيهات المدرسية وإعلانات المدرسين والتبليغات المعتمدة.",avatar:"ص",kind:"school"};
  const shell=document.createElement("section");shell.className="channel-shell channel-telegram-shell";shell.dataset.channel=channelKey;
  const cover=document.createElement("div");cover.className="channel-cover";
- const coverLabel=document.createElement("span");coverLabel.className="channel-cover-label";coverLabel.textContent=isGuidance?"الإرشاد والتوجيه":"القناة الرسمية للمدرسة";cover.append(coverLabel);
+ const coverLabel=document.createElement("span");coverLabel.className="channel-cover-label";coverLabel.textContent=isGuidance?"مساحة الإرشاد والتوجيه":"القناة الرسمية · إعدادية صلاح الدين للبنين";const coverMark=document.createElement("span");coverMark.className="channel-cover-mark";coverMark.textContent=isGuidance?"✦":"1966";cover.append(coverLabel,coverMark);
  const identity=document.createElement("div");identity.className="channel-identity";
- const avatar=document.createElement("div");avatar.className="channel-avatar";avatar.textContent=config.avatar;avatar.setAttribute("aria-hidden","true");
+ const avatar=document.createElement("div");avatar.className="channel-avatar";avatar.setAttribute("aria-hidden","true");if(!isGuidance){const logo=document.createElement("img");logo.src="./public/images/identity/school-channel-badge.jpg";logo.alt="شعار القناة المدرسية";logo.loading="eager";avatar.append(logo)}else avatar.textContent=config.avatar;
  const identityText=document.createElement("div");identityText.className="channel-identity-text";
  const name=document.createElement("h3");name.textContent=config.name;
  const subtitle=document.createElement("p");subtitle.textContent=config.subtitle;
