@@ -902,7 +902,7 @@ function renderAdminModule(id,host){
   const feedback=adminNode("p","admin-note","هذه الأرقام تُجلب مباشرة من قاعدة بيانات المدرسة.");
   const metrics=[
    {label:"الكادر المدرسي",action:"staff-directory-admin-list",key:"staff"},
-   {label:"زيارات الطلاب",action:"student-visits-admin-list",key:"visits"},
+   
    {label:"طلبات الإدارة",action:"admin-list-requests",key:"requests"},
    {label:"المراسلات السرية",action:"admin-list-correspondence",key:"correspondence"},
    {label:"التوجيهات المدرسية",action:"guidance-admin-list",key:"posts",fields:{category:"school"}},
