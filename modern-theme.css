@@ -243,3 +243,80 @@ button:focus-visible,a:focus-visible{outline:3px solid rgba(39,160,164,.45);outl
 @media(prefers-reduced-motion:reduce){
   #sheet-content *,#backdrop *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+
+/* Homepage priority shortcuts: guidance counselor and official school channel. */
+.home-featured-channels{
+  position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:clamp(12px,2vw,20px);width:min(1120px,calc(100% - 40px));
+  margin:clamp(8px,2vw,22px) auto clamp(34px,5vw,58px);
+}
+.home-channel-card{
+  position:relative;isolation:isolate;display:flex;align-items:center;gap:16px;
+  min-width:0;min-height:132px;padding:clamp(17px,2.8vw,26px);
+  overflow:hidden;text-align:right;border:1px solid rgba(255,255,255,.28);
+  border-radius:25px;color:#fff;cursor:pointer;
+  box-shadow:0 17px 42px rgba(17,39,67,.17);
+  transition:transform .32s var(--ease),box-shadow .32s,border-color .32s;
+}
+.home-channel-card:before{
+  content:"";position:absolute;z-index:-1;inset:0;opacity:.9;pointer-events:none;
+  background:radial-gradient(circle at 0 0,rgba(255,255,255,.2),transparent 48%);
+}
+.home-guidance-card{
+  background:linear-gradient(118deg,#5a397f 0%,#8157a7 52%,#a06fbd 100%);
+}
+.home-school-channel-card{
+  background:linear-gradient(118deg,#123e5c 0%,#176b7d 52%,#239b9c 100%);
+}
+.home-channel-card:after{
+  content:"";position:absolute;z-index:-1;width:180px;height:180px;left:-65px;bottom:-118px;
+  border:1px solid rgba(255,255,255,.23);border-radius:50%;
+  box-shadow:0 0 0 17px rgba(255,255,255,.045),0 0 0 36px rgba(255,255,255,.035);
+}
+.home-channel-card:hover,.home-channel-card:focus-visible{
+  transform:translateY(-6px);box-shadow:0 25px 55px rgba(17,39,67,.24);
+  border-color:rgba(255,255,255,.62);
+}
+.home-channel-symbol{
+  flex:0 0 58px;display:grid;place-items:center;width:58px;height:58px;
+  border:1px solid rgba(255,255,255,.28);border-radius:19px;
+  background:rgba(255,255,255,.15);color:#fff;font-size:27px;
+  box-shadow:inset 0 1px rgba(255,255,255,.25),0 8px 20px rgba(0,0,0,.1);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);
+}
+.home-channel-copy{display:grid;gap:5px;min-width:0;flex:1}
+.home-channel-copy strong{font-size:clamp(17px,2.1vw,21px);font-weight:900;color:#fff;line-height:1.4}
+.home-channel-copy b{font-size:13px;font-weight:800;color:rgba(255,255,255,.94)}
+.home-channel-copy small{font-size:12px;line-height:1.8;color:rgba(255,255,255,.82);overflow-wrap:anywhere}
+.home-channel-arrow{flex:0 0 auto;align-self:flex-end;font-size:23px;color:#fff;transition:transform .25s}
+.home-channel-card:hover .home-channel-arrow{transform:translate(-4px,4px)}
+/* Student identity stays at the very beginning of the home screen. */
+.student-home-identity{
+  position:relative;z-index:2;width:min(1120px,calc(100% - 40px));
+  margin:18px auto 22px;
+}
+.student-home-identity-button{
+  width:100%;min-height:66px;display:flex;align-items:center;gap:13px;
+  padding:10px 16px;border:1px solid rgba(46,80,118,.14);border-radius:20px;
+  background:linear-gradient(110deg,rgba(255,255,255,.96),rgba(239,246,252,.94));
+  color:#203650;box-shadow:0 10px 28px rgba(31,48,77,.08);
+  transition:transform .25s,box-shadow .25s,border-color .25s;
+}
+.student-home-identity-button:hover{transform:translateY(-2px);border-color:rgba(35,157,157,.35);box-shadow:0 15px 32px rgba(31,48,77,.12)}
+.student-home-avatar{
+  flex:0 0 44px;width:44px;height:44px;display:grid;place-items:center;overflow:hidden;
+  border-radius:14px;background:linear-gradient(135deg,#e8f4f5,#e9e2f4);color:#56738b;font-size:21px;
+}
+.student-home-avatar svg{width:100%;height:100%;display:block}
+.student-home-name{flex:1;text-align:right;font-size:14px;font-weight:850;color:#203650}
+.student-home-arrow{font-size:20px;color:#398e9b}
+@media(max-width:680px){
+  .home-featured-channels{grid-template-columns:1fr;width:calc(100% - 28px);gap:11px;margin:8px auto 34px}
+  .home-channel-card{min-height:116px;padding:17px;border-radius:21px;gap:13px}
+  .home-channel-symbol{width:50px;height:50px;flex-basis:50px;border-radius:16px;font-size:24px}
+  .home-channel-copy strong{font-size:17px}
+  .home-channel-copy small{font-size:11px}
+  .student-home-identity{width:calc(100% - 28px);margin:12px auto 16px}
+}
+@media(prefers-reduced-motion:reduce){.home-channel-card,.student-home-identity-button,.home-channel-arrow{transition:none!important}}
