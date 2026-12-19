@@ -215,3 +215,33 @@
 @media(prefers-reduced-motion:reduce){
  .channel-telegram-shell .channel-cover:before,.channel-telegram-shell .channel-post{animation:none!important}
 }
+
+
+/* True edge-to-edge channel mode: remove every inherited modal/container inset. */
+html:has(#backdrop.channel-experience-open),
+body:has(#backdrop.channel-experience-open){width:100%;height:100%;margin:0!important;overflow:hidden!important}
+#backdrop.channel-experience-open{
+ position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ display:block!important;overflow:hidden!important;transform:none!important;
+}
+#backdrop.channel-experience-open>.sheet{
+ position:fixed!important;inset:0!important;left:0!important;right:0!important;top:0!important;bottom:0!important;
+ width:100vw!important;height:100vh!important;height:100dvh!important;max-width:none!important;max-height:none!important;
+ min-width:100vw!important;min-height:100vh!important;min-height:100dvh!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ box-sizing:border-box!important;transform:none!important;
+}
+#backdrop.channel-experience-open #sheet-content{
+ width:100%!important;max-width:none!important;min-width:100%!important;
+ height:100%!important;min-height:0!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;box-sizing:border-box!important;
+}
+#backdrop.channel-experience-open .channel-telegram-shell{
+ width:100%!important;max-width:none!important;min-width:100%!important;
+ min-height:100%!important;margin:0!important;border:0!important;border-radius:0!important;
+}
+@supports not (height:100dvh){
+ #backdrop.channel-experience-open,#backdrop.channel-experience-open>.sheet{height:100vh!important}
+}
