@@ -111,3 +111,8 @@
   .school-intro-inner,.school-intro-line:after{animation:none!important}
   .school-intro,.school-intro-skip{transition:none!important}
 }
+
+/* Prevent the homepage from flashing underneath the first-visit intro. */
+html.intro-pending body>*:not(#school-intro){visibility:hidden!important}
+html.intro-pending body>#school-intro{visibility:visible!important}
+html.school-intro-seen #school-intro{display:none!important}
