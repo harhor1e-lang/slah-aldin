@@ -4,7 +4,7 @@
   const scene = document.querySelector(".weather-scene");
   if (!scene) return;
 
-  scene.innerHTML = '<span class="weather-label">أجواء بغداد</span><span class="weather-date" dir="ltr"></span><span class="weather-sky" aria-hidden="true"><i class="weather-sun"></i><i class="weather-moon"></i><i class="weather-cloud cloud-one"></i><i class="weather-cloud cloud-two"></i><i class="weather-rain"></i><i class="weather-stars"></i><i class="weather-haze"></i><i class="weather-wind"></i></span><span class="weather-condition" aria-live="polite">يتم جلب حالة الطقس…</span>';
+  scene.innerHTML = '<span class="weather-label">أجواء بغداد · مباشر</span><span class="weather-temp" dir="ltr">--°</span><span class="weather-date" dir="ltr"></span><span class="weather-sky" aria-hidden="true"><i class="weather-sun"></i><i class="weather-moon"></i><i class="weather-cloud cloud-one"></i><i class="weather-cloud cloud-two"></i><i class="weather-rain"></i><i class="weather-stars"></i><i class="weather-haze"></i><i class="weather-wind"></i></span><span class="weather-condition" aria-live="polite">يتم جلب حالة الطقس…</span>';
   const dateNode = scene.querySelector(".weather-date");
   function updateBaghdadDate() {
     const date = new Intl.DateTimeFormat("en-GB", {timeZone:"Asia/Baghdad",day:"2-digit",month:"2-digit",year:"numeric"}).format(new Date());
@@ -52,7 +52,9 @@
       if (!isDay) label += " · ليلاً";
       else if (weather === "clear" || weather === "partly") label += " · نهاراً";
       setState(weather, phase, label);
-      scene.querySelector(".weather-label").textContent = "أجواء بغداد";
+      const tempNode = scene.querySelector(".weather-temp");
+      if (tempNode && Number.isFinite(Number(c.temperature_2m))) tempNode.textContent = Math.round(Number(c.temperature_2m)) + "°";
+      scene.querySelector(".weather-label").textContent = "أجواء بغداد · مباشر";
     } catch (_) {
       // No guessed rain or stale atmospheric effect when live data is unavailable.
       setState("neutral", "neutral", "بيانات الطقس غير متاحة");
