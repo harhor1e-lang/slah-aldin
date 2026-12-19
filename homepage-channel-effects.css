@@ -67,3 +67,19 @@
 #sheet-content .app-menu-tone-13{background:linear-gradient(120deg,#173b60,#245f87 58%,#388fa2)}
 @media(max-width:520px){#sheet-content .app-menu-grid{grid-template-columns:1fr;gap:11px}#sheet-content .app-menu-item.app-menu-channel-card{min-height:91px;padding:14px 16px}}
 @media(prefers-reduced-motion:reduce){#sheet-content .app-menu-channel-card,#sheet-content .app-menu-channel-card::before,#sheet-content .app-menu-channel-card::after{animation:none!important;transition:none!important}}
+
+
+/* Match the app menu tiles to the animated primary homepage buttons. */
+#sheet-content .app-menu-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+#sheet-content .app-menu-item.app-menu-channel-card{min-height:112px;border-radius:22px;background:linear-gradient(118deg,#173b5b,#246d82 58%,#329b94);box-shadow:0 15px 34px rgba(26,97,117,.18);}
+#sheet-content .app-menu-item.app-menu-channel-card::before{inset:-100% auto -100% -35%;width:35%;transform:rotate(22deg) translateX(-240%);background:linear-gradient(90deg,transparent,#ffffff45,transparent);animation:home-shimmer 6.5s ease-in-out infinite}
+#sheet-content .app-menu-item.app-menu-channel-card::after{inset:auto 9% -78px auto;width:170px;height:170px;border-color:#ffffff35;box-shadow:0 0 0 17px #ffffff0b,0 0 0 35px #ffffff08;animation:home-ring 10s ease-in-out infinite alternate}
+#sheet-content .app-menu-item.app-menu-channel-card:hover{transform:translateY(-5px);box-shadow:0 22px 44px rgba(26,97,117,.28)}
+#sheet-content .app-menu-item.app-menu-channel-card .app-menu-icon{width:55px;height:55px;border-radius:17px;background:#ffffff20;border:1px solid #ffffff4d;color:#fff}
+#sheet-content .app-menu-item.app-menu-channel-card b{font-size:15px;font-weight:950}
+#sheet-content .app-menu-item.app-menu-channel-card small{font-size:11px;color:#e1f2f2}
+#sheet-content .app-menu-grid:first-of-type>.app-menu-item:first-child{grid-column:1/-1;min-height:124px;background:linear-gradient(118deg,#173b5b,#246d82 58%,#329b94);border-color:#ffffff66;box-shadow:0 18px 38px #1a61752d}
+#sheet-content .app-menu-grid:first-of-type>.app-menu-item:first-child .app-menu-icon{width:62px;height:62px;font-size:27px;border-radius:19px}
+#sheet-content .app-menu-grid:first-of-type>.app-menu-item:first-child b{font-size:17px}
+@media(max-width:520px){#sheet-content .app-menu-grid{grid-template-columns:1fr;gap:11px}#sheet-content .app-menu-item.app-menu-channel-card{min-height:98px}#sheet-content .app-menu-grid:first-of-type>.app-menu-item:first-child{min-height:108px}}
+@media(prefers-reduced-motion:reduce){#sheet-content .app-menu-item.app-menu-channel-card::before,#sheet-content .app-menu-item.app-menu-channel-card::after{animation:none!important}}
