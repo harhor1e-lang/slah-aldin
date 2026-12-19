@@ -1,0 +1,82 @@
+/* Four primary homepage destinations: vivid, animated, consistent cards. */
+.app-launch{
+  position:relative;isolation:isolate;display:grid!important;grid-template-columns:1fr minmax(250px,.9fr);
+  align-items:center;gap:20px;width:min(1120px,calc(100% - 40px));
+  margin:clamp(16px,3vw,30px) auto 16px!important;padding:clamp(20px,3vw,30px)!important;
+  border:1px solid #dce7ee!important;border-radius:28px!important;
+  background:linear-gradient(115deg,#fff 0%,#f5f9fc 58%,#eef5f6 100%)!important;
+  box-shadow:0 17px 45px rgba(20,49,76,.09)!important;overflow:hidden
+}
+.app-launch:before{
+  content:"";position:absolute;z-index:-1;right:-70px;top:-115px;width:260px;height:260px;
+  border:1px solid #2e83901d;border-radius:50%;box-shadow:0 0 0 22px #2e83900b,0 0 0 46px #2e839007;
+  animation:home-ring 10s ease-in-out infinite alternate
+}
+.app-launch .launch-copy{display:grid;gap:7px}
+.app-launch .launch-copy .section-kicker{color:#8b6b35;font-size:11px;font-weight:900}
+.app-launch .launch-copy h2{margin:0;color:#1c3651;font-size:clamp(22px,3vw,30px);line-height:1.5}
+.app-launch .launch-copy h2 em{color:#287d83;font-style:normal}
+.app-launch .launch-copy p{margin:0;color:#718195;font-size:12px;line-height:1.8}
+.app-launch .launcher-button{
+  position:relative;isolation:isolate;display:flex;align-items:center;gap:15px;min-height:104px;
+  padding:20px;border:1px solid #ffffff55;border-radius:22px;
+  background:linear-gradient(118deg,#173b5b,#246d82 58%,#329b94);
+  color:#fff;text-align:right;box-shadow:0 15px 34px #1a61752d;overflow:hidden;
+  transition:transform .3s,box-shadow .3s
+}
+.app-launch .launcher-button:before{
+  content:"";position:absolute;inset:-100% auto -100% -35%;width:35%;transform:rotate(22deg) translateX(-240%);
+  background:linear-gradient(90deg,transparent,#ffffff45,transparent);animation:home-shimmer 6.5s ease-in-out infinite
+}
+.app-launch .launcher-button>*{position:relative;z-index:1}
+.app-launch .launcher-button:hover{transform:translateY(-5px);box-shadow:0 22px 44px #1a617545}
+.app-launch .launcher-button>span:nth-child(2){display:grid;gap:6px;flex:1}
+.app-launch .launcher-button b{font-size:19px;font-weight:950}
+.app-launch .launcher-button small{font-size:11px;color:#e1f2f2}
+.app-launch .launcher-glyph{width:55px;height:55px;flex:0 0 55px;border:1px solid #ffffff4d;border-radius:17px;background:#ffffff20}
+.app-launch .launcher-arrow{font-size:24px}
+.home-featured-channels{
+  margin:16px auto 18px!important;gap:clamp(12px,2vw,20px)
+}
+.home-channel-card{min-height:126px;animation:home-card-rise .65s both}
+.home-channel-card:nth-child(2){animation-delay:.12s}
+.home-school-channel-card{background:linear-gradient(118deg,#41106d 0%,#71128b 54%,#a52b9b 100%)!important}
+.home-guidance-card{background:linear-gradient(118deg,#0d596c 0%,#16858b 55%,#39a78c 100%)!important}
+.admin-home-shortcut{
+  position:relative;isolation:isolate;display:flex;align-items:center;justify-content:space-between;gap:18px;
+  width:min(1120px,calc(100% - 40px));min-height:106px;margin:18px auto 54px;padding:20px 25px;
+  overflow:hidden;border:1px solid #e7d7b0;border-radius:24px;
+  background:radial-gradient(circle at 88% 10%,#ffffff29,transparent 35%),linear-gradient(115deg,#563a19,#936b2e 55%,#c39a4d);
+  color:#fff;text-align:right;box-shadow:0 16px 38px rgba(117,82,31,.2);
+  transition:transform .3s,box-shadow .3s,border-color .3s
+}
+.admin-home-shortcut:before{
+  content:"";position:absolute;z-index:-1;inset:-80% auto -80% -30%;width:30%;transform:rotate(22deg) translateX(-250%);
+  background:linear-gradient(90deg,transparent,#ffffff55,transparent);animation:home-shimmer 7.4s ease-in-out infinite
+}
+.admin-home-shortcut:after{
+  content:"";position:absolute;z-index:-1;left:70px;top:-85px;width:190px;height:190px;
+  border:1px solid #ffffff30;border-radius:50%;box-shadow:0 0 0 17px #ffffff0b,0 0 0 35px #ffffff08
+}
+.admin-home-shortcut:hover{transform:translateY(-5px);box-shadow:0 23px 48px rgba(117,82,31,.27);border-color:#f1dcae}
+.admin-home-copy{display:grid;gap:6px}
+.admin-home-copy b{font-size:clamp(18px,2.4vw,22px);font-weight:950}
+.admin-home-copy small{font-size:12px;color:#fff0d2}
+.admin-home-arrow{display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffffff55;border-radius:16px;background:#ffffff20;font-size:25px}
+@keyframes home-shimmer{0%,60%{transform:rotate(22deg) translateX(-250%)}84%,100%{transform:rotate(22deg) translateX(550%)}}
+@keyframes home-ring{from{transform:translate(0,0) scale(.92)}to{transform:translate(-20px,15px) scale(1.08)}}
+@keyframes home-card-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:680px){
+ .app-launch{grid-template-columns:1fr;gap:15px;width:calc(100% - 28px);margin:12px auto 12px!important;padding:18px!important;border-radius:23px!important}
+ .app-launch .launch-copy h2{font-size:23px}
+ .app-launch .launcher-button{min-height:88px;padding:15px;border-radius:19px}
+ .app-launch .launcher-glyph{width:48px;height:48px;flex-basis:48px}
+ .app-launch .launcher-button b{font-size:17px}
+ .home-featured-channels{width:calc(100% - 28px);margin:12px auto 14px!important;grid-template-columns:1fr}
+ .home-channel-card{min-height:110px}
+ .admin-home-shortcut{width:calc(100% - 28px);min-height:92px;margin:14px auto 35px;padding:17px 18px;border-radius:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ .app-launch:before,.app-launch .launcher-button:before,.home-channel-card,.admin-home-shortcut:before{animation:none!important}
+ .app-launch .launcher-button,.home-channel-card,.admin-home-shortcut{transition:none!important}
+}

@@ -1,0 +1,145 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "public": {
+      "notices": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$noticeId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true",
+          ".validate": "newData.hasChildren(['title', 'body', 'status', 'visibility', 'updatedAt'])",
+          "title": {
+            ".validate": "newData.isString() && newData.val().length <= 180"
+          },
+          "body": {
+            ".validate": "newData.isString() && newData.val().length <= 12000"
+          },
+          "status": {
+            ".validate": "newData.val() === 'draft' || newData.val() === 'published' || newData.val() === 'archived'"
+          },
+          "visibility": {
+            ".validate": "newData.val() === 'public' || newData.val() === 'internal'"
+          },
+          "$other": {
+            ".validate": true
+          }
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
+        }
+      },
+      "memories": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 50)",
+        "$memoryId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true",
+          ".validate": "newData.hasChildren(['title', 'imageUrl', 'status', 'visibility', 'updatedAt'])",
+          "title": {
+            ".validate": "newData.isString() && newData.val().length <= 120"
+          },
+          "imageUrl": {
+            ".validate": "newData.isString() && newData.val().length <= 2048"
+          },
+          "status": {
+            ".validate": "newData.val() === 'draft' || newData.val() === 'published' || newData.val() === 'archived'"
+          },
+          "visibility": {
+            ".validate": "newData.val() === 'public' || newData.val() === 'internal'"
+          },
+          "$other": {
+            ".validate": true
+          }
+        }
+      },
+      "library": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$resourceId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true"
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
+        }
+      },
+      "schedules": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$scheduleId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true"
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
+        }
+      },
+      "staff": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$staffId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true"
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
+        }
+      },
+      "calendar": {
+        ".read": "auth != null && auth.token.admin === true || (query.orderByChild === 'status' && query.equalTo === 'published' && query.limitToFirst <= 100)",
+        "$eventId": {
+          ".read": "auth != null && auth.token.admin === true || (data.child('status').val() === 'published' && data.child('visibility').val() === 'public')",
+          ".write": "auth != null && auth.token.admin === true"
+        },
+        "$recordId": {
+          ".validate": "newData.child('status').val() === 'published' && newData.child('visibility').val() === 'public'"
+        }
+      }
+    },
+    "users": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": false
+      }
+    },
+    "roles": {
+      ".read": false,
+      ".write": false
+    },
+    "audit": {
+      ".read": false,
+      ".write": false
+    },
+    "private": {
+      ".read": "auth != null && auth.token.admin === true",
+      ".write": "auth != null && auth.token.admin === true"
+    },
+    "digitalLibrary": {
+      ".read": "query.orderByChild === 'published' && query.equalTo === true && query.limitToLast <= 100",
+      ".indexOn": [
+        "published"
+      ],
+      "$resourceId": {
+        ".read": "data.child('published').val() === true",
+        ".write": false
+      }
+    },
+    "schoolBranding": {
+      "headerImage": {
+        ".read": true,
+        ".write": false
+      },
+      "teacherAdvertisements": {
+        ".read": "query.orderByChild === 'published' && query.equalTo === true && query.limitToLast <= 50",
+        ".indexOn": [
+          "published"
+        ],
+        "$advertisementId": {
+          ".read": "data.child('published').val() === true",
+          ".write": false
+        }
+      }
+    },
+    "liveBroadcast": {
+      ".read": true,
+      ".write": false
+    }
+  }
+}
